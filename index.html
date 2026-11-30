@@ -210,6 +210,7 @@ button:disabled{opacity:.45;cursor:default}
 .hsaved{min-height:44px;padding:0 14px;white-space:nowrap}.hcnt{min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:10px;background:var(--accent);color:var(--bg);font-size:12px;font-weight:700;line-height:20px;text-align:center}.hcnt[hidden]{display:none}
 @media(max-width:860px){
 .head{justify-content:space-between}
+html.typing .hbtns{display:none!important}
 .hbtns{position:fixed;left:0;right:0;bottom:0;z-index:35;display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:0;padding:4px 6px calc(4px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(0,0,0,.28)}
 .hbtns .hbtn{flex-direction:column;justify-content:center;gap:3px;min-height:52px;padding:4px 2px;font-size:12px;border-bottom:0;border-top:3px solid transparent}.hbtns .hbtn.on{border-top-color:var(--accent);color:var(--accent)}.hbtns .hbtn .ic{width:22px;height:22px}
 .hsaved{min-width:48px;justify-content:center;padding:0 12px}.hsaved #savedLab{display:none}
@@ -3784,8 +3785,8 @@ function vEditRender(){
     box.appendChild(sr);
   }
   var bt=el("div","vebtns"),mk=function(c,t,f){var b=el("button",c,t);b.type="button";b.onclick=f;bt.appendChild(b);return b};
-  if(d.idm!=null)mk("maddr","+ Add inside",function(e){e.stopPropagation();startAdd(n.u);goTo(numOf(n.u))});
-  mk("ghost veb","Swap device",function(e){e.stopPropagation();startReplace(n.u);goTo(numOf(n.u))});
+  if(d.idm!=null)mk("maddr","+ Add inside",function(e){e.stopPropagation();startAdd(n.u);goToBox(".ain")});
+  mk("ghost veb","Swap device",function(e){e.stopPropagation();startReplace(n.u);goToBox(".rin")});
   mk("ghost veb","Show in setup",function(){goTo(numOf(n.u))});
   var tr=mk("mdel","",function(){remove(n.u);render()});tr.setAttribute("aria-label","Remove "+d.name);tr.title="Remove";tr.innerHTML=TRASH;
   box.appendChild(bt);
@@ -3836,7 +3837,7 @@ function replaceDev(u,id){
 }
 function startReplace(u){
   replacing=replacing===u?null:u;adding=null;render();
-  if(replacing!=null){var q=document.querySelector(".rin input");if(q)q.focus()}
+  if(replacing!=null){var q=document.querySelector(".rin input");if(q)try{q.focus({preventScroll:true})}catch(e){q.focus()}}
 }
 function cancelReplace(){if(replacing!=null){replacing=null;render()}}
 // Fills the list shown on the card while replacing device u.
@@ -3856,9 +3857,20 @@ function replList(box,u,q){
 }
 // Add mode: "Add inside" on a card opens a search box on that card.
 var adding=null;
+// On phones a bar fixed to the bottom rides up above the keyboard, so it is hidden while a text field has the focus.
+(function(){var T=/^(text|search|number|email|tel|url|password)$/i,tm=null;
+  function isText(e){return e&&((e.tagName==="INPUT"&&T.test(e.type||"text"))||e.tagName==="TEXTAREA"||e.isContentEditable)}
+  function coarse(){return window.matchMedia&&window.matchMedia("(pointer:coarse)").matches}
+  document.addEventListener("focusin",function(e){if(tm){clearTimeout(tm);tm=null}if(isText(e.target)&&coarse())document.documentElement.classList.add("typing")});
+  document.addEventListener("focusout",function(){if(tm)clearTimeout(tm);tm=setTimeout(function(){tm=null;if(!isText(document.activeElement))document.documentElement.classList.remove("typing")},120)});
+})();
+// Scrolls so that the search box opened on a card sits near the top of the screen, under the header, with its results below it.
+function goToBox(sel){var q=document.querySelector(sel);if(!q)return;var h=document.querySelector(".head"),hp=h?getComputedStyle(h).position:"",top=q.getBoundingClientRect().top+window.scrollY-(((hp==="sticky"||hp==="fixed")?h.getBoundingClientRect().height:0)+16);
+  try{window.scrollTo({top:Math.max(0,top),behavior:"smooth"})}catch(e){window.scrollTo(0,Math.max(0,top))}
+  var c=q.closest(".dev");if(c){c.classList.add("flash");setTimeout(function(){c.classList.remove("flash")},1800)}}
 function startAdd(u){
   target=u;adding=adding===u?null:u;replacing=null;render();
-  if(adding!=null){var q=document.querySelector(".ain input");if(q)q.focus()}
+  if(adding!=null){var q=document.querySelector(".ain input");if(q)try{q.focus({preventScroll:true})}catch(e){q.focus()}}
 }
 function cancelAdd(){if(adding!=null){adding=null;render()}}
 function addList(box,u,q){
