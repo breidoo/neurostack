@@ -327,7 +327,9 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
 #mdCase[hidden]{display:none!important}
 .mdprotnote{margin:10px 0 0;font-size:12.5px}
 .mdhdt{display:none;margin-left:6px;padding:1px 7px;border:1px solid var(--accent);border-radius:999px;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--accent);line-height:1.4}.mdhdt.due{color:var(--bad);border-color:var(--bad);background:var(--badbg)}
-@media(min-width:641px){.head .mdhdt:not([hidden]){display:inline-block}}
+@media(min-width:861px){.head .mdhdt:not([hidden]){display:inline-block}}
+/* phones and tablets: while the ACT timer runs, the countdown replaces the "Meds" label in the bottom bar */
+@media(max-width:860px){#medBtn.tm>span:not(.mdhdt){display:none}#medBtn.tm .mdhdt:not([hidden]){display:inline-block;margin:0;padding:0 6px;font-size:11.5px;line-height:1.5;border-width:1px}}
 .mdtot{margin:10px 0 0;padding:10px 6px 0;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}.mdtot b{color:var(--ink);margin-left:6px}
 .a2hs{position:fixed;left:10px;right:10px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--accent);border-radius:14px;background:var(--surface);color:var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.5)}.a2hs[hidden],html.typing .a2hs{display:none!important}.a2hsic{width:44px;height:44px;border-radius:10px;flex:none}.a2hsb{flex:1;min-width:0}.a2hsb b{font-size:15px}.a2hsb p{margin:4px 0 10px;font-size:13.5px;color:var(--muted);line-height:1.45}.a2hsr{display:flex;gap:8px}.a2hsr button{min-height:44px;padding:0 18px;flex:1}.a2hs .shic{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin:0 2px}
 .mdkgmax{margin:6px 0 0;font-size:13px;color:var(--bad)}.mdkgmax[hidden]{display:none}
@@ -4964,8 +4966,8 @@ document.addEventListener("input",reqSync,true);document.addEventListener("chang
 // The timer is a set of saved timestamps, so it keeps counting through page reloads, other tabs and a sleeping or switched-off device;
 // only Pause stops it. This check runs on every page: it refreshes the Meds page when it is open and marks the Meds tab when a check is due.
 // the computer header shows the ACT countdown on the Meds tab (counts up in red once a check is due)
-function mdHdTimer(){var el=$("mdHdT"),l=mdLeft();if(l==null){el.hidden=true;el.textContent="";$("medBtn").setAttribute("aria-label","Medications");return}
-  var due=l<=0,sec=Math.floor(Math.abs(l)/1000),txt=(due?"+":"")+Math.floor(sec/60)+":"+("0"+sec%60).slice(-2);el.hidden=false;el.textContent=txt;el.classList.toggle("due",due);el.classList.toggle("soon",!due&&l<=300000);
+function mdHdTimer(){var el=$("mdHdT"),l=mdLeft();if(l==null){el.hidden=true;el.textContent="";$("medBtn").classList.remove("tm");$("medBtn").setAttribute("aria-label","Medications");return}
+  var due=l<=0,sec=Math.floor(Math.abs(l)/1000),txt=(due?"+":"")+Math.floor(sec/60)+":"+("0"+sec%60).slice(-2);el.hidden=false;el.textContent=txt;el.classList.toggle("due",due);$("medBtn").classList.add("tm");el.classList.toggle("soon",!due&&l<=300000);
   $("medBtn").setAttribute("aria-label","Medications, "+(due?"ACT check due, "+txt+" overdue":"next ACT check in "+txt))}
 // on a phone browser (not the installed app), offer to add NeuroStack to the home screen; "Not now" hides it for 14 days
 var a2hsEv=null;
@@ -5008,15 +5010,8 @@ function mdBind(){
   $("mdAsk").addEventListener("click",function(e){if(e.target===$("mdAsk"))ask(false)});$("mdAsk").addEventListener("keydown",function(e){if(e.key==="Escape"){e.stopPropagation();ask(false)}});
   $("medBtn").onclick=function(){pageOpen("#meds")};$("litBtn").onclick=function(){pageOpen("#literature")}}
 // Phones: a slim bar at the top repeats the timer while the case card is scrolled out of view.
-function mdPinSync(){var pin=$("mdPin"),t=MD.tm2,ph=window.matchMedia&&window.matchMedia("(max-width:640px)").matches,show=false;
-  var hb=0,hd=document.querySelector(".head");if(hd){var hs=getComputedStyle(hd).position;if(hs==="sticky"||hs==="fixed")hb=Math.max(0,hd.getBoundingClientRect().bottom)}
-  var away=$("medPage").hidden||$("md_hep").hidden;
-  if(t&&ph){if(away)show=true;else{var r=$("mdTimer").getBoundingClientRect();show=r.bottom<hb+4||r.top>window.innerHeight}}
-  pin.hidden=!show;
-  // on other pages the bar would cover the top of the page, so the page moves down to make room for it
-  if(hd)hd.style.marginBottom=show&&away?(pin.offsetHeight+10)+"px":"";
-  if(!show)return;pin.style.top=(hb+6)+"px";var tl=$("mdTimer").querySelector(".mdtl");pin.textContent=tl?tl.textContent.replace(" since the last heparin dose"," since last heparin"):"";pin.classList.toggle("due",$("mdCase").classList.contains("due"));var lf=mdLeft();pin.classList.toggle("soon",lf!=null&&lf>0&&lf<=300000)}
-window.addEventListener("scroll",function(){if(MD.tm2)mdPinSync()},{passive:true});
+// The floating timer bar at the top is no longer used: on phones the countdown sits in the Meds tab of the bottom bar instead.
+function mdPinSync(){var pin=$("mdPin");if(pin)pin.hidden=true;var hd=document.querySelector(".head");if(hd)hd.style.marginBottom=""}
 function mdQ(k){$("mdQa").hidden=k!=="a";$("mdQh").hidden=k!=="h";$("mdActBtn").setAttribute("aria-expanded",k==="a"?"true":"false");$("mdTopBtn").setAttribute("aria-expanded",k==="h"?"true":"false");$("mdActBtn").classList.toggle("on",k==="a");$("mdTopBtn").classList.toggle("on",k==="h");
   if(k){var i=$(k==="a"?"mdAct":"mdTop");i.value="";i.focus()}}
 function mdClearAll(){mdQ(null);MD.log=[];MD.tm2=null;MD.kg=null;MD.ns={};$("mdKg").value="";$("mdUk").value="";MD.warned=false;delete $("mdHu").dataset.edited;delete $("mdHm").dataset.edited;$("mdHu").value="";$("mdHm").value="";$("mdSaveMsg").textContent="";mdApBuild();mdUpdate()}
