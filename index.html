@@ -113,7 +113,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .srow{margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}.stop{margin-bottom:6px}.sbtns{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.sload,.shx{min-height:40px;padding:6px 12px;font-size:14px}.sname{display:block;width:100%;cursor:pointer}.snm{text-decoration:underline dotted;text-underline-offset:3px}.sname.sbad{color:var(--bad);border-color:var(--bad);background:transparent}.sname.swarn{color:var(--warn);border-color:var(--warn);background:transparent}.sspec{margin-top:6px}.stip{z-index:60;max-width:300px;font-size:12.5px;line-height:1.4}.stip div+div{margin-top:2px}.sname{flex:1 1 auto;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);font-weight:500}.sname small{display:block;color:var(--muted);font-weight:400;font-size:12px}
 .ic{width:18px;height:18px;flex:none}#saveBtn,#shareBtn{display:inline-flex;align-items:center;gap:8px}.savebtn{background:var(--ok);color:var(--surface);font-weight:600}
 .swrap{position:relative}
-@media(max-width:420px){#q::placeholder{font-size:12.5px;letter-spacing:-.15px}}#results{position:absolute;left:0;right:0;top:100%;z-index:30;margin-top:4px;max-height:min(60vh,420px);overflow:auto;background:var(--surface);box-shadow:0 10px 28px rgba(0,0,0,.22)}
+@media(max-width:420px){#q::placeholder,#litQ::placeholder{font-size:12.5px;letter-spacing:-.15px}}#results{position:absolute;left:0;right:0;top:100%;z-index:30;margin-top:4px;max-height:min(60vh,420px);overflow:auto;background:var(--surface);box-shadow:0 10px 28px rgba(0,0,0,.22)}
 .res.grp{font-weight:600}.res.back{color:var(--accent);position:sticky;top:0;background:var(--surface);z-index:1}
 button.btnlink{background:transparent}a.btnlink.savebtn{gap:8px;border-color:var(--ok);background:var(--ok);color:var(--surface);font-weight:600}
 #vSave{margin-left:auto}#actRow .vsave{min-height:0;padding:10px 14px;font-size:inherit}.shx{display:inline-flex;align-items:center;gap:8px}
@@ -345,6 +345,7 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
 .littr{position:relative}.littr h3{padding-right:86px}.litout{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.02em;padding:2px 9px;border-radius:999px;border:1px solid currentColor;white-space:nowrap;line-height:1.5}.littr>.litout{position:absolute;top:12px;right:14px}
 .lo-pos{color:#3fc59a;background:rgba(63,197,154,.12)}.lo-neg{color:#f0605a;background:rgba(240,96,90,.12)}.lo-neu{color:#e0b43a;background:rgba(224,180,58,.12)}
 .litkey{list-style:none;padding:0;margin:0 0 14px;display:flex;flex-direction:column;gap:6px}.litkey li{display:flex;align-items:baseline;gap:8px}.litkey .litout{flex:none;min-width:70px;text-align:center}
+.qrow{position:relative}.qrow>.ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted);pointer-events:none;z-index:1}#q{padding-left:40px}#litCount:empty{display:none}
 </style>
 </head>
 <body>
@@ -358,7 +359,7 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
 
 <p class="sub" id="tgt"></p>
 <div class="swrap">
-<div class="row">
+<div class="row qrow"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
   <input id="q" type="search" placeholder="Search devices (guide, micro, balloon, etc...)" aria-label="Search devices" autocomplete="off">
 </div>
 <div id="results" class="results" hidden></div>
@@ -5050,12 +5051,12 @@ function litOpen(){if(litBuilt)return;litBuilt=true;var box=$("litList"),part=nu
       var OL={pos:"Positive",neg:"Negative",neu:"Neutral"};a._q+=" "+OL[t.o].toLowerCase();a.appendChild(el("span","litout lo-"+t.o,OL[t.o]));var h=el("h3",null,t.n);h.appendChild(el("span","lity",String(t.y)));a.appendChild(h);a.appendChild(el("p","litq",t.q));a.appendChild(el("p","litr",t.r));
       var c=el("p","litc");if(t.l){var k=el("a",null,t.c||"Original publication");k.href=t.l;k.target="_blank";k.rel="noopener";c.appendChild(k)}else c.textContent=t.c;a.appendChild(c);d.appendChild(a)});
     box.appendChild(d)});
-  $("litQ").addEventListener("input",litFilter);litFilter()}
+  $("litQ").placeholder="Search "+box.querySelectorAll(".littr").length+" trials (name, topic, device...)";$("litQ").addEventListener("input",litFilter);litFilter()}
 function litFilter(){var q=$("litQ").value.trim().toLowerCase(),words=q.split(/\s+/).filter(Boolean),n=0,tot=0;
   [].forEach.call(document.querySelectorAll("#litList .litsec"),function(d){var k=0;[].forEach.call(d.querySelectorAll(".littr"),function(a){tot++;var ok=words.every(function(w){return a._q.indexOf(w)>-1});a.hidden=!ok;if(ok)k++});
     n+=k;d.hidden=!k;d.open=q?(k>0&&k<=40):false;d.querySelector(".litn").textContent=q?k+" of "+d.querySelectorAll(".littr").length:String(d.querySelectorAll(".littr").length)});
   [].forEach.call(document.querySelectorAll("#litList .litpart"),function(h){var x=h.nextElementSibling,any=false;while(x&&!x.classList.contains("litpart")){if(!x.hidden)any=true;x=x.nextElementSibling}h.hidden=!any});
-  $("litCount").textContent=q?(n?n+" trial"+(n>1?"s":"")+" found":"No trials found"):tot+" trials in "+LITD.length+" topics"}
+  $("litCount").textContent=q?(n?n+" trial"+(n>1?"s":"")+" found":"No trials found"):""}
 function pageShow(hash){var id=PAGES[hash]||null,k;if(id)dlgClose();for(k in PAGES){$(PAGES[k]).hidden=PAGES[k]!==id;$(PAGES[k]).classList.toggle("pgon",PAGES[k]===id)}document.body.classList.toggle("wbmode",!!id);$("homeBtn").classList.toggle("on",!id);$("webBtn").classList.toggle("on",id==="webPage");$("coilBtn").classList.toggle("on",id==="coilPage");$("predBtn").classList.toggle("on",id==="predPage");$("medBtn").classList.toggle("on",id==="medPage");$("litBtn").classList.toggle("on",id==="litPage");if(id==="litPage")litOpen();if(id==="medPage")mdOpen();if(id==="predPage")pdUpdate();if(id==="webPage")wbUpdate();if(id==="coilPage")cpUpdate();if(id)window.scrollTo(0,0);if(typeof mdPinSync==="function")mdPinSync()}
 function pageOpen(hash){pageShow(hash);try{if(window.location.hash!==hash)window.history.pushState(null,"",hash)}catch(e){}}
 function pageClose(){pageShow("");try{if(PAGES[window.location.hash])window.history.pushState(null,"",window.location.pathname+window.location.search)}catch(e){}}
