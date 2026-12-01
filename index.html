@@ -5066,7 +5066,7 @@ function litFilter(){var q=$("litQ").value.trim().toLowerCase(),words=q.split(/\
   [].forEach.call(document.querySelectorAll("#litList .litsec"),function(d){var k=0;[].forEach.call(d.querySelectorAll(".littr"),function(a){tot++;var ok=words.every(function(w){return a._q.indexOf(w)>-1});a.hidden=!ok;if(ok)k++});
     n+=k;d.hidden=!k;d.open=q?(k>0&&k<=40):false;d.querySelector(".litn").textContent=q?String(k):String(d.querySelectorAll(".littr").length)});
   [].forEach.call(document.querySelectorAll("#litList .litpart"),function(h){var x=h.nextElementSibling,any=false;while(x&&!x.classList.contains("litpart")){if(!x.hidden)any=true;x=x.nextElementSibling}h.hidden=!any});
-  $("litCount").textContent=q?(n?n+" trial"+(n>1?"s":"")+" found":"No trials found"):""}
+  $("litCount").textContent=q?(n?n+" result"+(n>1?"s":""):"No results"):""}
 // Clear (×) button inside the device and literature search boxes: shown once something is typed; tapping it empties the box and keeps the keyboard open
 (function(){[].forEach.call(document.querySelectorAll(".qx"),function(b){var inp=b.parentNode.querySelector("input");if(!inp)return;
   var sync=function(){b.hidden=!inp.value};inp.addEventListener("input",sync);sync();
