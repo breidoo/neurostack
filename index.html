@@ -70,7 +70,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 #cs circle.hl{stroke:var(--accent);stroke-width:4;stroke-dasharray:none}/* Hover highlights only what is visible of the device: its walls get an outline, nothing is brought to the front. */
 #bars .bar.hl,#bars .bhub.hl{box-shadow:0 0 0 2px var(--hi)}#bars .blum.hl{box-shadow:0 0 0 2px var(--hi)}:root{--hi:#f5a400}.lrow.hl .blab{font-weight:600;color:var(--accent)}#pt .ptnum{pointer-events:none}#pt circle.pttip{cursor:pointer}#pt circle.pttip.hl{stroke:var(--hi);stroke-width:2.5}.ptrow.hl{background:rgba(127,176,232,.12);border-radius:6px}.lrow{cursor:pointer}.dev.hl{box-shadow:0 0 0 2px var(--accent)}.dev.flash{box-shadow:0 0 0 4px var(--accent);transition:box-shadow .2s}#cs circle[data-n],#bars [data-n],.legend span[data-n]{cursor:pointer}
 .tip{position:fixed;z-index:30;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:5px 8px;border-radius:6px;max-width:260px;box-shadow:0 2px 8px rgba(0,0,0,.25)}.cs{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center}.cs svg{width:100%;max-width:340px;height:auto;overflow:visible}.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0;font-size:13px}.legend span{display:inline-flex;align-items:center;gap:6px}.sw{width:12px;height:12px;border-radius:50%;display:inline-block}.blab{font-size:12px;color:var(--muted);margin-top:8px}
-.dev{--lv:#64748b;position:relative;border-left:6px solid var(--lv);background:color-mix(in srgb,var(--lv) 9%,var(--surface))}
+.dev{--lv:#64748b;position:relative;border-left:6px solid var(--lv);background:var(--surface);background:color-mix(in srgb,var(--lv) 9%,var(--surface))}
 .dev.lv0{--lv:#64748b}.dev.lv1{--lv:#2f6fb0}.dev.lv2{--lv:#1f8a8a}.dev.lv3{--lv:#7a5ab8}.dev.lv4{--lv:#b0528f}.dev.lv5{--lv:#9a6a2f}
 .lvl{display:block;width:-moz-fit-content;width:fit-content;margin-bottom:5px;font-size:11px;font-weight:600;color:#fff;background:var(--lv);border-radius:9px;padding:1px 8px;line-height:16px}
 .dev.sel{outline:2px solid var(--accent)}.dev.repl{outline:3px dashed var(--warn)}.dname{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}.dname:hover,.dname:focus{color:var(--accent)}.rin{display:block;width:100%;margin-top:6px}.rin .res{flex-direction:column;align-items:flex-start;gap:2px}.rin .res small{white-space:normal}.rin input{width:100%;box-sizing:border-box;min-height:44px;padding:8px 10px;font-size:16px;border:2px solid var(--warn);border-radius:8px;background:var(--surface);color:var(--ink)}.rin .rres{max-height:240px}.btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.x.on{color:var(--surface);background:var(--ok);border-color:var(--ok);font-weight:600}.ain{margin-top:10px}.ain input{border-color:var(--accent)}
@@ -211,7 +211,7 @@ button:disabled{opacity:.45;cursor:default}
 @media(max-width:860px){
 .head{justify-content:space-between}
 html.typing .hbtns{display:none!important}
-.hbtns{position:fixed;left:0;right:0;bottom:0;z-index:35;display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin:0;padding:4px 2px max(4px,calc(env(safe-area-inset-bottom) * .72));background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(0,0,0,.28)}
+.hbtns{position:fixed;left:0;right:0;bottom:0;z-index:35;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin:0;padding:4px 2px max(4px,calc(env(safe-area-inset-bottom) * .72));background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(0,0,0,.28)}
 .hbtns .hbtn{flex-direction:column;justify-content:center;gap:3px;min-height:52px;padding:4px 2px;font-size:12px;border-bottom:0;border-top:3px solid transparent}.hbtns .hbtn.on{border-top-color:var(--accent);color:var(--accent)}.hbtns .hbtn .ic{width:22px;height:22px}
 .hsaved{min-width:48px;justify-content:center;padding:0 12px}.hsaved #savedLab{display:none}
 main{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
@@ -249,7 +249,7 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
 /* The header's background reaches past its edges, so outlines of boxes scrolling underneath never show beside it. */
 .head:before{content:"";position:absolute;top:0;bottom:0;left:-16px;right:-16px;background:var(--bg);z-index:-1;pointer-events:none}
 .rqcnt{text-align:right;margin:4px 0 0}.rqcap{margin-top:14px;min-height:78px}.rqpriv{margin:6px 0 0}
-#convDlg{left:auto;right:12px;transform:none;top:64px;width:min(360px,calc(100vw - 24px));max-height:calc(100svh - 90px);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+#convDlg{left:auto;right:12px;transform:none;top:64px;width:min(360px,calc(100vw - 24px));max-height:calc(100vh - 90px);max-height:calc(100svh - 90px);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
 .convin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.convin .fin{width:100%;box-sizing:border-box}.convout{margin:14px 0 6px;display:grid;gap:6px}.convrow{display:flex;justify-content:space-between;align-items:baseline;padding:10px 12px;border:1px solid var(--line);border-radius:10px}.convrow b{font-size:20px;font-variant-numeric:tabular-nums}.convl{color:var(--muted)}.convsrc{opacity:.6}
 .head .hconv{margin-left:8px}.head .hconv+.hsaved{margin-left:-4px}
 @media(max-width:860px){.hconv span{display:none}.head .hconv{min-width:48px;justify-content:center;padding:0 12px;margin-left:auto;margin-right:0}.head .hconv+.hsaved{margin-left:-4px}}
@@ -343,13 +343,13 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
 /* Literature groups: ischaemic stroke blue, haemorrhagic red, miscellaneous amber, innovation green */
 .lit-isc{--lc:#5b9cf5}.lit-hem{--lc:#f0605a}.lit-misc{--lc:#e0a63a}.lit-inno{--lc:#3fc59a}
 .litpart.lit-isc,.litpart.lit-hem,.litpart.lit-misc,.litpart.lit-inno{color:var(--lc);display:flex;align-items:center;gap:8px}.litpart:before{content:"";width:10px;height:10px;border-radius:3px;background:var(--lc,var(--muted))}
-.litsec{border-left:4px solid var(--lc,var(--line))}.litsec>summary:before{border-color:var(--lc,var(--muted))}.litsec .lity{color:var(--lc)}.litsec .litn{color:var(--lc);background:color-mix(in srgb,var(--lc) 14%,transparent)}
+.litsec{border-left:4px solid var(--lc,var(--line))}.litsec>summary:before{border-color:var(--lc,var(--muted))}.litsec .lity{color:var(--lc)}.litsec .litn{color:var(--lc);background:rgba(255,255,255,.06);background:color-mix(in srgb,var(--lc) 14%,transparent)}
 .littr{position:relative}.littr h3{padding-right:86px}.litout{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.02em;padding:2px 9px;border-radius:999px;border:1px solid currentColor;white-space:nowrap;line-height:1.5}.littr>.litout{position:absolute;top:12px;right:14px}
 .lo-pos{color:#3fc59a;background:rgba(63,197,154,.12)}.lo-neg{color:#f0605a;background:rgba(240,96,90,.12)}.lo-neu{color:#e0b43a;background:rgba(224,180,58,.12)}
 .litkey{list-style:none;padding:0;margin:0 0 14px;display:flex;flex-direction:column;gap:6px}.litkey li{display:flex;align-items:baseline;gap:8px}.litkey .litout{flex:none;min-width:70px;text-align:center}
 .qrow{position:relative}.qrow>.ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted);pointer-events:none;z-index:1}#q{padding-left:40px}#litCount:empty{display:none}
 /* ACT timer: blue while counting down, yellow in the last 5 minutes, red once the check is due (box, phone bar and computer Meds pill) */
-.mdcase .mdtimer.run{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);border:1px solid var(--accent)}
+.mdcase .mdtimer.run{background:rgba(91,156,245,.14);background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);border:1px solid var(--accent)}
 .mdcase .mdtimer.soon{background:var(--warnbg);color:var(--warn);border:1px solid var(--warn)}
 .mdcase.due .mdtimer{border:1px solid var(--bad)}
 .mdpin{border-color:var(--accent);color:var(--accent);background:var(--surface)}.mdpin.soon{border-color:var(--warn);color:var(--warn);background:var(--warnbg)}.mdpin.due{border-color:var(--bad);color:var(--bad);background:var(--badbg)}
@@ -357,10 +357,19 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #medPage .mdkg .fin{flex:1 1 100%;width:100%;min-height:52px;font-size:17px}
 .qx{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:36px;height:36px;min-height:36px;padding:0;border:0;border-radius:50%;background:var(--surface2,rgba(255,255,255,.08));color:var(--muted);display:flex;align-items:center;justify-content:center;z-index:2}.qx[hidden]{display:none}.qx svg{width:16px;height:16px}
-#q,#litQ{padding-right:48px}input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+#q,#litQ{padding-right:48px;min-width:0;width:100%;box-sizing:border-box}.qrow{min-width:0}input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
 .littop{display:flex;gap:14px;align-items:center;margin:0 0 4px}.littop .litsearch{flex:1 1 0;min-width:240px;max-width:none}
 .littop .litkey{flex:0 0 auto;margin:0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:12.5px;gap:5px}
-@media(max-width:760px){.littop{flex-direction:column;align-items:stretch}.littop .litsearch{flex:none}}
+@media(max-width:960px){.littop{flex-direction:column;align-items:stretch}.littop .litsearch{flex:none}}
+/* very narrow phones (320–360 px wide, e.g. iPhone SE 1st gen, folded Galaxy Fold): six tabs still fit in the bottom bar */
+@media(max-width:360px){.hbtns .hbtn{font-size:9.5px;letter-spacing:-.2px;min-width:0;overflow:hidden}.hbtns .hbtn span{white-space:nowrap}.hbtns .hbtn .ic{width:20px;height:20px}#medBtn.tm .mdhdt:not([hidden]){font-size:10px;padding:0 4px}}
+#mdGive{max-width:100%;min-width:0;white-space:normal;height:auto}#mdGive span{white-space:normal;text-align:left}.mdseg.mdev{flex-wrap:wrap;max-width:100%;row-gap:6px}
+/* computer layout on narrower screens (861–1100 px, e.g. phones in landscape, small tablets): tighter top tabs so all six fit */
+@media(min-width:861px) and (max-width:1100px){.hbtns .hbtn{padding:0 7px;font-size:13.5px;gap:5px}.hbtns .hbtn .ic{width:16px;height:16px}.head{gap:8px}.head .logo,.head .brand{flex:none}}
+@media(min-width:861px) and (max-width:960px){.hbtns .hbtn{padding:0 5px;font-size:13px;gap:4px}.hbtns .hbtn .ic{width:14px;height:14px}.head h1{font-size:26px}.head h1 .logo svg{height:26px;width:auto}.mdhdt{margin-left:4px;padding:1px 5px}}
+/* older phones without color-mix (iOS before 16.2, Chrome/Samsung Internet before 111): plain colours instead */
+@supports not (color:color-mix(in srgb,red,blue)){:root{--okbar:rgba(63,197,154,.32)}.mkids{border-top-color:rgba(148,163,184,.35)}}
+@media(min-width:861px) and (max-width:1100px){.head{margin-left:calc(50% - 50vw + 12px);margin-right:calc(50% - 50vw + 12px)}}
 </style>
 </head>
 <body>
@@ -4039,12 +4048,19 @@ function replList(box,u,q){
 }
 // Add mode: "Add inside" on a card opens a search box on that card.
 var adding=null;
-// On phones a bar fixed to the bottom rides up above the keyboard, so it is hidden while a text field has the focus.
-(function(){var T=/^(text|search|number|email|tel|url|password)$/i,tm=null;
+// On phones a bar fixed to the bottom rides up above the keyboard, so it is hidden while the on-screen keyboard is actually open.
+// The keyboard is detected from the visible viewport (it shrinks by the keyboard height), so the bar comes back as soon as the keyboard
+// closes, even if a field keeps the focus (iPhones often keep it after "Done" or a tap elsewhere).
+(function(){var T=/^(text|search|number|email|tel|url|password)$/i,tm=null,maxH=0,ow=window.innerWidth;
   function isText(e){return e&&((e.tagName==="INPUT"&&T.test(e.type||"text"))||e.tagName==="TEXTAREA"||e.isContentEditable)}
   function coarse(){return window.matchMedia&&window.matchMedia("(pointer:coarse)").matches}
-  document.addEventListener("focusin",function(e){if(tm){clearTimeout(tm);tm=null}if(isText(e.target)&&coarse())document.documentElement.classList.add("typing")});
-  document.addEventListener("focusout",function(){if(tm)clearTimeout(tm);tm=setTimeout(function(){tm=null;if(!isText(document.activeElement))document.documentElement.classList.remove("typing")},120)});
+  function kbOpen(){var vv=window.visualViewport;if(!vv)return true;if(window.innerWidth!==ow){ow=window.innerWidth;maxH=0}maxH=Math.max(maxH,window.innerHeight,vv.height);return vv.height<maxH-150}
+  function sync(){var on=coarse()&&isText(document.activeElement)&&document.activeElement.offsetParent!==null&&kbOpen();document.documentElement.classList.toggle("typing",!!on)}
+  window.typingSync=sync;
+  document.addEventListener("focusin",function(){if(tm){clearTimeout(tm);tm=null}sync();setTimeout(sync,350)});
+  document.addEventListener("focusout",function(){if(tm)clearTimeout(tm);tm=setTimeout(function(){tm=null;sync()},120)});
+  if(window.visualViewport){window.visualViewport.addEventListener("resize",sync)}
+  window.addEventListener("resize",sync);window.addEventListener("orientationchange",function(){maxH=0;setTimeout(sync,300)});
 })();
 // Scrolls so that the search box opened on a card sits near the top of the screen, under the header, with its results below it.
 function goToBox(sel){var q=document.querySelector(sel);if(!q)return;var h=document.querySelector(".head"),hp=h?getComputedStyle(h).position:"",top=q.getBoundingClientRect().top+window.scrollY-(((hp==="sticky"||hp==="fixed")?h.getBoundingClientRect().height:0)+16);
@@ -4492,7 +4508,7 @@ function shadeSync(){$("shade").hidden=$("side").hidden&&$("shareDlg").hidden&&$
 // A text box that is hidden or removed while it has focus (e.g. the unit converter closing when Saved stacks opens) sends no blur event on phones,
 // which left the "typing" state on and the bottom bar hidden. Drop focus from hidden fields and clear the state unless a visible field is really focused.
 document.addEventListener("click",function(){typingFix()},true);
-function typingFix(){setTimeout(function(){var a=document.activeElement,vis=a&&a!==document.body&&a.offsetParent!==null;if(a&&a!==document.body&&!vis&&a.blur)a.blur();var t=vis&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);if(!t||!document.body.contains(a))document.documentElement.classList.remove("typing")},0)}
+function typingFix(){setTimeout(function(){var a=document.activeElement,vis=a&&a!==document.body&&a.offsetParent!==null;if(a&&a!==document.body&&!vis&&a.blur)a.blur();var t=vis&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);if(!t||!document.body.contains(a))document.documentElement.classList.remove("typing");else if(window.typingSync)window.typingSync()},0)}
 // The panel opens under the header, so the Saved stacks button stays visible and closes it again.
 function convPos(){if($("convDlg").hidden)return;var b=$("convBtn").getBoundingClientRect(),top=Math.max(8,Math.round(b.bottom)+8),w=Math.min(360,window.innerWidth-24),right=Math.min(Math.max(12,Math.round(window.innerWidth-b.right)),window.innerWidth-w-12);$("convDlg").style.top=top+"px";$("convDlg").style.right=right+"px";$("shade").style.top=top+"px"}
 function sidePos(){convPos();if($("side").hidden)return;var b=$("savedBtn").getBoundingClientRect(),top=Math.max(8,Math.round(b.bottom)+8),w=Math.min(360,window.innerWidth-24),right=Math.min(Math.max(12,Math.round(window.innerWidth-b.right)),window.innerWidth-w-12);$("side").style.top=top+"px";$("side").style.right=right+"px";$("side").style.maxHeight=Math.max(200,window.innerHeight-top-16)+"px";$("shade").style.top=top+"px"}
@@ -4916,7 +4932,7 @@ function mdLeft(){var t=MD.tm2;if(!t)return null;var now=Date.now();return t.ref
 var mdWL=null,mdWLp=false;
 function mdWake(on){try{if(!navigator.wakeLock)return;if(on){if(mdWL||mdWLp||document.visibilityState!=="visible")return;mdWLp=true;navigator.wakeLock.request("screen").then(function(l){mdWLp=false;if(!MD.tm2){l.release();return}mdWL=l;l.addEventListener("release",function(){mdWL=null})},function(){mdWLp=false})}else if(mdWL){var l=mdWL;mdWL=null;l.release().catch(function(){})}}catch(e){}}
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&MD.tm2)mdWake(true)});
-function mdPlayRender(){var b=$("mdGive"),t=MD.tm2,run=!!t,bo=null;mdWake(run);MD.log.forEach(function(x){if(x.b)bo=x});
+function mdPlayRender(){var b=$("mdGive"),t=MD.tm2,run=!!t,bo=null;mdWake(run);if(typeof mdHdTimer==="function")mdHdTimer();MD.log.forEach(function(x){if(x.b)bo=x});
   // once the bolus is given its settings fold into one line
   // the bolus panel stays visible; once the bolus is given its dose choices are locked
   $("mdSetup").hidden=false;$("mdSum").hidden=true;[].forEach.call(document.querySelectorAll("#md_hep [data-uk]"),function(x){x.disabled=run});$("mdUk").disabled=run;$("mdSetup").classList.toggle("mdlocked",run);$("mdActs").hidden=!run;$("mdCase").hidden=!run;$("mdActBtn").disabled=$("mdTopBtn").disabled=!run;if(!run)mdQ(null);if(run){var cu=mdNum("mdUk"),uk=cu!=null?cu:MD.uk;$("mdSum").textContent="Bolus "+(bo?bo.v.toLocaleString("en-GB")+" U":"–")+(MD.kg?" · "+uk+" U/kg · "+MD.kg+" kg":"")+(bo?" · given "+mdTime(bo.t):"")}b.disabled=run||MD.bolus==null;b.classList.toggle("on",!!run);b.setAttribute("aria-pressed",run?"true":"false");
