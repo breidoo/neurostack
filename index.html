@@ -354,6 +354,10 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
 .mdcase.due .mdtimer{border:1px solid var(--bad)}
 .mdpin{border-color:var(--accent);color:var(--accent);background:var(--surface)}.mdpin.soon{border-color:var(--warn);color:var(--warn);background:var(--warnbg)}.mdpin.due{border-color:var(--bad);color:var(--bad);background:var(--badbg)}
 .mdhdt{border-color:var(--accent);color:var(--accent);background:transparent}.mdhdt.soon{border-color:var(--warn);color:var(--warn);background:var(--warnbg)}.mdhdt.due{color:var(--bad);border-color:var(--bad);background:var(--badbg)}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#medPage .mdkg .fin{flex:1 1 100%;width:100%;min-height:52px;font-size:17px}
+.qx{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:36px;height:36px;min-height:36px;padding:0;border:0;border-radius:50%;background:var(--surface2,rgba(255,255,255,.08));color:var(--muted);display:flex;align-items:center;justify-content:center;z-index:2}.qx[hidden]{display:none}.qx svg{width:16px;height:16px}
+#q,#litQ{padding-right:48px}input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
 </style>
 </head>
 <body>
@@ -368,7 +372,7 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
 <p class="sub" id="tgt"></p>
 <div class="swrap">
 <div class="row qrow"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-  <input id="q" type="search" placeholder="Search devices (guide, micro, balloon, etc...)" aria-label="Search devices" autocomplete="off">
+  <input id="q" type="search" placeholder="Search devices (guide, micro, balloon, etc...)" aria-label="Search devices" autocomplete="off"><button type="button" class="qx" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
 </div>
 <div id="results" class="results" hidden></div>
 </div>
@@ -514,7 +518,7 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
 <section id="medPage" class="wbpage" aria-label="Medications" hidden>
   <div class="wbhead"><h1 class="wbtitle">Medications</h1></div>
   <div class="mdtabs" role="group" aria-label="Topic"><button class="v3b on" data-tab="hep" type="button" aria-pressed="true">Heparin</button><button class="v3b" data-tab="ap" type="button" aria-pressed="false">Antiplatelets</button></div>
-  <div class="pdform mdkg"><label class="pdl" for="mdKg">Patient weight (kg)</label><input id="mdKg" aria-required="true" class="fin mdn" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="3" placeholder="e.g. 75"></div><p id="mdKgMax" class="mdkgmax" role="status" hidden>The maximum weight is 300 kg.</p>
+  <div class="pdform mdkg"><label class="pdl vh" for="mdKg">Patient weight (kg)</label><input id="mdKg" aria-required="true" class="fin mdn" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="3" placeholder="Patient weight (kg)"></div><p id="mdKgMax" class="mdkgmax" role="status" hidden>The maximum weight is 300 kg.</p>
 
   <div id="md_hep" class="mdpanel">
    <div class="mdcols"><div class="mdcol1">
@@ -576,7 +580,7 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
   <div class="wbhead"><h1 class="wbtitle">Literature</h1></div>
   <p class="dnote litintro">Key trials in neurointervention, each summarised in a few lines with a link to the original paper. Always read the original publication before applying a result.</p>
   <ul class="dnote litkey"><li><span class="litout lo-pos">Positive</span><span>primary endpoint met in favour of the tested treatment or device</span></li><li><span class="litout lo-neu">Neutral</span><span>no clear difference, endpoint not met, or descriptive</span></li><li><span class="litout lo-neg">Negative</span><span>the tested treatment did worse or caused harm</span></li></ul>
-  <div class="litsearch"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="litQ" class="fin" type="search" placeholder="Search trials (name, topic, device...)" autocomplete="off" aria-label="Search trials"></div>
+  <div class="litsearch"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="litQ" class="fin" type="search" placeholder="Search trials (name, topic, device...)" autocomplete="off" aria-label="Search trials"><button type="button" class="qx" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
   <p id="litCount" class="dnote" role="status"></p>
   <div id="litList"></div>
   <details class="wbsrc"><summary>Sources</summary><ul>
@@ -5060,9 +5064,14 @@ function litOpen(){if(litBuilt)return;litBuilt=true;var box=$("litList"),part=nu
   $("litQ").placeholder="Search "+box.querySelectorAll(".littr").length+" trials (name, topic, device...)";$("litQ").addEventListener("input",litFilter);litFilter()}
 function litFilter(){var q=$("litQ").value.trim().toLowerCase(),words=q.split(/\s+/).filter(Boolean),n=0,tot=0;
   [].forEach.call(document.querySelectorAll("#litList .litsec"),function(d){var k=0;[].forEach.call(d.querySelectorAll(".littr"),function(a){tot++;var ok=words.every(function(w){return a._q.indexOf(w)>-1});a.hidden=!ok;if(ok)k++});
-    n+=k;d.hidden=!k;d.open=q?(k>0&&k<=40):false;d.querySelector(".litn").textContent=q?k+" of "+d.querySelectorAll(".littr").length:String(d.querySelectorAll(".littr").length)});
+    n+=k;d.hidden=!k;d.open=q?(k>0&&k<=40):false;d.querySelector(".litn").textContent=q?String(k):String(d.querySelectorAll(".littr").length)});
   [].forEach.call(document.querySelectorAll("#litList .litpart"),function(h){var x=h.nextElementSibling,any=false;while(x&&!x.classList.contains("litpart")){if(!x.hidden)any=true;x=x.nextElementSibling}h.hidden=!any});
   $("litCount").textContent=q?(n?n+" trial"+(n>1?"s":"")+" found":"No trials found"):""}
+// Clear (×) button inside the device and literature search boxes: shown once something is typed; tapping it empties the box and keeps the keyboard open
+(function(){[].forEach.call(document.querySelectorAll(".qx"),function(b){var inp=b.parentNode.querySelector("input");if(!inp)return;
+  var sync=function(){b.hidden=!inp.value};inp.addEventListener("input",sync);sync();
+  b.addEventListener("mousedown",function(e){e.preventDefault()});
+  b.addEventListener("click",function(){inp.value="";inp.dispatchEvent(new Event("input",{bubbles:true}));sync();inp.focus()})})})();
 function pageShow(hash){var id=PAGES[hash]||null,k;if(id)dlgClose();for(k in PAGES){$(PAGES[k]).hidden=PAGES[k]!==id;$(PAGES[k]).classList.toggle("pgon",PAGES[k]===id)}document.body.classList.toggle("wbmode",!!id);$("homeBtn").classList.toggle("on",!id);$("webBtn").classList.toggle("on",id==="webPage");$("coilBtn").classList.toggle("on",id==="coilPage");$("predBtn").classList.toggle("on",id==="predPage");$("medBtn").classList.toggle("on",id==="medPage");$("litBtn").classList.toggle("on",id==="litPage");if(id==="litPage")litOpen();if(id==="medPage")mdOpen();if(id==="predPage")pdUpdate();if(id==="webPage")wbUpdate();if(id==="coilPage")cpUpdate();if(id)window.scrollTo(0,0);if(typeof mdPinSync==="function")mdPinSync()}
 function pageOpen(hash){pageShow(hash);try{if(window.location.hash!==hash)window.history.pushState(null,"",hash)}catch(e){}}
 function pageClose(){pageShow("");try{if(PAGES[window.location.hash])window.history.pushState(null,"",window.location.pathname+window.location.search)}catch(e){}}
