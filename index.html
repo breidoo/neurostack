@@ -202,7 +202,7 @@ body.dragging{user-select:none;-webkit-user-select:none}
 .dnote{font-size:13px;color:var(--muted);margin-top:2px}.srcl{color:var(--accent);margin-right:10px;display:inline-block;padding:6px 0}.res .dmso{margin:0 0 0 8px}
 button:disabled{opacity:.45;cursor:default}
 
-/* Header: the four tools are tabs; saved setups is a separate button. On a phone the tabs become a bar fixed to the bottom of the screen. */
+/* Header: the four tools are tabs; saved stacks is a separate button. On a phone the tabs become a bar fixed to the bottom of the screen. */
 .head{flex-direction:row;align-items:center;justify-content:flex-start;gap:12px}.head h1{margin:0}
 .hbtns{display:flex;flex-wrap:nowrap;gap:2px;margin-left:auto;justify-content:flex-end}
 .hbtns .hbtn{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--muted);min-height:44px;padding:0 14px;font-size:14.5px}
@@ -244,7 +244,7 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
 .side{bottom:auto;width:min(360px,calc(100vw - 24px));border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.35)}.hsaved.on{background:var(--accent);border-color:var(--accent);color:var(--bg)}.hsaved.on .hcnt{background:var(--bg);color:var(--accent)}
 .shnat{display:inline-flex;align-items:center;gap:7px}.shnat .ic{color:var(--accent)}
 .shrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.shrow>*{justify-content:center;padding:0 6px;min-height:46px;font-size:14.5px;white-space:nowrap;margin:0;width:auto}.shrow .ic{width:17px;height:17px}.shrow [hidden]{display:none}
-/* The header stays at the top while scrolling, so "Saved setups" is always there and its panel always opens just under it. */
+/* The header stays at the top while scrolling, so "Saved stacks" is always there and its panel always opens just under it. */
 .head{position:sticky;top:0;z-index:45;background:var(--bg);padding-top:8px;padding-bottom:8px;margin-top:-8px}
 /* The header's background reaches past its edges, so outlines of boxes scrolling underneath never show beside it. */
 .head:before{content:"";position:absolute;top:0;bottom:0;left:-16px;right:-16px;background:var(--bg);z-index:-1;pointer-events:none}
@@ -253,7 +253,7 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
 .convin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.convin .fin{width:100%;box-sizing:border-box}.convout{margin:14px 0 6px;display:grid;gap:6px}.convrow{display:flex;justify-content:space-between;align-items:baseline;padding:10px 12px;border:1px solid var(--line);border-radius:10px}.convrow b{font-size:20px;font-variant-numeric:tabular-nums}.convl{color:var(--muted)}.convsrc{opacity:.6}
 .head .hconv{margin-left:8px}.head .hconv+.hsaved{margin-left:-4px}
 @media(max-width:860px){.hconv span{display:none}.head .hconv{min-width:48px;justify-content:center;padding:0 12px;margin-left:auto;margin-right:0}.head .hconv+.hsaved{margin-left:-4px}}
-/* Units and Saved setups: round icon buttons on every screen size, as on the phone. */
+/* Units and Saved stacks: round icon buttons on every screen size, as on the phone. */
 .head .hsaved{min-width:48px;justify-content:center;padding:0 12px}.head .hsaved #savedLab,.head .hconv span{display:none}.head .hconv+.hsaved{margin-left:-4px}
 @media print{.hbtns{display:none}}
 .mdkg{margin:10px 0 4px}.mdkg .fin.mdneed,.fin.need{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
@@ -318,13 +318,17 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
 .mdask{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}.mdask[hidden]{display:none}.mdaskc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;max-width:340px;width:100%;box-shadow:0 12px 32px rgba(0,0,0,.4)}.mdaskc p{margin:0 0 16px;font-size:16px;font-weight:600}.mdaskb{display:flex;gap:10px;justify-content:flex-end}.mdaskb button{min-height:44px;padding:0 18px}
 .hbtn.due{color:var(--bad)}.hbtn.due .ic{animation:mdblink 1s steps(2,start) infinite}@keyframes mdblink{to{visibility:hidden}}
 .mdrvout{margin-top:6px}.mdneedw{color:var(--bad)!important;font-weight:600}
+#medPage .mdtinfo{flex:none;border:1px solid var(--line);border-radius:12px;padding:12px 14px}#medPage .mdtinfo ul{margin:6px 0 0;padding-left:18px}#medPage .mdtinfo li{margin:4px 0;padding-left:2px}
+#mdActs[hidden]{display:none!important}.mdcase.mdoff{opacity:.45;filter:grayscale(1);border-color:var(--line);box-shadow:none}
+#medPage .mdkg{flex-wrap:nowrap}#medPage .mdkg .pdl{white-space:nowrap;flex:none}#medPage .mdkg .fin{flex:1 1 auto;width:auto;min-width:0}@media(min-width:900px){#medPage:has(#md_hep:not([hidden])) .mdkg{max-width:calc(100% - 320px)}}
+#savedList .srow:last-child{border-bottom:0;padding-bottom:0}
 </style>
 </head>
 <body>
 <main>
 <div class="head">
 <h1><span class="logo" role="img" aria-label="NeuroStack"><svg aria-hidden="true" viewBox="45 20 160 172" fill="none"><path d="M 62 190 L 62 96 C 62 50 108 44 122 92 L 134 148 C 148 196 194 190 194 144 L 194 50" class="p1" pathLength="100" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/><path d="M 62 190 L 62 96 C 62 50 108 44 122 92 L 134 148 C 148 196 194 190 194 144 L 194 50" class="p2" pathLength="100" stroke="#5FD4E8" stroke-width="11" stroke-dasharray="84 100"/><path d="M 62 190 L 62 96 C 62 50 108 44 122 92 L 134 148 C 148 196 194 190 194 144 L 194 50" class="p3" pathLength="100" stroke="#3D7BFF" stroke-width="20" stroke-dasharray="50 100"/><path d="M 62 190 L 62 96 C 62 50 108 44 122 92 L 134 148 C 148 196 194 190 194 144 L 194 50" class="p4" pathLength="100" stroke="#2B3F8C" stroke-width="30" stroke-dasharray="21 100"/><circle cx="194" cy="32" r="8" fill="#FF7A45"/></svg><span class="lw" aria-hidden="true"><span>euro</span><b>Stack</b></span></span></h1>
-<div class="hbtns" role="navigation" aria-label="Tools"><button id="homeBtn" class="hbtn on" type="button" title="Device compatibility" aria-label="Device compatibility"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.500h18M3 17.500h18M6 10h15M6 14h15M9.500 12h11.500" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Devices</span></button><button id="webBtn" class="hbtn" type="button" title="WEB sizing" aria-label="WEB sizing"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 8.5l10 10M9.5 5.5l10.5 10.5M14.5 5.3l5.5 5.5M4 13l5.5 5.5M18.5 8.5l-10 10M14.5 5.5L4 16M9.5 5.3L4 10.8M20 13l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1"/><path d="M12 19v-3.2M12 5v2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>WEB</span></button><button id="coilBtn" class="hbtn" type="button" title="Coil sizing" aria-label="Coil sizing"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20c3 0 4.500-1.500 4.500-4.500V9a3 3 0 0 1 6 0v6a2.500 2.500 0 0 1-5 0M9.500 9a3 3 0 0 1 6 0v6a2.500 2.500 0 0 1-5 0M12.500 9a3 3 0 0 1 6 0v6a2.500 2.500 0 0 1-5 0M15.500 9a3 3 0 0 1 6 0v6a2.500 2.500 0 0 1-5 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Coils</span></button><button id="predBtn" class="hbtn" type="button" title="Prediction tools" aria-label="Prediction tools"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M7 16l4-5 3 3 5-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="7" r="1.6" fill="currentColor"/></svg><span>Predict</span></button><button id="medBtn" class="hbtn" type="button" title="Medications" aria-label="Medications"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-45 12 12)"><rect x="3" y="8" width="18" height="8" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v8" stroke="currentColor" stroke-width="1.8"/><path d="M12 8h5a4 4 0 0 1 0 8h-5z" fill="currentColor" fill-opacity=".35"/></g></svg><span>Meds</span></button></div><button id="convBtn" class="hbtn hsaved hconv" type="button" title="Unit converter" aria-label="Unit converter"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="7.500" width="19" height="9" rx="1.500" fill="none" stroke="currentColor" stroke-width="1.800"/><path d="M6 7.500v3.500M9.500 7.500v2.200M13 7.500v3.500M16.500 7.500v2.200M20 7.500v3.500" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round"/></svg><span>Units</span></button><button id="savedBtn" class="hbtn hsaved" type="button" title="Saved setups" aria-label="Saved setups"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span id="savedLab">Saved setups</span><span id="savedCnt" class="hcnt" hidden></span></button>
+<div class="hbtns" role="navigation" aria-label="Tools"><button id="homeBtn" class="hbtn on" type="button" title="Device compatibility" aria-label="Device compatibility"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.500h18M3 17.500h18M6 10h15M6 14h15M9.500 12h11.500" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Devices</span></button><button id="webBtn" class="hbtn" type="button" title="WEB sizing" aria-label="WEB sizing"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 8.5l10 10M9.5 5.5l10.5 10.5M14.5 5.3l5.5 5.5M4 13l5.5 5.5M18.5 8.5l-10 10M14.5 5.5L4 16M9.5 5.3L4 10.8M20 13l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1"/><path d="M12 19v-3.2M12 5v2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>WEB</span></button><button id="coilBtn" class="hbtn" type="button" title="Coil sizing" aria-label="Coil sizing"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20c3 0 4.500-1.500 4.500-4.500V9a3 3 0 0 1 6 0v6a2.500 2.500 0 0 1-5 0M9.500 9a3 3 0 0 1 6 0v6a2.500 2.500 0 0 1-5 0M12.500 9a3 3 0 0 1 6 0v6a2.500 2.500 0 0 1-5 0M15.500 9a3 3 0 0 1 6 0v6a2.500 2.500 0 0 1-5 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Coils</span></button><button id="predBtn" class="hbtn" type="button" title="Prediction tools" aria-label="Prediction tools"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M7 16l4-5 3 3 5-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="7" r="1.6" fill="currentColor"/></svg><span>Predict</span></button><button id="medBtn" class="hbtn" type="button" title="Medications" aria-label="Medications"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-45 12 12)"><rect x="3" y="8" width="18" height="8" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v8" stroke="currentColor" stroke-width="1.8"/><path d="M12 8h5a4 4 0 0 1 0 8h-5z" fill="currentColor" fill-opacity=".35"/></g></svg><span>Meds</span></button></div><button id="convBtn" class="hbtn hsaved hconv" type="button" title="Unit converter" aria-label="Unit converter"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="7.500" width="19" height="9" rx="1.500" fill="none" stroke="currentColor" stroke-width="1.800"/><path d="M6 7.500v3.500M9.500 7.500v2.200M13 7.500v3.500M16.500 7.500v2.200M20 7.500v3.500" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round"/></svg><span>Units</span></button><button id="savedBtn" class="hbtn hsaved" type="button" title="Saved stacks" aria-label="Saved stacks"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span id="savedLab">Saved stacks</span><span id="savedCnt" class="hcnt" hidden></span></button>
 </div>
 
 <p class="sub" id="tgt"></p>
@@ -502,7 +506,7 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
     <div id="mdProt" class="wbrec pdres" hidden></div>
     </details>
    </div></div>
-    <div class="row pgact"><button id="mdSave" class="savebtn" type="button"></button><button id="mdClear" class="ghost pgclr" type="button">Clear</button><button id="mdPdf" class="ghost vsave pgpdf" type="button"><svg class="ic pdfic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v5h5" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/><path d="M7.600 18.500v-5h1.200a1.400 1.400 0 0 1 0 2.800H7.600M11.400 13.500v5h.600a2.500 2.500 0 0 0 0-5zM15.600 18.500v-5h1.800M15.600 16h1.400" fill="none" stroke="currentColor" stroke-width="1.100" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Save timeline as PDF</span></button></div>
+    <div id="mdActs" class="row pgact" hidden><button id="mdSave" class="savebtn" type="button"></button><button id="mdClear" class="ghost pgclr" type="button">Clear</button><button id="mdPdf" class="ghost vsave pgpdf" type="button"><svg class="ic pdfic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v5h5" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/><path d="M7.600 18.500v-5h1.200a1.400 1.400 0 0 1 0 2.800H7.600M11.400 13.500v5h.600a2.500 2.500 0 0 0 0-5zM15.600 18.500v-5h1.800M15.600 16h1.400" fill="none" stroke="currentColor" stroke-width="1.100" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Save as PDF</span></button></div>
     <p id="mdSaveMsg" class="dnote" role="status"></p>
     <div id="mdPin" class="mdpin" role="button" tabindex="0" aria-label="Go to the ACT timer" hidden></div>
     <div id="mdAsk" class="mdask" role="alertdialog" aria-modal="true" aria-labelledby="mdAskT" hidden><div class="mdaskc"><p id="mdAskT">Are you sure you want to clear?</p><div class="mdaskb"><button id="mdAskNo" class="ghost" type="button">Cancel</button><button id="mdAskYes" class="ghost pgclr" type="button">Clear</button></div></div></div>
@@ -533,15 +537,14 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
 </section>
 
 <div id="shade" class="shade" hidden></div>
-<aside id="side" class="side" aria-label="Saved setups" hidden>
-  <div class="dhead"><h2>Saved setups</h2></div>
-  <div class="row" style="margin-bottom:12px"><button class="ghost" id="shareBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 5.5h2v2h-2zM16.500 5.5h2v2h-2zM5.5 16.5h2v2h-2zM14 14h3v3h-3zM18 18h3v3h-3zM18 14h3v2h-3zM14 19h2v2h-2z" fill="currentColor"/></svg><span>Share setup</span></button></div>
+<aside id="side" class="side" aria-label="Saved stacks" hidden>
+  <div class="dhead"><h2>Saved stacks</h2></div>
+  <div class="row" style="margin-bottom:12px"><button class="ghost" id="shareBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 5.5h2v2h-2zM16.500 5.5h2v2h-2zM5.5 16.5h2v2h-2zM14 14h3v3h-3zM18 18h3v3h-3zM18 14h3v2h-3zM14 19h2v2h-2z" fill="currentColor"/></svg><span>Share</span></button></div>
   <p class="dnote" id="sideShareNote"></p>
   <div id="savedList"></div>
   <div id="stip" class="tip stip" hidden></div>
-  <p class="dnote">Hover over a name to see what is in it; click the name to rename it. Saved in this browser on this device only. Clearing the browser data removes them.</p>
 </aside>
-<div id="shareDlg" class="dlg" role="dialog" aria-modal="true" aria-label="Share setup" hidden>
+<div id="shareDlg" class="dlg" role="dialog" aria-modal="true" aria-label="Share" hidden>
   <div class="dhead" style="justify-content:flex-end"><button class="x" id="shareClose" type="button">Close</button></div>
   <div id="qr" class="qr"></div>
   <label class="fl" for="shareLink">Link</label><input id="shareLink" class="fin" type="text" readonly>
@@ -4303,7 +4306,7 @@ function savedFrag(x){var o;if(!x.k)return "s="+x.s;if(x.k==="med")return null;t
 function wbClearAll(){["W1","W2","H1","H2","N1","N2"].forEach(function(k){$("wb"+k).value="";numMark($("wb"+k))});wbPick=null;wbRecKey=null;wbViaPick=null;$("wbSaveMsg").textContent="";wbUpdate()}
 function cpClearAll(){["W1","W2","H1","H2"].forEach(function(k){$("cp"+k).value="";numMark($("cp"+k))});cpAuto=true;cpCoils=[];$("cpSaveMsg").textContent="";cpUpdate()}
 // ---------- Save, load and share setups ----------
-// A setup as compact text: id~length!connector(children,...). Used for saved setups and for the share link.
+// A setup as compact text: id~length!connector(children,...). Used for saved stacks and for the share link.
 function encNode(n){return n.id+(n.len!=null?"~"+n.len:"")+(n.conn?"!"+n.conn:"")+(n.kids.length?"("+n.kids.map(encNode).join(",")+")":"")}
 function decSetup(str){
   var i=0,rd=function(){
@@ -4318,9 +4321,9 @@ function decSetup(str){
 function countNodes(n){var c=1;n.kids.forEach(function(k){c+=countNodes(k)});return c}
 function loadSetup(str){var t;try{t=decSetup(str)}catch(e){return false}snap();tree=t;target=nd(tree).idm!=null?tree.u:null;replacing=null;adding=null;render();return true}
 function actSay(t){var m=$("actMsg");m.textContent=t||"";m.hidden=!t}
-// Saved setups live in this browser only. Storage can be unavailable (private mode), so everything is wrapped and falls back to memory.
+// Saved stacks live in this browser only. Storage can be unavailable (private mode), so everything is wrapped and falls back to memory.
 var SAVEKEY="neurostack.saved.v1",savedMem=[],savedSel=null;
-// The saved entry that "Share setup" shares: the one last saved or loaded, otherwise the newest.
+// The saved entry that "Share" shares: the one last saved or loaded, otherwise the newest.
 function savedPick(a){return savedSel!=null&&savedSel<a.length?savedSel:a.length-1}
 // If the browser refuses to store (for example a private window or a storage limit), the list kept in memory is used and is not replaced by an older stored copy.
 var savedStoreOk=true;
@@ -4329,7 +4332,7 @@ function savedPut(a){savedMem=a;try{window.localStorage.setItem(SAVEKEY,JSON.str
 function saveSetup(){
   if(!tree)return;var a=savedGet().slice(),c=countNodes(tree),s=encNode(tree);
   var du=-1;a.forEach(function(x,i){if(!x.k&&x.s===s)du=i});if(du>=0){savedSel=du;actSay("This setup is already saved.");sideSet(true);return}
-  // Saved setups are called Stack 1, Stack 2, ... in the order they were saved; the number after the highest one in use is taken.
+  // Saved stacks are called Stack 1, Stack 2, ... in the order they were saved; the number after the highest one in use is taken.
   var k=0;a.forEach(function(x){var m=/^Stack (\d+)$/.exec(x.n);if(m)k=Math.max(k,+m[1])});k=Math.max(k,a.filter(function(x){return !x.k}).length)+1;
   a.push({n:"Stack "+k,s:s,c:c,t:Date.now()});a=a.slice(-50);savedSel=a.length-1;savedPut(a);actSay("Setup saved as Stack "+k+".");sideSet(true);
 }
@@ -4350,13 +4353,13 @@ function savedLines(x){var o;try{o=JSON.parse(x.s)}catch(e){return ["This entry 
   if(x.k==="web")return ["WEB sizing","Projection 1: width "+(o.W1||"\u2013")+", height "+(o.H1||"\u2013")+", neck "+(o.N1||"\u2013")+" mm","Projection 2: width "+(o.W2||"\u2013")+", height "+(o.H2||"\u2013")+", neck "+(o.N2||"\u2013")+" mm","Size shown: "+((wbAll().filter(function(d){return d.key===o.pick})[0]||{}).name||"\u2013")];
   return ["Coil plan","Aneurysm: "+o.W1+" \u00d7 "+o.W2+" mm wide, "+o.H1+" / "+o.H2+" mm high"].concat((o.coils||[]).map(function(c,i){return (i+1)+". "+c.role+": "+c.d+" mm \u00d7 "+c.l+" cm, "+c.p+"\u2033"}))}
 var QRIC='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 5.5h2v2h-2zM16.500 5.5h2v2h-2zM5.5 16.5h2v2h-2zM14 14h3v3h-3zM18 18h3v3h-3zM18 14h3v2h-3zM14 19h2v2h-2z" fill="currentColor"/></svg>';
-// The devices of a saved setup as lines of text, for the hover box in the sidebar.
+// The devices of a saved stack as lines of text, for the hover box in the sidebar.
 function savedSpecs(code){
   var t;try{t=decSetup(code)}catch(e){return ["Contains a device that is no longer in the dataset."]}
   var L=[];(function w(n,dp){var d=nd(n);L.push(new Array(dp+1).join(" ")+"Level "+(dp+1)+": "+d.name+(d.len!=null?" · "+d.len+" cm":"")+(d.cl?" · "+CONN[d.ck].t.replace("Standard ","")+" "+d.cl+" cm":""));n.kids.forEach(function(k){w(k,dp+1)})})(t,0);
   return L;
 }
-// Overall result of a saved setup "bad" (something does not fit), "warn" (fits, with cautions) or "ok". Same rules as the result line under "Your setup".
+// Overall result of a saved stack "bad" (something does not fit), "warn" (fits, with cautions) or "ok". Same rules as the result line under "Your setup".
 function savedStatus(code){
   var t;try{t=decSetup(code)}catch(e){return "ok"}var ok=true,warn=false;
   (function w(n,par){var d=nd(n);if(par){var r=fits(nd(par),d);if(!r.ok)ok=false;if(r.warn.length)warn=true}var g=group(d,n.kids);if(g){if(!g.ok)ok=false;else if(!g.exact)warn=true}n.kids.forEach(function(k){w(k,n)})})(t,null);
@@ -4365,18 +4368,18 @@ function savedStatus(code){
 function stipShow(e,lines){var t=$("stip");t.innerHTML="";lines.forEach(function(l){t.appendChild(el("div",null,l))});t.hidden=false;stipMove(e)}
 function stipMove(e){var t=$("stip");if(t.hidden)return;var w=t.offsetWidth||260,h=t.offsetHeight||40,x=Math.max(8,Math.min((e.clientX||0)-w-14,window.innerWidth-w-8)),y=Math.max(8,Math.min((e.clientY||0)+14,window.innerHeight-h-8));t.style.left=x+"px";t.style.top=y+"px"}
 function stipHide(){$("stip").hidden=true}
-var srename=null;   // index of the saved setup whose name is being edited
+var srename=null;   // index of the saved stack whose name is being edited
 function savedRender(){
-  var box=$("savedList"),a=savedGet(),pick=savedPick(a);box.innerHTML="";stipHide();$("savedCnt").textContent=a.length||"";$("savedCnt").hidden=!a.length;$("savedBtn").setAttribute("aria-label","Saved setups"+(a.length?" ("+a.length+")":""));
-  $("shareBtn").disabled=!a.length;$("sideShareNote").textContent=a.length?(a.length>1?"Shares all "+a.length+" saved setups. The other device opens on: "+a[pick].n+" (the one last saved or loaded).":"Shares: "+a[pick].n+"."):"";$("sideShareNote").hidden=!a.length;
+  var box=$("savedList"),a=savedGet(),pick=savedPick(a);box.innerHTML="";stipHide();$("savedCnt").textContent=a.length||"";$("savedCnt").hidden=!a.length;$("savedBtn").setAttribute("aria-label","Saved stacks"+(a.length?" ("+a.length+")":""));
+  $("shareBtn").disabled=!a.length;$("sideShareNote").textContent=a.length?(a.length>1?"Shares all "+a.length+" saved stacks. The other device opens on: "+a[pick].n+" (the one last saved or loaded).":"Shares: "+a[pick].n+"."):"";$("sideShareNote").hidden=!a.length;
   // heparin logs are patient data: they stay on this device and are left out of share links
-  var shr=a.filter(function(x){return x.k!=="med"});if(a.length&&shr.length<a.length){$("shareBtn").disabled=!shr.length;$("sideShareNote").textContent=(shr.length?"Shares "+shr.length+" saved setup"+(shr.length>1?"s":"")+". ":"")+"Heparin logs stay on this device and are not shared."}
-  if(!a.length){srename=null;box.appendChild(el("p","dnote","Nothing saved yet. Build a setup and press “Save” on any page."));return}
+  var shr=a.filter(function(x){return x.k!=="med"});if(a.length&&shr.length<a.length){$("shareBtn").disabled=!shr.length;$("sideShareNote").textContent=(shr.length?"Shares "+shr.length+" saved stack"+(shr.length>1?"s":"")+". ":"")+"Heparin logs stay on this device and are not shared."}
+  if(!a.length){srename=null;box.appendChild(el("p","dnote","Nothing saved yet."));return}
   a.forEach(function(x,i){
     var r=el("div","srow"+(i===pick?" sel":"")),top=el("div","stop"),bt=el("div","sbtns"),ld=el("button","ghost sload","Load"),sh=el("button","ghost shx"),dl=el("button","x del","Delete"),specs=x.k?savedLines(x):savedSpecs(x.s),sub=x.k?(x.sub||""):x.c+(x.c===1?" device":" devices");sh.innerHTML=QRIC+"<span>Share</span>";ld.type=sh.type=dl.type="button";
     if(srename===i){
       // rename in place: Enter or leaving the field saves, Escape keeps the old name
-      var inp=el("input","fin sren");inp.type="text";inp.maxLength=40;inp.value=x.n;inp.setAttribute("aria-label","Name of this saved setup");
+      var inp=el("input","fin sren");inp.type="text";inp.maxLength=40;inp.value=x.n;inp.setAttribute("aria-label","Name of this saved stack");
       var done=function(save){if(srename!==i)return;srename=null;var v=inp.value.trim();if(save&&v&&v!==x.n){var c=savedGet().slice();c[i]=Object.assign({},c[i],{n:v});savedPut(c)}savedRender()};
       inp.onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();done(true)}else if(e.key==="Escape"){e.stopPropagation();done(false)}};inp.onblur=function(){done(true)};
       top.appendChild(inp);var sp=el("div","dnote sspec");specs.forEach(function(l){sp.appendChild(el("div",null,l))});top.appendChild(sp);
@@ -4394,8 +4397,8 @@ function savedRender(){
 }
 // Opens one saved entry on its own page. Used by "Load" and when a shared link arrives.
 function savedOpen(x,msg){if(x.k){var o;try{o=JSON.parse(x.s)}catch(e){return false}sideSet(false);if(x.k==="med"){pageOpen("#meds");mdRestore(o);$("mdSaveMsg").textContent=msg}else if(x.k==="web"){pageOpen("#web");wbRestore(o);$("wbSaveMsg").textContent=msg}else{pageOpen("#coils");cpRestore(o);$("cpSaveMsg").textContent=msg}return true}
-  if(loadSetup(x.s)){sideSet(false);pageClose();render();actSay(msg);return true}actSay("This saved setup contains a device that is no longer in the dataset.");return false}
-// Sharing sends the whole list of saved setups plus which one is open, so the other device shows the same page and has the same entries under Saved setups.
+  if(loadSetup(x.s)){sideSet(false);pageClose();render();actSay(msg);return true}actSay("This saved stack contains a device that is no longer in the dataset.");return false}
+// Sharing sends the whole list of saved stacks plus which one is open, so the other device shows the same page and has the same entries under Saved stacks.
 function b64e(t){return window.btoa(unescape(encodeURIComponent(t))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
 function b64d(t){t=t.replace(/-/g,"+").replace(/_/g,"/");while(t.length%4)t+="=";return decodeURIComponent(escape(window.atob(t)))}
 // A sizing travels in its short link form ("e") to keep the link and the QR code small; a stack travels as it is stored ("s").
@@ -4428,7 +4431,7 @@ function savedMerge(r){var a=savedGet().slice(),added=0,sel=0;r.list.forEach(fun
     if(at<0){var nm=x.n,k=2;while(a.some(function(y){return y.n===nm})){nm=x.n.slice(0,34)+" ("+k+")";k++}x.n=nm;a.push(x);at=a.length-1;added++}if(i===r.pick)sel=at});
   savedPut(a);savedSel=sel;savedRender();return {added:added,entry:a[sel]}}
 function shadeSync(){$("shade").hidden=$("side").hidden&&$("shareDlg").hidden&&$("reqDlg").hidden&&$("convDlg").hidden}
-// The panel opens under the header, so the Saved setups button stays visible and closes it again.
+// The panel opens under the header, so the Saved stacks button stays visible and closes it again.
 function convPos(){if($("convDlg").hidden)return;var b=$("convBtn").getBoundingClientRect(),top=Math.max(8,Math.round(b.bottom)+8),w=Math.min(360,window.innerWidth-24),right=Math.min(Math.max(12,Math.round(window.innerWidth-b.right)),window.innerWidth-w-12);$("convDlg").style.top=top+"px";$("convDlg").style.right=right+"px";$("shade").style.top=top+"px"}
 function sidePos(){convPos();if($("side").hidden)return;var b=$("savedBtn").getBoundingClientRect(),top=Math.max(8,Math.round(b.bottom)+8),w=Math.min(360,window.innerWidth-24),right=Math.min(Math.max(12,Math.round(window.innerWidth-b.right)),window.innerWidth-w-12);$("side").style.top=top+"px";$("side").style.right=right+"px";$("side").style.maxHeight=Math.max(200,window.innerHeight-top-16)+"px";$("shade").style.top=top+"px"}
 window.addEventListener("scroll",sidePos,{passive:true});window.addEventListener("resize",sidePos);
@@ -4834,7 +4837,7 @@ function mdLeft(){var t=MD.tm2;if(!t)return null;var now=Date.now();return t.ref
 function mdPlayRender(){var b=$("mdGive"),t=MD.tm2,run=!!t,bo=null;MD.log.forEach(function(x){if(x.b)bo=x});
   // once the bolus is given its settings fold into one line
   // the bolus panel stays visible; once the bolus is given its dose choices are locked
-  $("mdSetup").hidden=false;$("mdSum").hidden=true;[].forEach.call(document.querySelectorAll("#md_hep [data-uk]"),function(x){x.disabled=run});$("mdUk").disabled=run;$("mdSetup").classList.toggle("mdlocked",run);$("mdActBtn").disabled=$("mdTopBtn").disabled=!run;if(!run)mdQ(null);if(run){var cu=mdNum("mdUk"),uk=cu!=null?cu:MD.uk;$("mdSum").textContent="Bolus "+(bo?bo.v.toLocaleString("en-GB")+" U":"–")+(MD.kg?" · "+uk+" U/kg · "+MD.kg+" kg":"")+(bo?" · given "+mdTime(bo.t):"")}b.disabled=run||MD.bolus==null;b.classList.toggle("on",!!run);b.setAttribute("aria-pressed",run?"true":"false");
+  $("mdSetup").hidden=false;$("mdSum").hidden=true;[].forEach.call(document.querySelectorAll("#md_hep [data-uk]"),function(x){x.disabled=run});$("mdUk").disabled=run;$("mdSetup").classList.toggle("mdlocked",run);$("mdActs").hidden=!run;$("mdCase").classList.toggle("mdoff",!run);$("mdCase").setAttribute("aria-disabled",run?"false":"true");$("mdActBtn").disabled=$("mdTopBtn").disabled=!run;if(!run)mdQ(null);if(run){var cu=mdNum("mdUk"),uk=cu!=null?cu:MD.uk;$("mdSum").textContent="Bolus "+(bo?bo.v.toLocaleString("en-GB")+" U":"–")+(MD.kg?" · "+uk+" U/kg · "+MD.kg+" kg":"")+(bo?" · given "+mdTime(bo.t):"")}b.disabled=run||MD.bolus==null;b.classList.toggle("on",!!run);b.setAttribute("aria-pressed",run?"true":"false");
   b.querySelector(".mdpi").innerHTML=run?'<circle cx="12" cy="13.5" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9.5v4l2.5 2M9.5 3h5M12 3v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>':'<path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/>';
   b.querySelector("span").textContent=run?"ACT timer running":"Give heparin bolus and start ACT timer";b.setAttribute("aria-label",run?"ACT timer running. Use Clear at the bottom to end this case":"Give heparin bolus and start ACT timer")}
 function mdPlay(){var now=Date.now(),t=MD.tm2;
@@ -4925,7 +4928,9 @@ function mdClearAll(){mdQ(null);MD.log=[];MD.tm2=null;MD.kg=null;MD.ns={};$("mdK
 function mdState(){return {kg:MD.kg,uk:mdNum("mdUk")!=null?mdNum("mdUk"):MD.uk,ev:MD.ev,log:MD.log.map(function(x){var y={k:x.k,v:x.v,t:x.t};if(x.b)y.b=true;return y}),hu:$("mdHu").dataset.edited?$("mdHu").value:"",hm:$("mdHm").dataset.edited?$("mdHm").value:""}}
 function mdSaveNow(){if(!MD.log.length&&!MD.kg){$("mdSaveMsg").textContent="Enter a weight or log a dose first.";return}var h=mdHep().reduce(function(a,x){return a+x.v},0),n=MD.log.filter(function(x){return x.k==="a"}).length;
   savedAdd("med",mdState(),"Heparin",(MD.kg?mdF(MD.kg,1)+" kg · ":"")+h.toLocaleString("en-GB")+" U heparin · "+n+" ACT"+(n===1?"":"s"),"mdSaveMsg")}
-function mdRestore(o){MD.kg=o.kg||null;$("mdKg").value=o.kg?String(Math.round(o.kg)):"";if([50,70,100].indexOf(o.uk)>-1){MD.uk=o.uk;$("mdUk").value=""}else{$("mdUk").value=o.uk?String(o.uk):""}MD.ev=o.ev||60;MD.log=(o.log||[]).map(function(x){var y={k:x.k,v:x.v,t:x.t};if(x.b)y.b=true;return y});MD.tm2=null;MD.warned=false;
+function mdRestore(o){MD.kg=o.kg||null;$("mdKg").value=o.kg?String(Math.round(o.kg)):"";if([50,70,100].indexOf(o.uk)>-1){MD.uk=o.uk;$("mdUk").value=""}else{$("mdUk").value=o.uk?String(o.uk):""}MD.ev=o.ev||60;MD.log=(o.log||[]).map(function(x){var y={k:x.k,v:x.v,t:x.t};if(x.b)y.b=true;return y});MD.warned=false;
+  // a loaded stack that has a bolus carries on live: the ACT timer runs again from the last ACT (or the bolus), so ACTs and top-ups can be added straight away
+  var bo=MD.log.filter(function(x){return x.b})[0],acts=MD.log.filter(function(x){return x.k==="a"});MD.tm2=bo?{ref:acts.length?Math.max.apply(null,acts.map(function(x){return x.t})):bo.t,pausedMs:0,pausedAt:null}:null;
   ["Hu","Hm"].forEach(function(k){var v=o[k.toLowerCase()];if(v){$("md"+k).value=v;$("md"+k).dataset.edited="1"}else{delete $("md"+k).dataset.edited}});mdTab("hep");mdUpdate()}
 function mdSavedLines(o){return ["Heparin and ACT log","Weight: "+(o.kg?o.kg+" kg":"–")+" · bolus dose "+(o.uk||"–")+" U/kg"].concat((o.log||[]).map(function(x,i){return (i+1)+". "+mdTime(x.t)+" "+(x.k==="a"?"ACT "+x.v+" s":x.b?"Heparin Bolus +"+x.v+" U":"Heparin +"+x.v+" U")}))}
 // PDF of the heparin page: weight, bolus, timeline and protamine.
@@ -4948,7 +4953,7 @@ function pageClose(){pageShow("");try{if(PAGES[window.location.hash])window.hist
 function shareOpen(frag){
   var url=shareUrl(frag),q=null,box=$("qr"),sv=$("qrSave");try{q=qrcode(0,"L");q.addData(url);q.make()}catch(e){q=null}
   var png=q?qrPng(q):null;box.innerHTML="";sv.hidden=!q;
-  if(!q){box.appendChild(el("p","dnote","There are too many saved setups for a QR code. Send the link instead, or delete some saved setups."))}
+  if(!q){box.appendChild(el("p","dnote","There are too many saved stacks for a QR code. Send the link instead, or delete some saved stacks."))}
   else if(png){var im=document.createElement("img");im.src=png;im.alt="QR code with the link to this setup";box.appendChild(im);sv.href=png;sv.setAttribute("download","neurostack-setup.png")}
   else{var svg=qrSvg(q);box.innerHTML=svg;sv.href="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);sv.setAttribute("download","neurostack-setup.svg")}
   $("shareLink").value=url;
@@ -4979,7 +4984,7 @@ function el2(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=nul
 function convOpen(){sideSet(false);$("convDlg").hidden=false;convPos();shadeSync();convUpdate();$("convBtn").setAttribute("aria-expanded","true");$("convBtn").classList.add("on");
   // on touch screens the keyboard would push the page up, so the field is only focused where there is a mouse
   if(!(window.matchMedia&&window.matchMedia("(pointer:coarse)").matches))try{$("convIn").focus({preventScroll:true})}catch(e){$("convIn").focus()}}
-function sharedIn(rd,why){if(!rd){pageClose();actSay("The shared link could not be read"+(why?" ("+why+")":"")+".");return}var mg=savedMerge(rd);savedOpen(mg.entry,"Opened from a shared link."+(mg.added?" "+mg.added+" saved setup"+(mg.added>1?"s":"")+" added to Saved setups.":""))}
+function sharedIn(rd,why){if(!rd){pageClose();actSay("The shared link could not be read"+(why?" ("+why+")":"")+".");return}var mg=savedMerge(rd);savedOpen(mg.entry,"Opened from a shared link."+(mg.added?" "+mg.added+" saved stack"+(mg.added>1?"s":"")+" added to Saved stacks.":""))}
 function hashLoad(){var hs=window.location.hash||"",ma=/^#all=(.+)$/.exec(hs),my=/^#([yzpq])=([0-9A-Za-z]+)/.exec(hs);
   if(ma){sharedIn(savedAllRead(ma[1]),"old link format");return}
   if(my){var t=my[2],zip=my[1]==="z"||my[1]==="q",b;
