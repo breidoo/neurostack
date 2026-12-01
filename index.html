@@ -346,6 +346,12 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
 .lo-pos{color:#3fc59a;background:rgba(63,197,154,.12)}.lo-neg{color:#f0605a;background:rgba(240,96,90,.12)}.lo-neu{color:#e0b43a;background:rgba(224,180,58,.12)}
 .litkey{list-style:none;padding:0;margin:0 0 14px;display:flex;flex-direction:column;gap:6px}.litkey li{display:flex;align-items:baseline;gap:8px}.litkey .litout{flex:none;min-width:70px;text-align:center}
 .qrow{position:relative}.qrow>.ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted);pointer-events:none;z-index:1}#q{padding-left:40px}#litCount:empty{display:none}
+/* ACT timer: blue while counting down, yellow in the last 5 minutes, red once the check is due (box, phone bar and computer Meds pill) */
+.mdcase .mdtimer.run{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);border:1px solid var(--accent)}
+.mdcase .mdtimer.soon{background:var(--warnbg);color:var(--warn);border:1px solid var(--warn)}
+.mdcase.due .mdtimer{border:1px solid var(--bad)}
+.mdpin{border-color:var(--accent);color:var(--accent);background:var(--surface)}.mdpin.soon{border-color:var(--warn);color:var(--warn);background:var(--warnbg)}.mdpin.due{border-color:var(--bad);color:var(--bad);background:var(--badbg)}
+.mdhdt{border-color:var(--accent);color:var(--accent);background:transparent}.mdhdt.soon{border-color:var(--warn);color:var(--warn);background:var(--warnbg)}.mdhdt.due{color:var(--bad);border-color:var(--bad);background:var(--badbg)}
 </style>
 </head>
 <body>
@@ -4916,7 +4922,8 @@ function mdTick(){
   line.appendChild(el("span",null,left>0?"Next ACT check in "+fm(s):"ACT check due ("+fm(o)+" overdue)"));
   // when the interval is up the box turns red and counts the overdue time until an ACT result is added
   if(left<=0){box.classList.add("due");if(!MD.warned){MD.warned=true;try{if(navigator.vibrate)navigator.vibrate([200,100,200])}catch(e){}}}else MD.warned=false;
-  if(last){var m=Math.floor((Date.now()-last.t)/60000);line.appendChild(el("span","mdsep"," | "));line.appendChild(el("span","mdsince "+(m<=45?"ok":m<=60?"mid":"late"),m+" min since the last heparin dose"))}
+  // running: yellow box; due: red box
+  box.classList.toggle("run",left>300000);box.classList.toggle("soon",left>0&&left<=300000);
   box.appendChild(line);
   var la=mdLast("a");if(la){var c=mdActCls(la.v),l2=el("div","mdlast"+(c?" "+c:""));l2.textContent="Last ACT "+la.v+" s at "+mdTime(la.t)+(c==="ok"?" · in range":c==="low"?" · below 220 s":c==="high"?" · above 300 s":"");box.appendChild(l2)}
   $("mdCase").classList.toggle("due",box.classList.contains("due"));mdPinSync()}
@@ -4958,7 +4965,7 @@ document.addEventListener("input",reqSync,true);document.addEventListener("chang
 // only Pause stops it. This check runs on every page: it refreshes the Meds page when it is open and marks the Meds tab when a check is due.
 // the computer header shows the ACT countdown on the Meds tab (counts up in red once a check is due)
 function mdHdTimer(){var el=$("mdHdT"),l=mdLeft();if(l==null){el.hidden=true;el.textContent="";$("medBtn").setAttribute("aria-label","Medications");return}
-  var due=l<=0,sec=Math.floor(Math.abs(l)/1000),txt=(due?"+":"")+Math.floor(sec/60)+":"+("0"+sec%60).slice(-2);el.hidden=false;el.textContent=txt;el.classList.toggle("due",due);
+  var due=l<=0,sec=Math.floor(Math.abs(l)/1000),txt=(due?"+":"")+Math.floor(sec/60)+":"+("0"+sec%60).slice(-2);el.hidden=false;el.textContent=txt;el.classList.toggle("due",due);el.classList.toggle("soon",!due&&l<=300000);
   $("medBtn").setAttribute("aria-label","Medications, "+(due?"ACT check due, "+txt+" overdue":"next ACT check in "+txt))}
 // on a phone browser (not the installed app), offer to add NeuroStack to the home screen; "Not now" hides it for 14 days
 var a2hsEv=null;
@@ -5008,7 +5015,7 @@ function mdPinSync(){var pin=$("mdPin"),t=MD.tm2,ph=window.matchMedia&&window.ma
   pin.hidden=!show;
   // on other pages the bar would cover the top of the page, so the page moves down to make room for it
   if(hd)hd.style.marginBottom=show&&away?(pin.offsetHeight+10)+"px":"";
-  if(!show)return;pin.style.top=(hb+6)+"px";var tl=$("mdTimer").querySelector(".mdtl");pin.textContent=tl?tl.textContent.replace(" since the last heparin dose"," since last heparin"):"";pin.classList.toggle("due",$("mdCase").classList.contains("due"))}
+  if(!show)return;pin.style.top=(hb+6)+"px";var tl=$("mdTimer").querySelector(".mdtl");pin.textContent=tl?tl.textContent.replace(" since the last heparin dose"," since last heparin"):"";pin.classList.toggle("due",$("mdCase").classList.contains("due"));var lf=mdLeft();pin.classList.toggle("soon",lf!=null&&lf>0&&lf<=300000)}
 window.addEventListener("scroll",function(){if(MD.tm2)mdPinSync()},{passive:true});
 function mdQ(k){$("mdQa").hidden=k!=="a";$("mdQh").hidden=k!=="h";$("mdActBtn").setAttribute("aria-expanded",k==="a"?"true":"false");$("mdTopBtn").setAttribute("aria-expanded",k==="h"?"true":"false");$("mdActBtn").classList.toggle("on",k==="a");$("mdTopBtn").classList.toggle("on",k==="h");
   if(k){var i=$(k==="a"?"mdAct":"mdTop");i.value="";i.focus()}}
