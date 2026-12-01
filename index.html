@@ -322,6 +322,10 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
 #mdActs[hidden]{display:none!important}.mdcase.mdoff{opacity:.45;filter:grayscale(1);border-color:var(--line);box-shadow:none}
 #medPage .mdkg{flex-wrap:nowrap}#medPage .mdkg .pdl{white-space:nowrap;flex:none}#medPage .mdkg .fin{flex:1 1 auto;width:auto;min-width:0}@media(min-width:900px){#medPage:has(#md_hep:not([hidden])) .mdkg{max-width:calc(100% - 320px)}}
 #savedList .srow:last-child{border-bottom:0;padding-bottom:0}
+/* timeline rows line up in columns: time | what | + | amount (right-aligned) | unit | Remove */
+.mdlog li{display:grid;grid-template-columns:2.9em 6.9em .8em 3.6em 1.1em minmax(0,1fr) auto;column-gap:6px}.mdlog .mdtfix{grid-column:1}.mdlog .mdkind{grid-column:2;min-width:0}.mdlog .mdplus{grid-column:3;margin:0;text-align:right}.mdlog .mded,.mdlog .mdedin{grid-column:4;justify-self:end;text-align:right}.mdlog .mdedin{width:5em}.mdlog .mdunit{grid-column:5}.mdlog .mdx{grid-column:7;margin-left:0}@media(max-width:480px){.mdlog li{grid-template-columns:2.9em 6.6em .7em 3.1em .9em minmax(0,1fr) auto;column-gap:5px;padding:0 4px}.mdlog .mdx{padding:0 8px;min-height:36px;font-size:12px}}
+#mdCase[hidden]{display:none!important}
+.mdprotnote{margin:10px 0 0;font-size:12.5px}
 </style>
 </head>
 <body>
@@ -504,6 +508,7 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
     <details id="mdProtD" class="mdprotd"><summary>Reverse heparin (protamine)<span id="mdProtS" class="mdprots"></span></summary>
     <div class="pdform"><label class="pdl" for="mdHu">Heparin given in the last 2–3 h (U)</label><input id="mdHu" class="fin mdn" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="6"><label class="pdl" for="mdHm">Minutes since the last heparin dose</label><input id="mdHm" class="fin mdn" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="4"></div>
     <div id="mdProt" class="wbrec pdres" hidden></div>
+    <p id="mdProtNote" class="dnote mdprotnote">Filled in automatically from the timeline.</p>
     </details>
    </div></div>
     <div id="mdActs" class="row pgact" hidden><button id="mdSave" class="savebtn" type="button"></button><button id="mdClear" class="ghost pgclr" type="button">Clear</button><button id="mdPdf" class="ghost vsave pgpdf" type="button"><svg class="ic pdfic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v5h5" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/><path d="M7.600 18.500v-5h1.200a1.400 1.400 0 0 1 0 2.800H7.600M11.400 13.500v5h.600a2.500 2.500 0 0 0 0-5zM15.600 18.500v-5h1.800M15.600 16h1.400" fill="none" stroke="currentColor" stroke-width="1.100" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Save as PDF</span></button></div>
@@ -4837,7 +4842,7 @@ function mdLeft(){var t=MD.tm2;if(!t)return null;var now=Date.now();return t.ref
 function mdPlayRender(){var b=$("mdGive"),t=MD.tm2,run=!!t,bo=null;MD.log.forEach(function(x){if(x.b)bo=x});
   // once the bolus is given its settings fold into one line
   // the bolus panel stays visible; once the bolus is given its dose choices are locked
-  $("mdSetup").hidden=false;$("mdSum").hidden=true;[].forEach.call(document.querySelectorAll("#md_hep [data-uk]"),function(x){x.disabled=run});$("mdUk").disabled=run;$("mdSetup").classList.toggle("mdlocked",run);$("mdActs").hidden=!run;$("mdCase").classList.toggle("mdoff",!run);$("mdCase").setAttribute("aria-disabled",run?"false":"true");$("mdActBtn").disabled=$("mdTopBtn").disabled=!run;if(!run)mdQ(null);if(run){var cu=mdNum("mdUk"),uk=cu!=null?cu:MD.uk;$("mdSum").textContent="Bolus "+(bo?bo.v.toLocaleString("en-GB")+" U":"–")+(MD.kg?" · "+uk+" U/kg · "+MD.kg+" kg":"")+(bo?" · given "+mdTime(bo.t):"")}b.disabled=run||MD.bolus==null;b.classList.toggle("on",!!run);b.setAttribute("aria-pressed",run?"true":"false");
+  $("mdSetup").hidden=false;$("mdSum").hidden=true;[].forEach.call(document.querySelectorAll("#md_hep [data-uk]"),function(x){x.disabled=run});$("mdUk").disabled=run;$("mdSetup").classList.toggle("mdlocked",run);$("mdActs").hidden=!run;$("mdCase").hidden=!run;$("mdActBtn").disabled=$("mdTopBtn").disabled=!run;if(!run)mdQ(null);if(run){var cu=mdNum("mdUk"),uk=cu!=null?cu:MD.uk;$("mdSum").textContent="Bolus "+(bo?bo.v.toLocaleString("en-GB")+" U":"–")+(MD.kg?" · "+uk+" U/kg · "+MD.kg+" kg":"")+(bo?" · given "+mdTime(bo.t):"")}b.disabled=run||MD.bolus==null;b.classList.toggle("on",!!run);b.setAttribute("aria-pressed",run?"true":"false");
   b.querySelector(".mdpi").innerHTML=run?'<circle cx="12" cy="13.5" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9.5v4l2.5 2M9.5 3h5M12 3v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>':'<path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/>';
   b.querySelector("span").textContent=run?"ACT timer running":"Give heparin bolus and start ACT timer";b.setAttribute("aria-label",run?"ACT timer running. Use Clear at the bottom to end this case":"Give heparin bolus and start ACT timer")}
 function mdPlay(){var now=Date.now(),t=MD.tm2;
