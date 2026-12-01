@@ -330,6 +330,7 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
 @media(min-width:641px){.head .mdhdt:not([hidden]){display:inline-block}}
 .mdtot{margin:10px 0 0;padding:10px 6px 0;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}.mdtot b{color:var(--ink);margin-left:6px}
 .a2hs{position:fixed;left:10px;right:10px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--accent);border-radius:14px;background:var(--surface);color:var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.5)}.a2hs[hidden],html.typing .a2hs{display:none!important}.a2hsic{width:44px;height:44px;border-radius:10px;flex:none}.a2hsb{flex:1;min-width:0}.a2hsb b{font-size:15px}.a2hsb p{margin:4px 0 10px;font-size:13.5px;color:var(--muted);line-height:1.45}.a2hsr{display:flex;gap:8px}.a2hsr button{min-height:44px;padding:0 18px;flex:1}.a2hs .shic{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin:0 2px}
+.mdkgmax{margin:6px 0 0;font-size:13px;color:var(--bad)}.mdkgmax[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -490,7 +491,7 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
 <section id="medPage" class="wbpage" aria-label="Medications" hidden>
   <div class="wbhead"><h1 class="wbtitle">Medications</h1></div>
   <div class="mdtabs" role="group" aria-label="Topic"><button class="v3b on" data-tab="hep" type="button" aria-pressed="true">Heparin</button><button class="v3b" data-tab="ap" type="button" aria-pressed="false">Antiplatelets</button></div>
-  <div class="pdform mdkg"><label class="pdl" for="mdKg">Patient weight (kg)</label><input id="mdKg" aria-required="true" class="fin mdn" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="5" placeholder="e.g. 75"></div>
+  <div class="pdform mdkg"><label class="pdl" for="mdKg">Patient weight (kg)</label><input id="mdKg" aria-required="true" class="fin mdn" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="3" placeholder="e.g. 75"></div><p id="mdKgMax" class="mdkgmax" role="status" hidden>The maximum weight is 300 kg.</p>
 
   <div id="md_hep" class="mdpanel">
    <div class="mdcols"><div class="mdcol1">
@@ -537,6 +538,9 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
     <li>Glycoprotein IIb/IIIa inhibitors in neurointervention, Table 1. Interv Neuroradiol, doi:10.1177/15910199211015038: platelet activity back to normal after about 4 h (eptifibatide), 3–4 h (tirofiban) and 48–72 h (abciximab). Eptifibatide (StatPearls) and tirofiban (Ann Med 2023;55:2233425): 4–8 h. Eptifibatide label bolus 180 µg/kg.</li>
     <li>Abciximab (ReoPro) prescribing information: label bolus 0.25 mg/kg, effect largely reversed by platelet transfusion. No longer marketed in the US (2019) and several European countries.</li>
     <li>Bentracimab: REVERSE-IT (Bhatt DL et al., presented ACC 2025; NEJM Evid 2022): 6 g IV over 10 min, then 6 g over 4 h, then 6 g over 12 h. Investigational; availability depends on country.</li>
+    <li>Aspirin / extended-release dipyridamole (Aggrenox) US label: 1 capsule (25 mg / 200 mg) twice daily; dipyridamole terminal half-life about 15.5 h.</li>
+    <li>Triflusal: Matías-Guiu J et al. TACIP. Stroke 2003;34:840 (600 mg daily); Murdoch D, Plosker GL. Triflusal review, Drugs 2006 (HTB half-life about 34 h after one dose); repeated-dose pharmacokinetic study (HTB half-life about 48–50 h).</li>
+    <li>Indobufen: Lee SH et al. Platelets 2016 (200 mg twice daily; effect fades faster than aspirin's); Liu J et al. Pharmaceutics 2023;15:2135 (reversible COX-1 inhibition).</li>
     <li>Clopidogrel, prasugrel and ticagrelor prescribing information: stop 5, 7 and 5 days before elective surgery. Prasugrel: 60 mg loading dose, then 10 mg daily; consider 5 mg daily below 60 kg (DailyMed, 2025).</li>
     <li>Tirofiban (Aggrastat) US prescribing information: 25 µg/kg within 5 min, then 0.15 µg/kg/min; 0.075 µg/kg/min if creatinine clearance ≤ 60 mL/min.</li>
     <li>Eptifibatide (Integrilin) prescribing information: 180 µg/kg bolus (maximum 22.6 mg), then 2 µg/kg/min (maximum 15 mg/h); 1 µg/kg/min if creatinine clearance below 50 mL/min (maximum 7.5 mg/h).</li>
@@ -4776,12 +4780,27 @@ var MDAP=[
    ld:"0.25 mg/kg (label; Ma et al. table: 0.20 mg/kg)",ldw:function(w){return mdF(0.25*w,1)+" mg (table: "+mdF(0.2*w,1)+" mg)"},
    md:"0.125 µg/kg/min, maximum 10 µg/min",mdw:function(w){var v=0.125*w;return mdF(mdCap(v,10),1)+" µg/min"+(v>10?" (label maximum)":"")},
    on:"15 min",hl:"~10–30 min (bound to platelets for much longer)",
-   off:"Platelet function back after about 48–72 h. No longer marketed in the US and several European countries"}
+   off:"Platelet function back after about 48–72 h. No longer marketed in the US and several European countries"},
+  {n:"Dipyridamole + aspirin (extended-release)",k:"Phosphodiesterase inhibitor plus COX-1 inhibitor",rt:"Oral",rv:"p2",
+   ld:"None",md:"1 capsule (200 mg extended-release dipyridamole + 25 mg aspirin) twice daily (label). If headaches are intolerable at the start: 1 capsule at bedtime plus low-dose aspirin in the morning, back to twice daily within a week",
+   hl:"~15.5 h (dipyridamole, terminal phase)",
+   off:"Aspirin part irreversible, dipyridamole part reversible. Not interchangeable with the separate tablets (label)"},
+  {n:"Indobufen",k:"COX-1 inhibitor, reversible",rt:"Oral",rv:"rev",
+   ld:"None",md:"100–200 mg twice daily",
+   off:"Reversible: the effect fades faster than aspirin's after stopping",
+   nt:"Used mainly in Italy and China; not available in the US or UK"},
+  {n:"Triflusal",k:"COX-1 inhibitor, irreversible (aspirin-like); active metabolite HTB",rt:"Oral",rv:"p2",
+   ld:"None",md:"600 mg daily, as one dose or 300 mg twice daily (TACIP trial dose)",on:"~1 h (peak level)",hl:"~34–50 h (active metabolite HTB)",
+   off:"Irreversible, like aspirin",
+   nt:"Available in Spain, other European and Latin American countries and South Korea; not in the US or UK"}
 ];
+// cards are shown in alphabetical order
+MDAP.sort(function(a,b){return a.n.localeCompare(b.n)});
 // Text for each reversal group. "calc" groups get a dose worked out for the weight and whether neurosurgery is planned.
 var MDRV={
   p2:{calc:true,d:["Desmopressin 0.4 µg/kg IV, single dose (suggested, low-quality evidence).","Platelets only if neurosurgery is planned: test platelet function first where possible; one single-donor apheresis unit (= 6 pooled units, or 1 random-donor unit per 10 kg). Repeat only if the test stays abnormal or bleeding continues.","No platelet transfusion if neurosurgery is not planned: the 2022 AHA/ASA guideline notes that it appears to worsen outcome (PATCH trial)."]},
   tic:{calc:true,d:["Desmopressin 0.4 µg/kg IV, and platelets only if neurosurgery is planned, as for the other P2Y12 inhibitors.","Transfused platelets work less well, because ticagrelor still circulating binds to them too.","Bentracimab (investigational; availability depends on country): 6 g IV over 10 min, then 6 g over 4 h, then 6 g over 12 h (REVERSE-IT). Fixed dose, not weight-based."]},
+  rev:{d:["Stop the drug. Its effect is reversible and wears off as it is cleared.","The sources give no dose-specific reversal recommendation."]},
   cil:{d:["Stop the drug. Its effect is reversible and fades as it is cleared (half-life about 11–13 h).","The sources give no dose-specific reversal recommendation."]},
   can:{d:["Stop the infusion. Platelet function returns to normal within about 60 min (half-life 3–6 min)."]},
   gp:{d:["Stop the infusion. Platelet function returns after about 4–8 h. Eptifibatide and tirofiban are cleared mainly by the kidneys, so it takes longer in renal failure.","The guideline suggests against platelet transfusion: these drugs block the transfused platelets too."]},
@@ -4893,8 +4912,8 @@ function mdRevCalc(box){var out=box.querySelector(".mdrvout");if(!out)return;var
   if(box.getAttribute("data-rv")==="tic")out.appendChild(el("div","pdsub","Bentracimab, where available: 6 g IV over 10 min, then 6 g over 4 h, then 6 g over 12 h (18 g in total)."))}
 // Cards are built once; weight-based lines and reversal results are refreshed in place, so open boxes and the cursor stay put.
 function mdApBuild(){var box=$("mdAp");box.innerHTML="";MDAP.forEach(function(a,i){var c=el("article","mdcard");c.appendChild(el("h3",null,a.n));c.appendChild(el("div","mdk",a.k+" · "+a.rt));var dl=el("dl");
-  var row=function(t,v,fn){dl.appendChild(el("dt",null,t));dl.appendChild(el("dd",null,v));if(fn){var x=el("dd","mdcalc");x.setAttribute("data-ap",i);x.setAttribute("data-f",fn);dl.appendChild(el("dt",null,""));dl.appendChild(x)}};
-  row("Loading / bolus",a.ld,a.ldw?"ldw":null);row("Maintenance",a.md,a.mdw?"mdw":null);row("Onset",a.on);row("Half-life",a.hl);row("Effect",a.off);c.appendChild(dl);
+  var row=function(t,v,fn){if(!v)return;dl.appendChild(el("dt",null,t));dl.appendChild(el("dd",null,v));if(fn){var x=el("dd","mdcalc");x.setAttribute("data-ap",i);x.setAttribute("data-f",fn);dl.appendChild(el("dt",null,""));dl.appendChild(x)}};
+  row("Loading / bolus",a.ld,a.ldw?"ldw":null);row("Maintenance",a.md,a.mdw?"mdw":null);row("Onset",a.on);row("Half-life",a.hl);row("Effect",a.off);row("Availability",a.nt);c.appendChild(dl);
   var b=el("button","ghost mdrvb","Reversal");b.type="button";b.setAttribute("aria-expanded","false");var rb=mdRevBox(a.rv,"ap"+i);rb.hidden=true;
   b.onclick=function(){var open=rb.hidden;rb.hidden=!open;b.setAttribute("aria-expanded",open?"true":"false");b.classList.toggle("on",open);if(open)mdRevCalc(rb)};
   c.appendChild(b);c.appendChild(rb);box.appendChild(c)})}
@@ -4929,7 +4948,7 @@ function a2hsClose(){try{localStorage.setItem("neurostack.a2hs.v1",String(Date.n
 function mdGlobalTick(){reqSync();var t=MD.tm2,due=!!(t&&mdLeft()<=0);$("medBtn").classList.toggle("due",due);mdHdTimer();
   if($("medPage").hidden){if(due&&!MD.warned){MD.warned=true;try{if(navigator.vibrate)navigator.vibrate([200,100,200])}catch(e){}}if(t)mdTick();else mdPinSync();return}mdTick();mdProtRender()}
 function mdBind(){
-  mdLoad();if(MD.kg)$("mdKg").value=String(Math.round(MD.kg));mdApBuild();MD.tm=setInterval(mdGlobalTick,1000);$("a2hsNo").onclick=a2hsClose;$("a2hsGo").onclick=function(){var e=a2hsEv;if(!e)return;a2hsEv=null;e.prompt();(e.userChoice||Promise.resolve({})).then(function(c){if(c&&c.outcome==="accepted"){try{localStorage.setItem("neurostack.a2hs.v1","installed")}catch(x){}$("a2hs").hidden=true}else a2hsClose()})};setTimeout(a2hsCheck,1500);reqSync();$("mdSave").innerHTML=$("saveBtn").querySelector("svg").outerHTML+"<span>Save</span>";$("mdSave").onclick=mdSaveNow;$("mdPdf").onclick=function(){savePdf(medPages(),"neurostack-timeline.pdf",function(t){$("mdSaveMsg").textContent=t||""})};
+  mdLoad();if(MD.kg>MDKGMAX)MD.kg=MDKGMAX;if(MD.kg)$("mdKg").value=String(Math.round(MD.kg));mdKgCap();mdApBuild();MD.tm=setInterval(mdGlobalTick,1000);$("a2hsNo").onclick=a2hsClose;$("a2hsGo").onclick=function(){var e=a2hsEv;if(!e)return;a2hsEv=null;e.prompt();(e.userChoice||Promise.resolve({})).then(function(c){if(c&&c.outcome==="accepted"){try{localStorage.setItem("neurostack.a2hs.v1","installed")}catch(x){}$("a2hs").hidden=true}else a2hsClose()})};setTimeout(a2hsCheck,1500);reqSync();$("mdSave").innerHTML=$("saveBtn").querySelector("svg").outerHTML+"<span>Save</span>";$("mdSave").onclick=mdSaveNow;$("mdPdf").onclick=function(){savePdf(medPages(),"neurostack-timeline.pdf",function(t){$("mdSaveMsg").textContent=t||""})};
   [].forEach.call(document.querySelectorAll("#medPage .mdn"),function(i){mdWhole(i);i.addEventListener("input",function(){if(i.id==="mdHu"||i.id==="mdHm")i.dataset.edited="1";mdUpdate()})});
   // an emptied protamine field goes back to the figure worked out from the timeline when you leave it
   ["mdHu","mdHm"].forEach(function(id){$(id).addEventListener("blur",function(){if(!this.value.trim()){delete this.dataset.edited;mdUpdate()}})});
@@ -4968,7 +4987,10 @@ function mdClearAll(){mdQ(null);MD.log=[];MD.tm2=null;MD.kg=null;MD.ns={};$("mdK
 function mdState(){return {kg:MD.kg,uk:mdNum("mdUk")!=null?mdNum("mdUk"):MD.uk,ev:MD.ev,log:MD.log.map(function(x){var y={k:x.k,v:x.v,t:x.t};if(x.b)y.b=true;return y}),hu:$("mdHu").dataset.edited?$("mdHu").value:"",hm:$("mdHm").dataset.edited?$("mdHm").value:""}}
 function mdSaveNow(){if(!MD.log.length&&!MD.kg){$("mdSaveMsg").textContent="Enter a weight or log a dose first.";return}var h=mdHep().reduce(function(a,x){return a+x.v},0),n=MD.log.filter(function(x){return x.k==="a"}).length;
   savedAdd("med",mdState(),"Heparin",(MD.kg?mdF(MD.kg,1)+" kg · ":"")+h.toLocaleString("en-GB")+" U heparin · "+n+" ACT"+(n===1?"":"s"),"mdSaveMsg")}
-function mdRestore(o){MD.kg=o.kg||null;$("mdKg").value=o.kg?String(Math.round(o.kg)):"";if([50,70,100].indexOf(o.uk)>-1){MD.uk=o.uk;$("mdUk").value=""}else{$("mdUk").value=o.uk?String(o.uk):""}MD.ev=o.ev||60;MD.log=(o.log||[]).map(function(x){var y={k:x.k,v:x.v,t:x.t};if(x.b)y.b=true;return y});MD.warned=false;
+// patient weight is capped at 300 kg everywhere: anything higher is brought down to 300 with a short note
+var MDKGMAX=300,mdKgT=null;
+function mdKgCap(){var i=$("mdKg");i.addEventListener("input",function(){var v=parseInt(i.value,10);if(v>MDKGMAX){i.value=String(MDKGMAX);var n=$("mdKgMax");n.hidden=false;clearTimeout(mdKgT);mdKgT=setTimeout(function(){n.hidden=true},4000)}},true)}
+function mdRestore(o){MD.kg=o.kg?Math.min(o.kg,MDKGMAX):null;$("mdKg").value=o.kg?String(Math.round(o.kg)):"";if([50,70,100].indexOf(o.uk)>-1){MD.uk=o.uk;$("mdUk").value=""}else{$("mdUk").value=o.uk?String(o.uk):""}MD.ev=o.ev||60;MD.log=(o.log||[]).map(function(x){var y={k:x.k,v:x.v,t:x.t};if(x.b)y.b=true;return y});MD.warned=false;
   // a loaded stack that has a bolus carries on live: the ACT timer runs again from the last ACT (or the bolus), so ACTs and top-ups can be added straight away
   var bo=MD.log.filter(function(x){return x.b})[0],acts=MD.log.filter(function(x){return x.k==="a"});MD.tm2=bo?{ref:acts.length?Math.max.apply(null,acts.map(function(x){return x.t})):bo.t,pausedMs:0,pausedAt:null}:null;
   ["Hu","Hm"].forEach(function(k){var v=o[k.toLowerCase()];if(v){$("md"+k).value=v;$("md"+k).dataset.edited="1"}else{delete $("md"+k).dataset.edited}});mdTab("hep");mdUpdate()}
