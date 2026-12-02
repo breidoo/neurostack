@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="4e1735cc6d9c">
+<meta name="ns-version" content="09ab05ac2c14">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -5587,7 +5587,7 @@ function caHandleSet(V,k,end,ix,iy){var m=V.m[k];if(!m)return;var ax=m.x0+(m.x1-
 // Undo: each view keeps the lines as they were before each change (tap, drawn line, moved end, second tap of a length)
 function caSnapM(V){var o={};Object.keys(V.m).forEach(function(k){o[k]=V.m[k]});return o}
 function caPush(){var V=caView();if(!V)return;var h=CA.hist[CA.view]||(CA.hist[CA.view]=[]);h.push({m:caSnapM(V),ls:CA.lenStart});if(h.length>50)h.shift()}
-function caWipe(){var V=caView();if(!V||!Object.keys(V.m).length)return;caPush();V.m={};CA.lenStart=null;CA.tool=null;caNext();caRender();$("caHint").textContent="All measurements in this view cleared. Undo brings them back."}
+function caWipe(){var V=caView();if(!V||!Object.keys(V.m).length)return;caPush();V.m={};CA.lenStart=null;CA.tool=null;caNext();caRender()}
 function caUndo(){var V=caView(),h=CA.hist[CA.view];if(!V||!h||!h.length)return;var x=h.pop();V.m=x.m;CA.lenStart=x.ls||null;caNext();if(CA.lenStart)CA.tool="len";caRender()}
 // Info pop-up: the controls for this kind of device (touch screen or mouse)
 function caIsTouch(){try{return window.matchMedia("(pointer: coarse)").matches||(window.matchMedia("(hover: none)").matches&&navigator.maxTouchPoints>0)}catch(e){return "ontouchstart" in window}}
