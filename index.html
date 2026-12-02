@@ -4232,7 +4232,7 @@ function viewBlock(W,P){
   var yL=msg("csMsg",P,344,44);
   // sagittal view, rebuilt from the positions used on the page
   var SX=P+330,sag=document.querySelector("#bars .sag"),SW=W-SX-P-(sag?+sag.getAttribute("data-resv")||14:14),SY=30,sagH=sag?parseFloat(sag.style.height)||0:0,edge='stroke="rgba(0,0,0,.5)" stroke-width="1"';
-  rtx(o,SX,14,"Lengths (sagittal view)",13,C.muted,600);
+  rtx(o,SX,14,"Lengths",13,C.muted,600);
   if(sag)[].forEach.call(sag.children,function(e){
     var l=SX+(parseFloat(e.style.left)||0)/100*SW,wd=(parseFloat(e.style.width)||0)/100*SW,t=SY+(parseFloat(e.style.top)||0),h=parseFloat(e.style.height)||0,k=e.classList;
     var box=function(fill){o.push('<rect class="sg" x="'+l.toFixed(1)+'" y="'+t+'" width="'+Math.max(wd,0.5).toFixed(1)+'" height="'+h+'" fill="'+fill+'" '+edge+'/>')};
