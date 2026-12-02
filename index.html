@@ -372,6 +372,7 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
 @media(min-width:680px){.wbtwo{grid-template-columns:420px minmax(0,1fr);column-gap:20px;row-gap:0;align-items:start}.wbtwo>div:first-child{display:contents}.wbtwo .v3bar,.wbtwo .fittag{grid-column:1/-1}.wbtwo .wbsvg{grid-column:1;grid-row:3;margin:0}.wbtwo>div:last-child{grid-column:2;grid-row:3;min-width:0}.wbtwo .wbchk{margin:0;padding:4px 16px;background:var(--bg);border:1px solid var(--line);border-radius:10px;line-height:1.45}.wbtwo .wbchk li{padding:12px 0 12px 22px}.wbtwo .wbchk li:before{top:17px}.wbtwo .wbchk li:last-child{border-bottom:0}}
 .mdtrow{display:flex;align-items:flex-end;gap:12px;margin:0 0 12px}.mdtrow>.mdtimer{flex:1 1 auto;min-width:0;margin:0!important}.mdevw{flex:none;display:flex;flex-direction:column;gap:4px}.mdevw .mdlab{margin:0;font-size:12px;color:var(--muted);white-space:nowrap}.mdevw .mdseg.mdev{margin:0;flex-wrap:nowrap;gap:4px}.mdevw .mdb{min-height:44px;padding:0 10px;white-space:nowrap}.mdtrow>.mdtimer{min-height:44px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center}
 @media(max-width:520px){.mdtrow{flex-direction:column;align-items:stretch;gap:8px}.mdevw{flex-direction:row;align-items:center;justify-content:space-between;gap:8px}.mdevw .mdb{min-height:44px;padding:0 9px}}
+.mhow{grid-column:2/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:inherit;margin:4px 0 6px}.mhow svg{display:block;width:100%;max-width:250px;height:auto;background:var(--bg);border:1px solid var(--line);border-radius:10px}.mhow text{font-family:inherit}@media(max-width:520px){.mhow{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -447,8 +448,9 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
     <label for="wbW1">Width (mm)</label><input id="wbW1" aria-required="true" class="fin wbin" type="text" inputmode="decimal" autocomplete="off" aria-label="Width, projection 1, mm"><input id="wbW2" aria-required="true" class="fin wbin" type="text" inputmode="decimal" autocomplete="off" aria-label="Width, projection 2, mm">
     <label for="wbH1">Height (mm)</label><input id="wbH1" aria-required="true" class="fin wbin" type="text" inputmode="decimal" autocomplete="off" aria-label="Height, projection 1, mm"><input id="wbH2" aria-required="true" class="fin wbin" type="text" inputmode="decimal" autocomplete="off" aria-label="Height, projection 2, mm">
     <label for="wbN1">Neck (mm)</label><input id="wbN1" class="fin wbin" type="text" inputmode="decimal" autocomplete="off" aria-label="Neck, projection 1, mm"><input id="wbN2" class="fin wbin" type="text" inputmode="decimal" autocomplete="off" aria-label="Neck, projection 2, mm">
+    <figure class="mhow" data-neck="1" aria-label="How to measure in projection 1 and projection 2"></figure>
   </div>
-  <p class="dnote wbhow">Measure the aneurysm in two orthogonal (right-angle) projections, in mm. Leave out blebs, secondary lobes and narrowed domes.</p>
+  <p class="dnote wbhow">Measure the same aneurysm in two views at right angles to each other, in mm. Width: the widest part. Height: from the neck to the top of the dome. Leave out blebs, secondary lobes and narrowed domes.</p>
   <p id="wbCalc" class="wbcalc" role="status" hidden></p>
   <div id="wbOut" hidden>
     <div id="wbRec" class="wbrec"></div>
@@ -483,10 +485,11 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
     <span></span><span class="wbh">Projection 1</span><span class="wbh">Projection 2</span>
     <label for="cpW1">Width (mm)</label><input id="cpW1" aria-required="true" class="fin cpin" type="text" inputmode="decimal" autocomplete="off" aria-label="Width, projection 1, mm"><input id="cpW2" aria-required="true" class="fin cpin" type="text" inputmode="decimal" autocomplete="off" aria-label="Width, projection 2, mm">
     <label for="cpH1">Height (mm)</label><input id="cpH1" aria-required="true" class="fin cpin" type="text" inputmode="decimal" autocomplete="off" aria-label="Height, projection 1, mm"><input id="cpH2" aria-required="true" class="fin cpin" type="text" inputmode="decimal" autocomplete="off" aria-label="Height, projection 2, mm">
+    <figure class="mhow" aria-label="How to measure in projection 1 and projection 2"></figure>
     <span></span><label class="wbh wbh2" for="cpTarget">Packing density to plan for (%)</label><label class="wbh wbh2" for="cpWire">Coil wire (primary) diameter</label>
     <span></span><input id="cpTarget" class="fin cpin" type="text" inputmode="decimal" autocomplete="off" value="24"><select id="cpWire" class="fin"><option value="0.010">0.010″ (0.25 mm)</option><option value="0.011">0.011″ (0.28 mm)</option><option value="0.012">0.012″ (0.30 mm)</option><option value="0.0135">0.0135″ (0.34 mm)</option><option value="0.014">0.014″ (0.36 mm)</option><option value="0.015">0.015″ (0.38 mm)</option></select>
   </div>
-  <p class="dnote wbhow">Measure the aneurysm in two orthogonal (right-angle) projections, in mm. Leave out blebs, secondary lobes and narrowed domes.</p>
+  <p class="dnote wbhow">Measure the same aneurysm in two views at right angles to each other, in mm. Width: the widest part. Height: from the neck to the top of the dome. Leave out blebs, secondary lobes and narrowed domes.</p>
   <p id="cpCalc" class="wbcalc" role="status" hidden></p>
   <div id="cpOut" hidden>
     <div id="cpRec" class="wbrec"></div>
@@ -4541,6 +4544,26 @@ function wbChart(W,H){var ci=wbIdx(WEBSL.c,WEBSL.cmax,W),ri=wbIdx(WEBSL.r,WEBSL.
   if(ci>=0&&ri>=0&&WEBSL.cells[o.slh].indexOf(o.slw)>-1)o.sl=wbDev("SL",o.slw,o.slh);o.out=ci<0||ri<0;return o}
 // Microcatheter by device width (IFU table). Half sizes, 3 mm and 2 mm high devices exist only in the WEB 17 series.
 function wbMcs(d){if(d.w<4||d.w%1||(d.k==="SL"&&d.h===2))return["VIA 17"];if(d.w<=7)return["VIA 21"];return d.w<=9?["VIA 27"]:["VIA 33"]}
+// Measuring guide for the WEB and coil pages: the same aneurysm seen in two views at right angles, with width, height and (WEB) neck marked.
+function mhowSvg(k,neck,v){v=v||{};var fm=function(x){return (Math.round(x*100)/100)+" mm"},w=k?78:104,h=k?118:108,n=k?40:50,cx=98,y0=172,o=[],a=4.5,
+    W="var(--accent)",H="var(--warn)",N="var(--ok)",
+    hz=function(x1,x2,y,c){return '<path d="M'+x1+' '+y+'H'+x2+'M'+(x1+a+2)+' '+(y-a)+'L'+x1+' '+y+'L'+(x1+a+2)+' '+(y+a)+'M'+(x2-a-2)+' '+(y-a)+'L'+x2+' '+y+'L'+(x2-a-2)+' '+(y+a)+'" stroke="'+c+'" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'},
+    vt=function(x,y1,y2,c){return '<path d="M'+x+' '+y1+'V'+y2+'M'+(x-a)+' '+(y1+a+2)+'L'+x+' '+y1+'L'+(x+a)+' '+(y1+a+2)+'M'+(x-a)+' '+(y2-a-2)+'L'+x+' '+y2+'L'+(x+a)+' '+(y2-a-2)+'" stroke="'+c+'" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'},
+    sac='M'+(cx-n/2)+' '+y0+'C'+(cx-n/2)+' '+(y0-h*.15)+' '+(cx-w/2)+' '+(y0-h*.2)+' '+(cx-w/2)+' '+(y0-h*.55)+'C'+(cx-w/2)+' '+(y0-h*.9)+' '+(cx-w*.28)+' '+(y0-h)+' '+cx+' '+(y0-h)+'C'+(cx+w*.28)+' '+(y0-h)+' '+(cx+w/2)+' '+(y0-h*.9)+' '+(cx+w/2)+' '+(y0-h*.55)+'C'+(cx+w/2)+' '+(y0-h*.2)+' '+(cx+n/2)+' '+(y0-h*.15)+' '+(cx+n/2)+' '+y0;
+  o.push('<text x="10" y="20" font-size="17" font-weight="700" fill="var(--ink)">Projection '+(k+1)+'</text>');
+  o.push('<text x="10" y="38" font-size="13" fill="var(--muted)">'+(k?"turned about 90°":"working view")+'</text>');
+  o.push('<path d="M6 '+y0+'H'+(cx-n/2)+sac.slice(sac.indexOf("C"))+'H214V'+(y0+26)+'H6Z" fill="#5a2329"/>');
+  o.push('<path d="M6 '+y0+'H'+(cx-n/2)+sac.slice(sac.indexOf("C"))+'H214M6 '+(y0+26)+'H214" fill="none" stroke="#e58b93" stroke-width="2" stroke-linejoin="round"/>');
+  o.push('<path d="M'+(cx-n/2-10)+' '+y0+'H'+(cx+n/2+10)+'" stroke="#fff" stroke-width="1" stroke-dasharray="3 3" opacity=".6"/>');
+  var wy=y0-h*.55;o.push(hz(cx-w/2+3,cx+w/2-3,wy,W)+'<text x="'+cx+'" y="'+(wy-7)+'" text-anchor="middle" font-size="16" font-weight="700" fill="'+W+'">Width</text>'+(v.w!=null?'<text class="mhv" x="'+cx+'" y="'+(wy+19)+'" text-anchor="middle" font-size="15" font-weight="700" fill="'+W+'">'+fm(v.w)+'</text>':''));
+  var hx=cx+w/2+16;o.push('<path d="M'+(cx+6)+' '+(y0-h)+'H'+(hx+5)+'" stroke="'+H+'" stroke-width="1" stroke-dasharray="2 3" opacity=".8"/>'+vt(hx,y0-h,y0,H)+'<text transform="translate('+(hx+17)+' '+(y0-h/2)+') rotate(-90)" text-anchor="middle" font-size="16" font-weight="700" fill="'+H+'">'+(v.h!=null?'<tspan class="mhv">'+fm(v.h)+'</tspan>':'Height')+'</text>');
+  if(neck)o.push(hz(cx-n/2+2,cx+n/2-2,y0+13,N)+'<text x="'+cx+'" y="'+(y0+44)+'" text-anchor="middle" font-size="16" font-weight="700" fill="'+N+'">Neck'+(v.n!=null?'<tspan class="mhv"> '+fm(v.n)+'</tspan>':'')+'</text>');
+  return '<svg viewBox="0 0 220 '+(neck?224:208)+'" role="img" aria-label="Projection '+(k+1)+': width across the widest part of the aneurysm, height from the neck to the top of the dome'+(neck?", neck across the opening":"")+'">'+o.join("")+'</svg>'}
+// The numbers typed in each projection column are written on that projection's picture.
+function mhowRender(){[].forEach.call(document.querySelectorAll(".mhow"),function(f){var nk=f.hasAttribute("data-neck"),p=nk?"wb":"cp",g=function(id){return $(id)?wbNum(id):null};
+  f.innerHTML=[1,2].map(function(i){return mhowSvg(i-1,nk,{w:g(p+"W"+i),h:g(p+"H"+i),n:nk?g(p+"N"+i):null})}).join("")})}
+mhowRender();
+[].forEach.call(document.querySelectorAll(".wbin,.cpin"),function(x){x.addEventListener("input",mhowRender)});
 function wbMeas(){var w1=wbNum("wbW1"),w2=wbNum("wbW2"),h1=wbNum("wbH1"),h2=wbNum("wbH2"),n1=wbNum("wbN1"),n2=wbNum("wbN2");if(w1==null||w2==null||h1==null||h2==null)return null;
   var m={W:wbR1((w1+w2)/2),H:wbR1(Math.min(h1,h2)),N:n1!=null&&n2!=null?wbR1((n1+n2)/2):n1!=null?n1:n2};m.ratio=m.N?Math.round(m.W/m.N*100)/100:null;return m}
 // Deployed outline used for the drawing only: the device cannot be wider than the aneurysm, and the height it gains is taken as equal to the width it loses.
@@ -4582,7 +4605,7 @@ function wbInterRender(viaName){var r=wbInter(viaName),box=$("wbInt");box.innerH
   r.rows.forEach(function(x){var row=el("div","wbrow"+(x.best===3?" off":"")),ch=el("div","wbchips");row.appendChild(el("div","",x.d.name));x.chips.forEach(function(c){var s=el("span","wbchip"+(c.c?" "+c.c:""),c.t);if(c.tip)s.title=c.tip;ch.appendChild(s)});row.appendChild(ch);box.appendChild(row)});
   var nfit=r.rows.filter(function(x){return x.best!==3}).length;$("wbIntSum").textContent="Intermediate catheters the microcatheter can be used through"+(r.via?" ("+nfit+")":"");
   if(r.narrow)box.appendChild(el("div","wbrow off",r.narrow+" other catheter"+(r.narrow>1?"s":"")+" in the dataset "+(r.narrow>1?"are":"is")+" too narrow for "+viaName+"."))}
-function wbUpdate(){var m=wbMeas(),out=$("wbOut");if(!m){out.hidden=true;$("wbCalc").textContent="";$("wbCalc").hidden=true;return}$("wbCalc").hidden=false;
+function wbUpdate(){mhowRender();var m=wbMeas(),out=$("wbOut");if(!m){out.hidden=true;$("wbCalc").textContent="";$("wbCalc").hidden=true;return}$("wbCalc").hidden=false;
   $("wbCalc").innerHTML="Average width <b>"+m.W.toFixed(1)+" mm</b> · smallest height <b>"+m.H.toFixed(1)+" mm</b>"+(m.N?" · "+(wbNum("wbN1")!=null&&wbNum("wbN2")!=null?"average ":"")+"neck <b>"+m.N.toFixed(1)+" mm</b> · width-to-neck ratio <b>"+m.ratio.toFixed(2)+"</b>":"");
   var ch=wbChart(m.W,m.H),rec=ch.sl||null,rb=$("wbRec"),all=wbAll();out.hidden=false;rb.innerHTML="";rb.className="wbrec"+(rec?"":" none");
   if(rec){rb.appendChild(el("div","wbbig",rec.name));rb.appendChild(el("p","","Recommended by the device selection table for an average width of "+m.W.toFixed(1)+" mm and a smallest height of "+m.H.toFixed(1)+" mm."))}
@@ -4634,7 +4657,7 @@ function cpSvg(m,dens){var S=Math.min(34,250/Math.max(m.W,4),176/Math.max(m.H,3)
   o.push('</g><path d="'+sac.replace(/Z$/,"")+'" fill="none" stroke="#e58b93" stroke-width="2.5" stroke-linejoin="round"/><path d="M10 '+y0+'H'+(cx-n/2)+'M'+(cx+n/2)+' '+y0+'H310M310 '+(y0+30)+'H'+(cx+24)+'Q'+(cx+17)+' '+(y0+32)+' '+(cx+17)+' '+(y0+44)+'V300M'+(cx-17)+' 300V'+(y0+44)+'Q'+(cx-17)+' '+(y0+32)+' '+(cx-24)+' '+(y0+30)+'H10" fill="none" stroke="#c9737a" stroke-width="1.5"/>');
   o.push('<text x="'+cx+'" y="'+Math.max(14,y0-h-10)+'" text-anchor="middle" font-size="12" fill="#e6edf3">Aneurysm '+m.w1.toFixed(1)+' × '+m.w2.toFixed(1)+' × '+m.H.toFixed(1)+' mm</text><text x="12" y="'+(y0+52)+'" font-size="12" fill="#e6b450">'+cpCoils.length+' coil'+(cpCoils.length===1?"":"s")+'</text><text x="12" y="'+(y0+68)+'" font-size="11" fill="#93a3b2">packing '+(dens.length?dens[dens.length-1]:0).toFixed(1)+'%</text>');
   return o.join("")}
-function cpUpdate(){var m=cpMeas(),out=$("cpOut");if(!m){out.hidden=true;$("cpCalc").textContent="";$("cpCalc").hidden=true;return}$("cpCalc").hidden=false;
+function cpUpdate(){mhowRender();var m=cpMeas(),out=$("cpOut");if(!m){out.hidden=true;$("cpCalc").textContent="";$("cpCalc").hidden=true;return}$("cpCalc").hidden=false;
   var target=cpTarget(),p=parseFloat($("cpWire").value);if(cpAuto)cpCoils=cpSuggest(m,target,p);
   var dens=cpDensity(m),tot=dens.length?dens[dens.length-1]:0,len=cpCoils.reduce(function(s,c){return s+c.l},0),rb=$("cpRec"),bar=$("cpBar"),list=$("cpList"),scale=Math.max(target,tot,1)*1.15;out.hidden=false;
   $("cpCalc").innerHTML="Aneurysm volume <b>"+m.V.toFixed(1)+" mm³</b> (ellipsoid) · mean diameter <b>"+m.mean.toFixed(1)+" mm</b>";
