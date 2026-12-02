@@ -271,7 +271,7 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
 .mdtimer{border:1px solid var(--line);border-radius:10px;padding:12px;font-size:15px;font-weight:600;margin:6px 0}
 .mdcols{display:block;margin-top:14px}@media(min-width:900px){.mdcols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}.mdcol2{position:sticky;top:12px}.mdcol2 .mdtinfo{margin-top:0}}
 #medPage .mdkg{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 0}#medPage .mdkg .pdl{margin:0}#medPage .mdkg .fin{width:160px;flex:none}
-.mdsetupc{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--surface)}.mdsetupc .wbsec{margin-top:0}.mdsetupc .mdsum{margin:0 0 10px}
+.mdsetupc{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--surface);box-sizing:border-box}.mdsetupc .wbsec{margin-top:0}.mdsetupc .mdsum{margin:0 0 10px}
 .mdsetupc .mdrow{margin:12px 0 0;flex-wrap:wrap;gap:10px}.mdsetupc .mdplay{flex:none;min-height:42px;padding:0 14px;font-size:14px;white-space:nowrap}
 .mdsetupc .mdev{flex-wrap:nowrap;gap:4px}.mdev .mdb{min-height:30px;padding:0 9px;font-size:12px;white-space:nowrap}.mdev .mdlab{font-size:12px;white-space:nowrap;margin-right:4px}
 @media(max-width:1100px){.mdsetupc .mdvsep{display:none}}
@@ -370,6 +370,8 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
 /* older phones without color-mix (iOS before 16.2, Chrome/Samsung Internet before 111): plain colours instead */
 @supports not (color:color-mix(in srgb,red,blue)){:root{--okbar:rgba(63,197,154,.32)}.mkids{border-top-color:rgba(148,163,184,.35)}}
 @media(min-width:680px){.wbtwo{grid-template-columns:420px minmax(0,1fr);column-gap:20px;row-gap:0;align-items:start}.wbtwo>div:first-child{display:contents}.wbtwo .v3bar,.wbtwo .fittag{grid-column:1/-1}.wbtwo .wbsvg{grid-column:1;grid-row:3;margin:0}.wbtwo>div:last-child{grid-column:2;grid-row:3;min-width:0}.wbtwo .wbchk{margin:0;padding:4px 16px;background:var(--bg);border:1px solid var(--line);border-radius:10px;line-height:1.45}.wbtwo .wbchk li{padding:12px 0 12px 22px}.wbtwo .wbchk li:before{top:17px}.wbtwo .wbchk li:last-child{border-bottom:0}}
+.mdtrow{display:flex;align-items:flex-end;gap:12px;margin:0 0 12px}.mdtrow>.mdtimer{flex:1 1 auto;min-width:0;margin:0!important}.mdevw{flex:none;display:flex;flex-direction:column;gap:4px}.mdevw .mdlab{margin:0;font-size:12px;color:var(--muted);white-space:nowrap}.mdevw .mdseg.mdev{margin:0;flex-wrap:nowrap;gap:4px}.mdevw .mdb{min-height:44px;padding:0 10px;white-space:nowrap}.mdtrow>.mdtimer{min-height:44px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center}
+@media(max-width:520px){.mdtrow{flex-direction:column;align-items:stretch;gap:8px}.mdevw{flex-direction:row;align-items:center;justify-content:space-between;gap:8px}.mdevw .mdb{min-height:44px;padding:0 9px}}
 </style>
 </head>
 <body>
@@ -538,11 +540,11 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
     <div class="mdseg" role="group" aria-label="Heparin dose per kg"><button type="button" class="mdb" data-uk="50">50 U/kg</button><button type="button" class="mdb on" data-uk="70">70 U/kg</button><button type="button" class="mdb" data-uk="100">100 U/kg</button><input id="mdUk" class="fin mdn mduk" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="4" aria-label="Other dose in units per kg" placeholder="Other U/kg"></div>
     <div id="mdBolus" class="wbrec pdres" hidden></div></div>
     <div id="mdSum" class="mdsum" hidden></div>
-    <div class="row mdrow"><button id="mdGive" class="maddr mdplay" type="button" disabled aria-pressed="false"><svg class="ic mdpi" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg><span>Give heparin bolus and start ACT timer</span></button><span class="mdvsep" aria-hidden="true"></span><div class="mdseg mdev" role="group" aria-label="Check ACT every"><span class="mdlab">Check ACT every</span><button type="button" class="mdb" data-ev="30">30 min</button><button type="button" class="mdb" data-ev="45">45 min</button><button type="button" class="mdb on" data-ev="60">60 min</button></div></div></div>
+    <div class="row mdrow"><button id="mdGive" class="maddr mdplay" type="button" disabled aria-pressed="false"><svg class="ic mdpi" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg><span>Give heparin bolus and start ACT timer</span></button></div></div>
 
     <section id="mdCase" class="mdcase" aria-label="ACT checks, top-ups and timeline">
       <h2 class="wbsec mdcaseh">ACT checks and top-ups</h2>
-      <div id="mdTimer" class="mdtimer" aria-live="polite">Start the timer when the bolus is given.</div>
+      <div class="mdtrow"><div id="mdTimer" class="mdtimer" aria-live="polite">Start the timer when the bolus is given.</div><div class="mdevw"><span class="mdlab" id="mdEvL">Check ACT every</span><div class="mdseg mdev" role="group" aria-labelledby="mdEvL"><button type="button" class="mdb" data-ev="30">30 min</button><button type="button" class="mdb" data-ev="45">45 min</button><button type="button" class="mdb on" data-ev="60">60 min</button></div></div></div>
       <div class="mdqa"><button id="mdActBtn" class="mdqb" type="button" aria-expanded="false" disabled>+ Add ACT</button><button id="mdTopBtn" class="mdqb" type="button" aria-expanded="false" disabled>+ Add heparin</button></div>
       <div id="mdQa" class="mdqf" hidden><input id="mdAct" class="fin mdn" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="4" placeholder="ACT (s)" aria-label="ACT result in seconds"><button id="mdActAdd" class="maddr" type="button">Add</button><button class="ghost mdqx" type="button">Cancel</button></div>
       <div id="mdQh" class="mdqf" hidden><input id="mdTop" class="fin mdn" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="6" placeholder="Heparin (U)" aria-label="Heparin top-up in units"><button id="mdTopAdd" class="maddr" type="button">Add</button><button class="ghost mdqx" type="button">Cancel</button></div>
@@ -4891,7 +4893,14 @@ function mdProt(u,min){
 function mdTime(t){var d=new Date(t);return ("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)}
 // ACT colour: green 250-300 s, yellow below 220 s, red above 300 s
 function mdActCls(v){return v>300?"high":v<220?"low":v>=250?"ok":""}
-function mdUpdate(){
+// Wide screens: the heparin bolus tile ends level with the bottom of the closed "Reverse heparin" tile beside it.
+function mdAlign(){var a=document.querySelector(".mdsetupc"),c2=document.querySelector(".mdcol2"),d=$("mdProtD");if(!a||!c2||!d)return;a.style.minHeight="";var sm0=d.querySelector("summary");if(sm0)sm0.style.paddingTop=sm0.style.paddingBottom="";
+  if(window.innerWidth<900||!a.offsetParent)return;var sm=d.querySelector("summary"),b=sm.getBoundingClientRect().bottom+(parseFloat(getComputedStyle(d).borderBottomWidth)||0)-c2.getBoundingClientRect().top;
+  if(b>a.offsetHeight){a.style.minHeight=Math.round(b)+"px";return}
+  // the bolus tile is the taller one: give the closed "Reverse heparin" title more room, evenly above and below, so both tiles end level
+  if(!d.open){var x=a.getBoundingClientRect().bottom-c2.getBoundingClientRect().top-b;if(x>1)sm.style.paddingTop=sm.style.paddingBottom=(13+x/2).toFixed(1)+"px"}}
+(function(){var t=null,go=function(){clearTimeout(t);t=setTimeout(mdAlign,30)};window.addEventListener("resize",go);window.addEventListener("hashchange",go);document.addEventListener("click",go);window.addEventListener("load",go);try{document.fonts.ready.then(go)}catch(e){}document.addEventListener("DOMContentLoaded",function(){var d=$("mdProtD");if(d)d.addEventListener("toggle",go);go()})})();
+function mdUpdate(){setTimeout(mdAlign,0);
   var kg=mdNum("mdKg");MD.kg=kg;$("mdKg").classList.toggle("mdneed",!(kg>0));var cu=mdNum("mdUk"),uk=cu!=null?cu:MD.uk,b=mdBolus(kg,uk);
   [].forEach.call(document.querySelectorAll("#md_hep [data-uk]"),function(x){var on=cu==null&&+x.getAttribute("data-uk")===MD.uk;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false")});
   $("mdBolus").hidden=b==null;MD.bolus=b;mdPlayRender();
