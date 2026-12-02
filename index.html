@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="d75e97cd4f09">
+<meta name="ns-version" content="e121332f616b">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -542,7 +542,7 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
 </section>
 <section id="carPage" class="wbpage" aria-label="Carotid stenosis" hidden>
   <div class="wbhead"><h1 class="wbtitle">Carotid stenosis</h1></div>
-  <p class="dnote caintro">Photograph the angiography screen or upload an image. Ensure a portion of the guide catheter is visible in the image for scaling purposes. Then tap on each structure: the app finds the vessel or catheter edges around your tap and measures across it automatically (drag a line, or its ends, to adjust it by hand). Images stay on this device and are not saved.</p>
+  <p class="dnote caintro">Photograph the angiography screen or upload an image. Ensure a portion of the guide catheter is visible in the image for scaling purposes. Images stay on this device and are not saved.</p>
   <label class="pdl" for="caQ">Guide catheter or sheath in the image (for scaling purposes)</label>
   <div class="swrap caswrap"><div class="row qrow"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     <input id="caQ" type="search" placeholder="Search guide catheters and sheaths" aria-label="Search guide catheters and sheaths" autocomplete="off" aria-controls="caRes"><button type="button" class="qx" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
@@ -554,6 +554,7 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
     <input id="caCam" type="file" accept="image/*" capture="environment" hidden><input id="caFile" type="file" accept="image/*" hidden></div>
   <label class="cachk"><input id="caOcc" type="checkbox"> ICA occluded</label>
   <div id="caTools" class="catools" role="group" aria-label="Measurement"><button class="catb" data-k="cat" type="button" disabled><i style="background:#c9a3e8"></i>Catheter</button><button class="catb" data-k="mld" type="button" disabled><i style="background:#ff7b7b"></i>Stenosis</button><button class="catb" data-k="ica" type="button" disabled><i style="background:#4fd1bc"></i>Normal ICA</button><button class="catb" data-k="cca" type="button" disabled><i style="background:#2f62c4"></i>Normal CCA</button><button class="catb" data-k="len" type="button" disabled><i style="background:#e6b450"></i>Lesion length</button></div>
+  <p class="dnote catapnote">Tap on each structure: the app finds the vessel or catheter edges around your tap and measures across it automatically (drag a line, or its ends, to adjust it by hand).</p>
   <p id="caHint" class="dnote cahint" role="status"></p>
   <div class="cavp"><canvas id="caCv" aria-label="Angiography image for measuring"></canvas><button id="caUndo" class="caundo" type="button" aria-label="Undo the last measurement" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Undo</span></button><p id="caEmpty" class="caempty">No image yet</p>
     <div id="caZoom" class="cazm" hidden><button id="caZin" type="button" aria-label="Zoom in">+</button><button id="caZout" type="button" aria-label="Zoom out">−</button><button id="caZfit" type="button" aria-label="Fit image">Fit</button></div></div>
