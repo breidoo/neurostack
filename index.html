@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="a2ff1d5f3f5b">
+<meta name="ns-version" content="8f97897f0950">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -5716,7 +5716,7 @@ function caOpen(){if(!CA||!CA.v){setTimeout(caOpen,0);return}
     if(draw&&V&&CA.tool){var dl=Math.hypot(draw[2]-draw[0],draw[3]-draw[1])*V.s;if(dl>=8){caPush();V.m[CA.tool]=caMeasure(V,CA.tool,draw[0],draw[1],draw[2],draw[3],{ref:V.m.ica});if(CA.tool==="len")V.m.len.manual=true;if(CA.tool==="ica"&&V.m.mld)caRefit(V.m.mld,V.m.ica);caNext()}}
     if(drag&&V&&V.m.ica&&drag.k==="ica"&&V.m.mld&&!V.m.mld.manual)caRefit(V.m.mld,V.m.ica);drag=null;CA.act=null;draw=null;if(Object.keys(pts).length<2)pin=null;if(!Object.keys(pts).length)pan=null;caRender()};
   cv.addEventListener("pointerup",up);cv.addEventListener("pointerleave",function(e){clearTimeout(gT);if(e.pointerType==="mouse"&&(CA.hov||CA.ghost)){CA.hov=null;CA.ghost=null;caDraw()}});cv.addEventListener("pointercancel",up);
-  cv.addEventListener("wheel",function(e){var V=caView();if(!V||!V.cv)return;e.preventDefault();var p=xy(e),f=Math.exp(-e.deltaY*0.0015),s=Math.max(0.05,Math.min(40,V.s*f));V.ox=p[0]-(p[0]-V.ox)*s/V.s;V.oy=p[1]-(p[1]-V.oy)*s/V.s;V.s=s;caDraw()},{passive:false});
+  // the mouse wheel / trackpad scrolls the page; zoom only with the + and − buttons (or two fingers on a touch screen)
   var zoom=function(f){var V=caView();if(!V)return;var W=cv.clientWidth/2,H=cv.clientHeight/2,s=Math.max(0.05,Math.min(40,V.s*f));V.ox=W-(W-V.ox)*s/V.s;V.oy=H-(H-V.oy)*s/V.s;V.s=s;caDraw()};
   $("caZin").onclick=function(){zoom(1.4)};$("caZout").onclick=function(){zoom(1/1.4)};$("caZfit").onclick=function(){caFitView(caView());caDraw()};
   $("caClr").onclick=function(){CA.v[CA.view]=null;CA.hist[CA.view]=[];CA.tool=null;CA.lenStart=null;caRender()};$("caUndo").onclick=caUndo;$("caWipe").onclick=caWipe;
