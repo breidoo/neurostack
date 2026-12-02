@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="7c7682c2639d">
+<meta name="ns-version" content="cf1acce95966">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -550,6 +550,7 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
   <div class="cavp"><canvas id="caCv" aria-label="Angiography image for measuring"></canvas><p id="caEmpty" class="caempty">No image yet</p>
     <div id="caZoom" class="cazm" hidden><button id="caZin" type="button" aria-label="Zoom in">+</button><button id="caZout" type="button" aria-label="Zoom out">−</button><button id="caZfit" type="button" aria-label="Fit image">Fit</button></div></div>
   <p id="caMsg" class="fitmsg" hidden></p>
+  <label class="cachk"><input id="caOcc" type="checkbox"> ICA occluded (no distal ICA to measure)</label>
   <label class="cachk"><input id="caCross" type="checkbox" checked> Stent will cross the bifurcation (CCA to ICA)</label>
   <div id="caOut" class="caout"></div>
   <details class="wbsrc"><summary>Sources</summary><ul>
@@ -5340,7 +5341,7 @@ var CAST=[
   {d:"6/8 tapered",p:[6,8],q:[4,6],L:[29,35,41]},{d:"8/10 tapered",p:[8,10],q:[6,8],L:[29,36,43]}]},
  {n:"Medtronic Neuroguard IEP",s:"Neuroguard IEP ordering information",ln:"Hourglass stent: the first range is the CCA, the second the distal ICA.",rows:[
   {d:"8/6/7",p:[6,7],q:[5,6],L:[30,40]},{d:"9/7/8",p:[7,8],q:[6,7],L:[30,40]}]}];
-var CA={view:"ap",tool:null,cross:true,cath:null,v:{ap:null,lat:null}},CATOOLS=[
+var CA={view:"ap",tool:null,cross:true,occ:false,cath:null,v:{ap:null,lat:null}},CATOOLS=[
   {k:"cat",t:"Catheter",c:"#c9a3e8",h:"Drag a line straight across the guide catheter, starting and ending just outside its edges. Use a frame where the catheter is clearly visible."},
   {k:"mld",t:"Narrowest",c:"#ff7b7b",h:"Drag a line across the narrowest part of the stenosis, from outside one wall to outside the other."},
   {k:"ica",t:"Normal ICA",c:"#4fd1bc",h:"Drag a line across the normal internal carotid artery beyond the stenosis, where the walls run parallel (NASCET)."},
@@ -5403,7 +5404,8 @@ function caMeasure(V,k,x0,y0,x1,y1,opt){opt=opt||{};var len=Math.sqrt((x1-x0)*(x
     // a catheter inside a contrast-filled vessel (ring + vessel model) when that fits clearly; otherwise its two sharpest edges
     var e2=caEdges(pr.p);if(!e2.ok)e2=e;var cf=e2.ok?caCathFit(caOD(pr.p,e2,len)):null;
     if(cf&&cf.kind==="inside"&&cf.wf<1&&cf.snr>4){m.fit=cf;m.ok=true;m.px=2*cf.ro;m.a=(cf.c-cf.ro)/len;m.b=(cf.c+cf.ro)/len;return m}
-    var ce=caCatEdges(pr.p);if(ce.ok&&(ce.b-ce.a)*len/(n-1)>=5){m.ok=true;m.a=ce.a/(n-1);m.b=ce.b/(n-1);m.px=(m.b-m.a)*len;m.edges=true;return m}
+    var ce=caCatEdges(pr.p);
+    if(ce.ok&&(ce.b-ce.a)*len/(n-1)>=5){m.ok=true;m.a=ce.a/(n-1);m.b=ce.b/(n-1);m.px=(m.b-m.a)*len;m.edges=true;return m}
     if(cf){m.fit=cf;m.ok=true;m.px=2*cf.ro;m.a=(cf.c-cf.ro)/len;m.b=(cf.c+cf.ro)/len}if(m.px<5)m.ok=false;return m}
   if(!e.ok)return m;
   m.prof=caOD(pr.p,e,len);if(!opt.quick)caRefit(m,opt.ref);return m}
@@ -5412,7 +5414,10 @@ function caMeasure(V,k,x0,y0,x1,y1,opt){opt=opt||{};var len=Math.sqrt((x1-x0)*(x
 // vessel the vessel's own round profile is fitted first (ignoring the catheter's extra darkness) and the ring is fitted to what is left.
 // Catheter by its edges: around the darkest part of the line, the strongest darkening slope on one side and the strongest
 // brightening slope on the other (a catheter's walls are its sharpest edges, even inside a faintly filled vessel).
-function caCatEdges(p){var n=p.length,sm=[],i;if(n<12)return {ok:false};for(i=0;i<n;i++)sm.push((p[Math.max(0,i-1)]+p[i]+p[Math.min(n-1,i+1)])/3);
+function caCatEdges(p){var n=p.length,sm=[],i;if(n<12)return {ok:false};
+  // a catheter inside dense contrast looks lighter than the vessel around it: then the profile is turned over first
+  var e0=Math.max(2,Math.round(n*0.15)),endm=0,midm=0,mc=0;for(i=0;i<e0;i++)endm+=p[i]+p[n-1-i];endm/=2*e0;for(i=Math.round(n*0.3);i<Math.round(n*0.7);i++){midm+=p[i];mc++}midm/=mc||1;
+  if(midm>endm+8)p=p.map(function(v){return 255-v});for(i=0;i<n;i++)sm.push((p[Math.max(0,i-1)]+p[i]+p[Math.min(n-1,i+1)])/3);
   var k=Math.max(3,Math.round(n*0.1)),m=k,dk=function(j){var v=0,c=0;for(var t=j-2;t<=j+2;t++)if(t>=0&&t<n){v+=sm[t];c++}return v/c};for(i=k;i<n-k;i++)if(dk(i)<dk(m))m=i;
   var g=function(j){return (sm[Math.min(n-1,j+1)]-sm[Math.max(0,j-1)])/2},gm=0;for(i=1;i<n-1;i++)gm=Math.max(gm,Math.abs(g(i)));if(gm<3)return {ok:false};
   var L=-1,Lg=0,R=-1,Rg=0;for(i=1;i<m-1;i++){var d=-g(i);if(d>Lg){Lg=d;L=i}}for(i=m+1;i<n-1;i++){var u=g(i);if(u>Rg){Rg=u;R=i}}
@@ -5448,7 +5453,7 @@ function caGrade(p){return p==null?"":p>=70?"severe (70–99%)":p>=50?"moderate 
 // Results of one view: mm per pixel from the catheter, diameters in mm, NASCET from the pixel ratio (needs no scale).
 function caRes(V,od){var M=V?V.m:{},r={};if(!V)return r;r.sc=M.cat&&od>0&&M.cat.px>0?od/M.cat.px:null;
   ["mld","ica","cca","len"].forEach(function(k){r[k]=M[k]&&r.sc?M[k].px*r.sc:null});
-  r.n=M.mld&&M.ica?caNascet(M.mld.px,M.ica.px):null;r.catpx=M.cat?M.cat.px:null;return r}
+  r.n=M.mld&&M.ica?caNascet(M.mld.px,M.ica.px):null;if(CA.occ){r.n=100;r.mld=null;r.ica=null}r.catpx=M.cat?M.cat.px:null;return r}
 // Combines both views: NASCET is the worse (higher) of the two, vessel diameters the larger, lesion length the longer.
 function caBoth(a,b){var mx=function(k){var x=a[k],y=b[k];return x==null?(y==null?null:y):y==null?x:Math.max(x,y)},o={n:mx("n"),ica:mx("ica"),cca:mx("cca"),len:mx("len"),mld:null};
   o.nv=o.n==null?null:a.n!=null&&(b.n==null||a.n>=b.n)?"AP":"lateral";return o}
@@ -5491,7 +5496,7 @@ function caAuto1(V,passes){var S=Math.min(1,700/Math.max(V.w,V.h)),w=Math.max(8,
     while(qh<qt){var p=q[qh++],px=p%w,py=(p-px)/w;n++;if(px===0)bd.l=1;if(py===0)bd.t=1;if(px===w-1)bd.r=1;if(py===h-1)bd.b=1;
       for(j=0;j<4;j++){var nx=px+(j===0?1:j===1?-1:0),ny=py+(j===2?1:j===3?-1:0);if(nx<0||ny<0||nx>=w||ny>=h)continue;var o=ny*w+nx;if(M[o]&&!lab[o]){lab[o]=id;q[qt++]=o}}}
     parts.push({id:id,n:n,b:Object.keys(bd).length})}
-  var keep=null;parts.forEach(function(P){if(P.b<3&&P.n>=N*0.002&&(!keep||P.n>keep.n))keep=P});if(!keep)return {ok:false,msg:"No vessel tree could be separated from the background."};
+  var keep=null;parts.forEach(function(P){if(P.b<3&&P.n>=N*0.002&&(!keep||P.n>keep.n))keep=P});if(!keep)parts.forEach(function(P){if(P.b===3&&P.n>=N*0.002&&(!keep||P.n>keep.n))keep=P});if(!keep)return {ok:false,msg:"No vessel tree could be separated from the background."};
   // pieces cut off by a tight stenosis (too faint to see) are joined back with a thin bridge when they lie close to the main tree
   var Gm=Math.max(8,Math.round(Math.max(w,h)*0.06)),dd=new Int32Array(N).fill(-1),src=new Int32Array(N),bq=[],bp=0;for(i=0;i<N;i++)if(lab[i]===keep.id){dd[i]=0;src[i]=i;bq.push(i)}
   while(bp<bq.length){var c8=bq[bp++];if(dd[c8]>=Gm)continue;var x8=c8%w,y8=(c8-x8)/w;for(j=-1;j<=1;j++)for(k=-1;k<=1;k++){var xb2=x8+k,yb2=y8+j;if(xb2<0||yb2<0||xb2>=w||yb2>=h)continue;var o8=yb2*w+xb2;if(dd[o8]<0){dd[o8]=dd[c8]+1;src[o8]=src[c8];bq.push(o8)}}}
@@ -5543,13 +5548,25 @@ function caAuto1(V,passes){var S=Math.min(1,700/Math.max(V.w,V.h)),w=Math.max(8,
         var med0=rn.length?pct(rn.map(function(z){return z.w}),0.5):wv0;if(rn.length>=3&&Math.abs(wv0-med0)>0.15*med0){if(++ms>4)break;continue}ms=0;rn.push({k:k5,w:wv0})}return rn};
     for(var s5=1;s5<T2*0.3;s5+=3){var rn2=grow(s5);if(rn2.length>run.length)run=rn2}
     // a catheter is narrower than the vessel it opens into: beyond the run the width must clearly grow, otherwise the run was just the CCA
-    var jumpOK=function(){if(run.length<12)return false;var e7=run[run.length-1].k,cm7=pct(run.map(function(z){return z.w}),0.5),after=[];for(var k7=e7+3;k7<Math.min(T2,e7+20);k7++)if(W(k7)!=null)after.push(W(k7));for(var k8=e7+3;k8<Math.min(T2,e7+Math.round((T2-e7)*0.4));k8++)if(WS(k8)!=null)after.push(WS(k8));return after.length>=6&&cm7<=0.65*pct(after,0.9)};
+    var jumpOK=function(){if(run.length<12)return false;var e7=run[run.length-1].k,cm7=pct(run.map(function(z){return z.w}),0.5),after=[];for(var k7=e7+3;k7<Math.min(T2,e7+20);k7++)if(W(k7)!=null)after.push(W(k7));for(var k8=e7+3;k8<Math.min(T2,e7+Math.round((T2-e7)*0.4));k8++)if(WS(k8)!=null)after.push(WS(k8));return after.length>=6&&cm7<=0.5*pct(after,0.9)};
     if(run.length>=12&&run[run.length-1].k-run[0].k>=15&&jumpOK()){var cmed=pct(run.map(function(z){return z.w}),0.5);tip=run[run.length-1].k;
       var ck0=run[Math.max(0,run.length-4)].k;catM=acr(ck0,"cat",0,true);var ratio=cmed/(catM.px||cmed);catM.px=cmed;catM.ok=true;catM.auto=true;
       var mid=(catM.a+catM.b)/2,half=cmed/2/(catM.len||1);catM.a=mid-half;catM.b=mid+half;tip=Math.min(T2-1,tip+2)}
-    if(!catM){var cand4=[];for(k2=2;k2<T2*0.45;k2+=Math.max(2,Math.floor(T2/40))){var cz4=acr(k2,"cat",0,true);if(cz4.fit&&cz4.fit.kind==="inside"&&cz4.fit.wf<1&&cz4.fit.snr>4&&cz4.px>=3)cand4.push(cz4)}
+    if(!catM){var cand4=[];for(k2=2;k2<T2*0.45;k2+=Math.max(2,Math.floor(T2*0.45/9))){var cz4=acr(k2,"cat",0,true);if(cz4.fit&&cz4.fit.kind==="inside"&&cz4.fit.wf<1&&cz4.fit.snr>4&&cz4.px>=3)cand4.push(cz4)}
       var grp4=[];cand4.forEach(function(z){var g4=cand4.filter(function(y4){return Math.abs(y4.px-z.px)<=0.1*z.px});if(g4.length>grp4.length)grp4=g4});
       if(grp4.length>=4){var wm4=pct(grp4.map(function(z){return z.px}),0.5);catM=grp4.sort(function(a,b){return Math.abs(a.px-wm4)-Math.abs(b.px-wm4)})[0];catM.auto=true}}
+    // distal CCA: the straight stretch just below the bulb. The bulb is the widest part above the catheter; the CCA is the
+    // highest position below where the width starts to grow, whose width is close to the typical width of that stretch
+    var lngC=function(k,an,hmax){k=Math.max(0,Math.min(T2-1,k));var a=tr[Math.max(0,k-3)],b=tr[Math.min(T2-1,k+3)],c=tr[k],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.sqrt(dx*dx+dy*dy)||1,hl=Math.max(30,hmax*1.6),ca2=Math.cos(an),sa2=Math.sin(an),nx=-dy/l,ny=dx/l,rx=nx*ca2-ny*sa2,ry=nx*sa2+ny*ca2;
+        return cen(c[0],c[1],rx,ry,hl,"cca",true,24)},
+      ccaFind=function(s0,s1){s1=Math.min(T2-1,s1);var ks=[],vs=[];for(var k9=s0+2;k9<=s1;k9++)if(WS(k9)!=null){ks.push(k9);vs.push(WS(k9))}if(ks.length<4)return null;
+        var bp=ks[0];ks.forEach(function(k,i){if(vs[i]>WS(bp))bp=k});var low=[];ks.forEach(function(k,i){if(k<=s0+2+(bp-s0-2)*0.6)low.push(vs[i])});if(low.length<2)low=vs.slice(0,Math.max(2,Math.floor(vs.length/3)));
+        var med=pct(low,0.5),b0=bp;for(var k10=s0+2;k10<bp;k10++){var a1=WS(k10),a2=WS(k10+1),a3=WS(k10+2);if(a1!=null&&a2!=null&&a3!=null&&a1>1.18*med&&a2>1.18*med&&a3>1.18*med){b0=k10;break}}
+        var kc=-1;for(var k11=b0-2;k11>=s0+2;k11--){var v=WS(k11);if(v!=null&&Math.abs(v-med)<=0.12*med){kc=k11;break}}if(kc<0)kc=Math.round((s0+2+b0)/2);
+        var hmax=Math.max.apply(null,vs),zz=[];[-0.2,0,0.2].forEach(function(an){var z=lngC(kc,an,hmax);if(z.ok)zz.push(z)});if(!zz.length)return null;zz.sort(function(a,b){return a.px-b.px});var cz=zz[Math.floor((zz.length-1)/2)];caRefit(cz);return cz};
+    // ICA occluded: no stenosis to grade; the CCA and the catheter are still measured
+    if(CA.occ){var mO={},cO=ccaFind(tip,tip+Math.floor((T2-tip)*0.7));if(cO)mO.cca=cO;if(catM)mO.cat=catM;
+      return {ok:true,m:mO,paths:{ica:tr.slice(tip).map(function(z){return [z[0],z[1]]}),cath:tr.slice(0,tip+1).map(function(z){return [z[0],z[1]]})},sure:true,tracked:true,occ:true}}
     // 3. the narrowest point: in the lower part of the route above the catheter (the stenosis sits near the bifurcation)
     // widths smoothed with a running median of 5, so one odd profile (a crossing vessel, a junction) cannot win
     var lo2=tip+(tip?6:2),hi2=tip?tip+Math.max(10,Math.floor((T2-tip)*0.55)):Math.floor(T2*0.75),mi=-1;for(k2=lo2;k2<hi2;k2++){var wv=WS(k2);if(wv!=null&&(mi<0||wv<WS(mi)))mi=k2}
@@ -5566,14 +5583,8 @@ function caAuto1(V,passes){var S=Math.min(1,700/Math.max(V.w,V.h)),w=Math.max(8,
           // real images are noisy: the two smallest are averaged (a single low profile is often an artefact)
           if(!ok6.length)return;var v7=ok6.length>1?(ok6[0].px+ok6[1].px)/2:ok6[0].px;if(v7<bm){bm=v7;best=ok6[0];var mid7=(best.a+best.b)/2,h7=v7/2/(best.len||1);best.px=v7;best.a=mid7-h7;best.b=mid7+h7}});
         if(best){caRefit(best,icaT);var mT={ica:icaT,mld:best};if(catM)mT.cat=catM;
-          // CCA: between the catheter tip and the stenosis, a high width (the bulb counts, the ECA origin should not)
-          var c0=tip+1,c1=Math.max(c0+1,mi-Math.round(wR*0.6/4)),cv=[],ck=[];for(k2=c0;k2<c1;k2++)if(WS(k2)!=null){cv.push(WS(k2));ck.push(k2)}
-          if(cv.length){// the bulb can be much wider than the route's local estimate: measure with long lines and three tilts, keep a high value
-            var lng=function(k,an){k=Math.max(0,Math.min(T2-1,k));var a=tr[Math.max(0,k-3)],b=tr[Math.min(T2-1,k+3)],c=tr[k],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.sqrt(dx*dx+dy*dy)||1,hl=Math.max(30,pct(cv,1)*1.6),ca2=Math.cos(an),sa2=Math.sin(an),nx=-dy/l,ny=dx/l,rx=nx*ca2-ny*sa2,ry=nx*sa2+ny*ca2;
-                return cen(c[0],c[1],rx,ry,hl,"cca",true,24)},cc=[];
-            for(k2=c0;k2<c1;k2+=2){var zz=[];[-0.25,0,0.25].forEach(function(an){var z=lng(k2,an);if(z.ok)zz.push(z)});if(zz.length){zz.sort(function(a,b){return a.px-b.px});cc.push(zz[Math.floor((zz.length-1)/2)])}}
-            if(cc.length){var sm3=cc.map(function(z,i){var v=[cc[Math.max(0,i-1)].px,z.px,cc[Math.min(cc.length-1,i+1)].px].sort(function(x,y){return x-y});return v[1]}),bi2=0;sm3.forEach(function(v,i){if(v>sm3[bi2])bi2=i});
-              var tg=sm3[bi2],cand3=[cc[Math.max(0,bi2-1)],cc[bi2],cc[Math.min(cc.length-1,bi2+1)]];mT.cca=cand3.sort(function(a,b){return Math.abs(a.px-tg)-Math.abs(b.px-tg)})[0];caRefit(mT.cca)}}
+          // CCA: the distal CCA below the bulb, between the catheter tip and the stenosis
+          var cF=ccaFind(tip,mi);if(cF)mT.cca=cF;
           var thr2=icaT.px*0.8,l0=mi,l1=mi;while(l0>tip&&W(l0-1)!=null&&W(l0-1)<thr2)l0--;while(l1<T2-1&&W(l1+1)!=null&&W(l1+1)<thr2)l1++;
           if(l1>l0)mT.len=caMeasure(V,"len",tr[l0][0],tr[l0][1],tr[l1][0],tr[l1][1]);
           return {ok:true,m:mT,paths:{ica:tr.slice(tip).map(function(z){return [z[0],z[1]]}),cath:tr.slice(0,tip+1).map(function(z){return [z[0],z[1]]})},sure:true,tracked:true}}}}}
@@ -5678,17 +5689,17 @@ function caResults(){var od=caOd(),a=caRes(CA.v.ap,od),b=caRes(CA.v.lat,od),o=ca
   var row=function(lbl,x,y,dec,u){var tr=el("tr");tr.appendChild(el("th","",lbl));[x,y].forEach(function(v){tr.appendChild(el("td","",v==null?"–":v.toFixed(dec)+(u||"")))});return tr},t=el("table","catab"),hr=el("tr");
   hr.appendChild(el("th",""));hr.appendChild(el("th","","AP"));hr.appendChild(el("th","","Lateral"));t.appendChild(hr);
   t.appendChild(row("Catheter (px)",a.catpx,b.catpx,0));t.appendChild(row("Narrowest lumen",a.mld,b.mld,1," mm"));t.appendChild(row("Normal ICA",a.ica,b.ica,1," mm"));t.appendChild(row("CCA",a.cca,b.cca,1," mm"));t.appendChild(row("Lesion length",a.len,b.len,1," mm"));t.appendChild(row("NASCET",a.n,b.n,0,"%"));
-  var big=el("div","wbrec"+(o.n==null?" none":""));if(o.n==null)big.appendChild(el("div","wbbig","NASCET: measure the narrowest lumen and the normal ICA"));
-  else{big.appendChild(el("div","wbbig","NASCET "+Math.round(o.n)+"%: "+caGrade(o.n)));big.appendChild(el("p","","Graded on the "+o.nv+" view."+(a.n!=null&&b.n!=null?"":" The "+(o.nv==="AP"?"lateral":"AP")+" view is not measured yet.")))}
+  var big=el("div","wbrec"+(o.n==null?" none":""));if(CA.occ){big.appendChild(el("div","wbbig","ICA occlusion (100%)"));big.appendChild(el("p","","Graded as occluded. The CCA, catheter and lesion length are still measured for the stent."))}else if(o.n==null)big.appendChild(el("div","wbbig","NASCET: measure the narrowest lumen and the normal ICA"));
+  else if(!CA.occ){big.appendChild(el("div","wbbig","NASCET "+Math.round(o.n)+"%: "+caGrade(o.n)));big.appendChild(el("p","","Graded on the "+o.nv+" view."+(a.n!=null&&b.n!=null?"":" The "+(o.nv==="AP"?"lateral":"AP")+" view is not measured yet.")))}
   box.appendChild(big);box.appendChild(t);
   var warn=[];[["AP",a],["lateral",b]].forEach(function(x){var r=x[1];if(r.catpx!=null&&r.catpx<12)warn.push("In the "+x[0]+" view the catheter is only "+Math.round(r.catpx)+" pixels wide, so the mm values may be off by about "+Math.round(100/r.catpx)+"%. Zoom the photo in or take it closer.")});
   [["AP",CA.v.ap],["lateral",CA.v.lat]].forEach(function(x){var V=x[1];if(!V)return;CATOOLS.forEach(function(T){if(T.k!=="len"&&V.m[T.k]&&!V.m[T.k].ok)warn.push(T.t+" ("+x[0]+"): the edges could not be found, so the ends of your line were used. Draw it again from just outside one edge to just outside the other.")})});
   [["AP",CA.v.ap],["lateral",CA.v.lat]].forEach(function(x){var V=x[1];if(V&&V.m.mld&&V.m.mld.px<8)warn.push("In the "+x[0]+" view the narrowest lumen is only "+Math.round(V.m.mld.px)+" pixels across. Lumens this small look wider than they are, so the stenosis may be underestimated: zoom the photo in or take it closer.")});
   if(!od&&(a.catpx||b.catpx))warn.push("Choose the guide catheter (or enter its French size) to turn pixels into mm.");
-  if(o.n!=null&&o.n>=95)warn.push("A near-occlusion with a collapsed ICA beyond it makes NASCET unreliable; judge it on the images.");
+  if(!CA.occ&&o.n!=null&&o.n>=95)warn.push("A near-occlusion with a collapsed ICA beyond it makes NASCET unreliable; judge it on the images.");
   if(warn.length){ul=el("ul","cawarn");warn.forEach(function(w){ul.appendChild(el("li","",w))});box.appendChild(ul)}
   var sh=el("h3","wbsec","Stent sizes that fit");box.appendChild(sh);
-  if(o.cca==null&&o.ica==null){box.appendChild(el("p","dnote","Measure the CCA and the normal ICA (with the catheter for the scale) to see which stent sizes fit."));return}
+  if(o.cca==null&&o.ica==null){box.appendChild(el("p","dnote",CA.occ?"Measure the CCA and the catheter (for the mm scale) to see which stent sizes fit.":"Measure the CCA and the normal ICA (with the catheter for the scale) to see which stent sizes fit."));return}
   box.appendChild(el("p","dnote",(CA.cross?"Stent crossing the bifurcation: straight stents are sized to the largest vessel (CCA "+(o.cca!=null?o.cca.toFixed(1)+" mm":"not measured")+"), tapered stents to the CCA and the ICA ("+(o.ica!=null?o.ica.toFixed(1)+" mm":"not measured")+")."
     :"Stent in the ICA only: sized to the normal ICA ("+(o.ica!=null?o.ica.toFixed(1)+" mm":"not measured")+").")+(o.len!=null?" Length: at least "+Math.ceil(o.len+10)+" mm (lesion "+o.len.toFixed(1)+" mm plus 5 mm each side).":" Measure the lesion length to choose a length.")+" Values are the larger of the two views."));
   f=caFit(o,CA.cross);var none=[],lst=el("div","cafit");
@@ -5721,8 +5732,8 @@ function caOpen(){if(!CA||!CA.v){setTimeout(caOpen,0);return}
   $("caZin").onclick=function(){zoom(1.4)};$("caZout").onclick=function(){zoom(1/1.4)};$("caZfit").onclick=function(){caFitView(caView());caDraw()};
   $("caClr").onclick=function(){CA.v[CA.view]=null;CA.tool=null;caRender()};
   $("caAutoB").onclick=function(){var V=caView();if(!V)return;$("caHint").textContent="Looking for the bifurcation…";setTimeout(function(){var r;try{r=caAuto(V)}catch(e){r={ok:false,msg:"The automatic search failed on this image."}}
-    if(r.ok){["mld","ica","cca","len","cat"].forEach(function(k){if(r.m[k]&&(k!=="cat"||!V.m.cat||V.m.cat.auto))V.m[k]=r.m[k]});V.auto=r;CA.tool=V.m.cat?null:"cat";caRender();
-      $("caHint").textContent=(r.tracked?"Found automatically: the route through the CCA and ICA is outlined"+(r.m.cat?", the catheter in purple.":"."):r.sure?"Found automatically: CCA, ICA and ECA are outlined.":"Found automatically, but the ICA and ECA look alike: check that the green line (ICA) is the right branch.")+" Check every line: drag an end to adjust it, or choose a measurement and draw it again."+(r.m.cat?"":V.m.cat?"":" The catheter was not found (it is often invisible on subtracted runs): measure it on an unsubtracted frame for mm.")}
+    if(r.ok){["mld","ica","cca","len","cat"].forEach(function(k){if(r.m[k]&&(k!=="cat"||!V.m.cat||V.m.cat.auto)&&!(V.m[k]&&V.m[k].manual))V.m[k]=r.m[k]});V.auto=r;CA.tool=V.m.cat?null:"cat";caRender();
+      $("caHint").textContent=(r.occ?"ICA occluded: the CCA"+(r.m.cat?" and the catheter were":" was")+" measured automatically. Draw the lesion length by hand.":r.tracked?"Found automatically: the route through the CCA and ICA is outlined"+(r.m.cat?", the catheter in purple.":"."):r.sure?"Found automatically: CCA, ICA and ECA are outlined.":"Found automatically, but the ICA and ECA look alike: check that the green line (ICA) is the right branch.")+" Check every line: drag an end to adjust it, or choose a measurement and draw it again."+(!r.occ&&r.m.ica&&r.m.cca&&r.m.ica.px<0.6*r.m.cca.px?" The vessel taken as the ICA is much narrower than the CCA: if the ICA is occluded, tick \u201cICA occluded\u201d.":"")+(r.m.cat?"":V.m.cat?"":" The catheter was not found automatically: choose Catheter and draw a short line across it (it sets the mm scale).")}
     else{caRender();$("caHint").textContent=r.msg+" Measure by hand instead."}},30)};
   $("caCam").onchange=function(){caLoad(this.files&&this.files[0]);this.value=""};$("caFile").onchange=function(){caLoad(this.files&&this.files[0]);this.value=""};
   $("caCamB").onclick=function(){$("caCam").click()};$("caFileB").onclick=function(){$("caFile").click()};
@@ -5733,6 +5744,8 @@ function caOpen(){if(!CA||!CA.v){setTimeout(caOpen,0);return}
   cq.addEventListener("blur",function(){setTimeout(function(){var a=document.activeElement;if(!a||!$("caRes").contains(a))$("caRes").hidden=true},150)});
   $("caRes").addEventListener("mousedown",function(e){e.preventDefault()});$("caFr").addEventListener("input",function(){numMark(this);caRender()});
   $("caCross").onchange=function(){CA.cross=this.checked;caRender()};
+  // occluded: drop the automatic narrowest/ICA lines (they were on another vessel) and search again for the CCA and catheter
+  $("caOcc").onchange=function(){CA.occ=this.checked;[CA.v.ap,CA.v.lat].forEach(function(V){if(!V)return;["mld","ica","len"].forEach(function(k){if(V.m[k]&&!V.m[k].manual&&CA.occ)delete V.m[k]})});caRender();if(CA.occ&&caView())$("caAutoB").click()};
   window.addEventListener("resize",function(){if(!$("carPage").hidden){[CA.v.ap,CA.v.lat].forEach(function(V){if(V)caFitView(V)});caDraw()}})})();
 
 // Update check: when the app comes back to the screen (and at most once a minute), the online page is compared with the one running.
