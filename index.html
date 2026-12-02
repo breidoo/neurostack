@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="cf1acce95966">
+<meta name="ns-version" content="55ec8f7f0d29">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -389,7 +389,7 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
 .cacard{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface)}.cacard>b{display:block;margin-bottom:6px}.cacard p{margin:4px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.cacard .cad{font-weight:600;min-width:84px}.cacard .wbchip.best{border-color:var(--ok);color:var(--ok)}.cacard .casrc{font-size:12px}
 @media(min-width:861px) and (max-width:1200px){.hbtns .hbtn{padding:0 5px;font-size:13px;gap:4px}}@media(min-width:861px) and (max-width:1000px){.hbtns .hbtn{padding:0 3px;font-size:12.5px;gap:3px}.hbtns .hbtn .ic{width:13px;height:13px}.head h1 .logo{font-size:25px}.head .hconv,.head .hsaved{min-width:44px;padding:0 10px}}
 #caQ{padding-left:40px;padding-right:48px;min-width:0;width:100%;box-sizing:border-box;font-size:16px}.caswrap{margin:6px 0 4px}.casel{margin:4px 0 8px}
-#sizTabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 auto 6px}#sizTabs .v3b{padding:0 14px;min-height:44px;min-width:84px}#sizTabs[hidden]{display:none!important}body.wbmode #sizTabs.pgon{display:flex}
+#sizTabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}#sizTabs .v3b{padding:0 14px;min-height:44px;min-width:84px}#sizTabs[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -5175,7 +5175,9 @@ function litFilter(){var q=$("litQ").value.trim().toLowerCase(),words=q.split(/\
   b.addEventListener("click",function(){inp.value="";inp.dispatchEvent(new Event("input",{bubbles:true}));sync();inp.focus()})})})();
 function pageShow(hash){var id=PAGES[hash]||null,k;if(id)dlgClose();for(k in PAGES){$(PAGES[k]).hidden=PAGES[k]!==id;$(PAGES[k]).classList.toggle("pgon",PAGES[k]===id)}document.body.classList.toggle("wbmode",!!id);$("homeBtn").classList.toggle("on",!id);$("webBtn").classList.toggle("on",id==="webPage");$("coilBtn").classList.toggle("on",id==="coilPage");$("carBtn").classList.toggle("on",id==="carPage");
   // WEB, Coils and Carotid share the Sizing tab; their own buttons sit in a row at the top of the page
-  var siz=id==="webPage"||id==="coilPage"||id==="carPage";$("sizBtn").classList.toggle("on",siz);$("sizTabs").hidden=!siz;$("sizTabs").classList.toggle("pgon",siz);
+  var siz=id==="webPage"||id==="coilPage"||id==="carPage";$("sizBtn").classList.toggle("on",siz);$("sizTabs").hidden=!siz;
+  // the WEB / Coils / Carotid buttons sit under the page title, like the topic buttons on the other pages
+  if(siz){var pg2=$(id),hd2=pg2.querySelector(".wbhead");if(hd2&&hd2.nextSibling!==$("sizTabs"))pg2.insertBefore($("sizTabs"),hd2.nextSibling)}
   ["webBtn","coilBtn","carBtn"].forEach(function(b){$(b).setAttribute("aria-pressed",$(b).classList.contains("on")?"true":"false")});
   if(siz)try{window.localStorage.setItem("neurostack.sizing.v1",hash)}catch(e){}$("predBtn").classList.toggle("on",id==="predPage");$("medBtn").classList.toggle("on",id==="medPage");$("litBtn").classList.toggle("on",id==="litPage");if(id==="litPage")litOpen();if(id==="medPage")mdOpen();if(id==="predPage")pdUpdate();if(id==="webPage")wbUpdate();if(id==="coilPage")cpUpdate();if(id==="carPage")caOpen();if(id)window.scrollTo(0,0);if(typeof mdPinSync==="function")mdPinSync()}
 function pageOpen(hash){pageShow(hash);try{if(window.location.hash!==hash)window.history.pushState(null,"",hash)}catch(e){}}
