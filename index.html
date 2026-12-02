@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="04ea38140e30">
+<meta name="ns-version" content="27f2f7728867">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -562,7 +562,7 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
   </div>
   <p class="dnote catapnote">Tap on each structure: the app finds the vessel or catheter edges around your tap and measures across it automatically (drag a line, or its ends, to adjust it by hand).</p>
   <div class="cavp"><canvas id="caCv" aria-label="Angiography image for measuring"></canvas><div class="catop"><button id="caUndo" class="caundo" type="button" aria-label="Undo the last measurement" title="Undo" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button id="caWipe" class="caundo cawipe" type="button" aria-label="Clear all measurements in this view" title="Clear all measurements" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Clear</span></button></div><p id="caEmpty" class="caempty">No image yet</p>
-    <div id="caZoom" class="cazm" hidden><button id="caZin" type="button" aria-label="Zoom in">+</button><button id="caZout" type="button" aria-label="Zoom out">−</button><button id="caZfit" type="button" aria-label="Fit image">Fit</button></div></div></div>
+    <div id="caZoom" class="cazm" hidden><button id="caZin" type="button" aria-label="Zoom in">+</button><button id="caZout" type="button" aria-label="Zoom out">−</button><button id="caZfit" type="button" aria-label="Reset zoom to show the whole image" title="Reset zoom (whole image)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="8.5" y="8.5" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div></div></div>
   <p id="caMsg" class="fitmsg" hidden></p>
   <div id="caOut" class="caout"></div>
   <div class="row pgact"><button id="caSave" class="savebtn" type="button"></button><button id="caClear" class="ghost pgclr" type="button">Clear</button><button id="caPdf" class="ghost vsave pgpdf" type="button"><svg class="ic pdfic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v5h5" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/><path d="M7.600 18.500v-5h1.200a1.400 1.400 0 0 1 0 2.800H7.600M11.400 13.500v5h.600a2.500 2.500 0 0 0 0-5zM15.600 18.500v-5h1.800M15.600 16h1.400" fill="none" stroke="currentColor" stroke-width="1.100" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Save as PDF</span></button></div>
@@ -5505,7 +5505,8 @@ function caDraw(live){var cv=$("caCv"),V=caView(),dpr=window.devicePixelRatio||1
     c.lineCap="round";c.setLineDash([4,4]);c.strokeStyle=T.c;c.globalAlpha=.6;c.lineWidth=1.5;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();c.setLineDash([]);c.globalAlpha=1;
     var act=CA.act&&CA.act.k===T.k;if(act){nx*=1.6;ny*=1.6}
     c.lineWidth=act?3.5:1.5;c.beginPath();c.moveTo(ax,ay);c.lineTo(bx,by);c.moveTo(ax-nx,ay-ny);c.lineTo(ax+nx,ay+ny);c.moveTo(bx-nx,by-ny);c.lineTo(bx+nx,by+ny);c.stroke();
-    c.fillStyle=T.c;[[ax,ay,"a"],[bx,by,"b"]].forEach(function(q){c.beginPath();if(act&&CA.act.end===q[2]){c.arc(q[0],q[1],9,0,6.3);c.lineWidth=2.5;c.strokeStyle=T.c;c.stroke()}else{c.arc(q[0],q[1],act?4.5:2.5,0,6.3);c.fill()}});
+    c.fillStyle=T.c;[[ax,ay,"a"],[bx,by,"b"]].forEach(function(q){c.beginPath();if(act&&CA.act.end===q[2]){c.arc(q[0],q[1],9,0,6.3);c.lineWidth=2.5;c.strokeStyle=T.c;c.stroke()}else{c.arc(q[0],q[1],act?4.5:2.5,0,6.3);c.fill()}
+      if(!act&&CA.hov&&CA.hov.k===T.k&&CA.hov.end===q[2]){c.beginPath();c.arc(q[0],q[1],9,0,6.3);c.fillStyle="rgba(255,255,255,.18)";c.fill();c.lineWidth=2.5;c.strokeStyle=T.c;c.stroke();c.lineWidth=1;c.strokeStyle="rgba(0,0,0,.6)";c.beginPath();c.arc(q[0],q[1],10.8,0,6.3);c.stroke();c.fillStyle=T.c}});
     if(act){var ea=CA.act.end==="a",mt=function(t){return [m.x0+(m.x1-m.x0)*t,m.y0+(m.y1-m.y0)*t]};loupe=[ea?ax:bx,ea?ay:by,T.c,mt(ea?m.b:m.a)]}
     var v=T.k==="cat"?(od?od.toFixed(2)+" mm":Math.round(m.px)+" px"):r[T.k]!=null?r[T.k].toFixed(1)+" mm":Math.round(m.px)+" px",tx=Math.max(4,Math.min(W-110,b[0]+8)),ty=Math.max(14,Math.min(H-6,b[1]));
     c.font="600 13px system-ui,sans-serif";var tw=c.measureText(T.t+" "+v).width,hit=function(){return placed.some(function(q){return tx<q[0]+q[2]+6&&tx+tw+6>q[0]&&ty-13<q[1]+20&&ty+7>q[1]-13})},g=0;
@@ -5664,13 +5665,16 @@ function caOpen(){if(!CA||!CA.v){setTimeout(caOpen,0);return}
 (function(){var cv=$("caCv");if(!cv)return;var pts={},n=0,draw=null,pan=null,pin=null,drag=null,tap0=null,scr=null,fling=0,
     xy=function(e){var r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]},img=function(V,p){return [(p[0]-V.ox)/V.s,(p[1]-V.oy)/V.s]};
   cv.addEventListener("pointerdown",function(e){var V=caView();if(!V||!V.cv)return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}pts[e.pointerId]=xy(e);n=Object.keys(pts).length;
-    if(n===1){var hd=caHandleAt(V,pts[e.pointerId][0],pts[e.pointerId][1],e.pointerType==="mouse"?12:22);if(hd){caPush();var hm=V.m[hd.k],ht=hd.end==="a"?hm.a:hm.b,hx=V.ox+(hm.x0+(hm.x1-hm.x0)*ht)*V.s,hy=V.oy+(hm.y0+(hm.y1-hm.y0)*ht)*V.s;hd.dx=hx-pts[e.pointerId][0];hd.dy=hy-pts[e.pointerId][1];drag=hd;CA.act=hd;caDraw();return}
+    if(n===1){var hd=caHandleAt(V,pts[e.pointerId][0],pts[e.pointerId][1],e.pointerType==="mouse"?12:22);if(hd){caPush();var hm=V.m[hd.k],ht=hd.end==="a"?hm.a:hm.b,hx=V.ox+(hm.x0+(hm.x1-hm.x0)*ht)*V.s,hy=V.oy+(hm.y0+(hm.y1-hm.y0)*ht)*V.s;hd.dx=hx-pts[e.pointerId][0];hd.dy=hy-pts[e.pointerId][1];drag=hd;CA.act=hd;CA.hov=null;caDraw();return}
       cancelAnimationFrame(fling);
       // On a touch screen one finger scrolls the page; only a quick, still touch counts as a tap. Two fingers move and zoom the image.
       if(e.pointerType==="touch"){var pt=img(V,pts[e.pointerId]);draw=CA.tool?[pt[0],pt[1],pt[0],pt[1]]:null;tap0={x:pts[e.pointerId][0],y:pts[e.pointerId][1],moved:0,t:Date.now(),touch:true};scr={y:e.clientY,x:e.clientX,on:false,v:0,t:Date.now()};return}
       if(CA.tool){var p=img(V,pts[e.pointerId]);draw=[p[0],p[1],p[0],p[1]];tap0={x:pts[e.pointerId][0],y:pts[e.pointerId][1],moved:0}}else pan={p:pts[e.pointerId],ox:V.ox,oy:V.oy}}
     else if(n===2){draw=null;pan=null;drag=null;CA.act=null;scr=null;tap0=null;var k=Object.keys(pts),a=pts[k[0]],b=pts[k[1]];pin={d:Math.max(1,Math.hypot(a[0]-b[0],a[1]-b[1])),m:[(a[0]+b[0])/2,(a[1]+b[1])/2],s:V.s,ox:V.ox,oy:V.oy};caDraw()}});
-  cv.addEventListener("pointermove",function(e){var V=caView();if(!V||!pts[e.pointerId])return;pts[e.pointerId]=xy(e);
+  cv.addEventListener("pointermove",function(e){var V=caView();
+    // mouse hovering over a line end: ring it, so it is clear a click will grab that end
+    if(V&&V.cv&&e.pointerType==="mouse"&&!pts[e.pointerId]){var hv=caHandleAt(V,xy(e)[0],xy(e)[1],12),o=CA.hov;if((hv&&hv.k+hv.end)!==(o&&o.k+o.end)){CA.hov=hv;caDraw()}return}
+    if(!V||!pts[e.pointerId])return;pts[e.pointerId]=xy(e);
     if(pin&&Object.keys(pts).length>=2){var k=Object.keys(pts),a=pts[k[0]],b=pts[k[1]],d=Math.hypot(a[0]-b[0],a[1]-b[1]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2],s=Math.max(0.05,Math.min(40,pin.s*d/pin.d)),ix=(pin.m[0]-pin.ox)/pin.s,iy=(pin.m[1]-pin.oy)/pin.s;
       V.s=s;V.ox=m[0]-ix*s;V.oy=m[1]-iy*s;caDraw()}
     else if(drag){var pd=img(V,[pts[e.pointerId][0]+(drag.dx||0),pts[e.pointerId][1]+(drag.dy||0)]);caHandleSet(V,drag.k,drag.end,pd[0],pd[1]);caDraw()}
@@ -5693,7 +5697,7 @@ function caOpen(){if(!CA||!CA.v){setTimeout(caOpen,0);return}
     tap0=null;
     if(draw&&V&&CA.tool){var dl=Math.hypot(draw[2]-draw[0],draw[3]-draw[1])*V.s;if(dl>=8){caPush();V.m[CA.tool]=caMeasure(V,CA.tool,draw[0],draw[1],draw[2],draw[3],{ref:V.m.ica});if(CA.tool==="ica"&&V.m.mld)caRefit(V.m.mld,V.m.ica);caNext()}}
     if(drag&&V&&V.m.ica&&drag.k==="ica"&&V.m.mld&&!V.m.mld.manual)caRefit(V.m.mld,V.m.ica);drag=null;CA.act=null;draw=null;if(Object.keys(pts).length<2)pin=null;if(!Object.keys(pts).length)pan=null;caRender()};
-  cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+  cv.addEventListener("pointerup",up);cv.addEventListener("pointerleave",function(e){if(e.pointerType==="mouse"&&CA.hov){CA.hov=null;caDraw()}});cv.addEventListener("pointercancel",up);
   cv.addEventListener("wheel",function(e){var V=caView();if(!V||!V.cv)return;e.preventDefault();var p=xy(e),f=Math.exp(-e.deltaY*0.0015),s=Math.max(0.05,Math.min(40,V.s*f));V.ox=p[0]-(p[0]-V.ox)*s/V.s;V.oy=p[1]-(p[1]-V.oy)*s/V.s;V.s=s;caDraw()},{passive:false});
   var zoom=function(f){var V=caView();if(!V)return;var W=cv.clientWidth/2,H=cv.clientHeight/2,s=Math.max(0.05,Math.min(40,V.s*f));V.ox=W-(W-V.ox)*s/V.s;V.oy=H-(H-V.oy)*s/V.s;V.s=s;caDraw()};
   $("caZin").onclick=function(){zoom(1.4)};$("caZout").onclick=function(){zoom(1/1.4)};$("caZfit").onclick=function(){caFitView(caView());caDraw()};
