@@ -5,6 +5,7 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
+<meta name="ns-version" content="35dd15ca6141">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -373,9 +374,11 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
 .mdtrow{display:flex;align-items:flex-end;gap:12px;margin:0 0 12px}.mdtrow>.mdtimer{flex:1 1 auto;min-width:0;margin:0!important}.mdevw{flex:none;display:flex;flex-direction:column;gap:4px}.mdevw .mdlab{margin:0;font-size:12px;color:var(--muted);white-space:nowrap}.mdevw .mdseg.mdev{margin:0;flex-wrap:nowrap;gap:4px}.mdevw .mdb{min-height:44px;padding:0 10px;white-space:nowrap}.mdtrow>.mdtimer{min-height:44px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center}
 @media(max-width:520px){.mdtrow{flex-direction:column;align-items:stretch;gap:8px}.mdevw{flex-direction:row;align-items:center;justify-content:space-between;gap:8px}.mdevw .mdb{min-height:44px;padding:0 9px}}
 .mhow{grid-column:2/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:inherit;margin:4px 0 6px}.mhow svg{display:block;width:100%;max-width:250px;height:auto;background:var(--bg);border:1px solid var(--line);border-radius:10px}.mhow text{font-family:inherit}@media(max-width:520px){.mhow{grid-column:1/-1}}
+.nsupd{border-color:var(--warn)}.nsupd #nsUpdGo{background:var(--warn);border-color:var(--warn);color:var(--surface)}@media(min-width:861px){.nsupd{left:auto;right:18px;bottom:18px;max-width:380px}}
 </style>
 </head>
 <body>
+<div id="nsUpd" class="a2hs nsupd" role="alertdialog" aria-labelledby="nsUpdH" aria-describedby="nsUpdT" hidden><div class="a2hsb"><b id="nsUpdH">New version available</b><p id="nsUpdT">Refreshing clears anything you have entered but not saved. Saved stacks and the heparin timer are kept.</p><div class="a2hsr"><button id="nsUpdGo" type="button">Refresh</button><button id="nsUpdNo" class="ghost" type="button">Later</button></div></div></div>
 <div id="a2hs" class="a2hs" role="dialog" aria-label="Add NeuroStack to your home screen" hidden><img alt="" class="a2hsic"><div class="a2hsb"><b>Add NeuroStack to your home screen</b><p id="a2hsT"></p><div class="a2hsr"><button id="a2hsGo" type="button" hidden>Install</button><button id="a2hsNo" class="ghost" type="button">Not now</button></div></div></div>
 <div id="mdPin" class="mdpin" role="button" tabindex="0" aria-label="Go to the heparin page and the ACT timer" hidden></div>
 <main>
@@ -5255,8 +5258,19 @@ render();savedRender();hashLoad();
 // Offline use: on the published site a service worker keeps a copy of the page on the device (see sw.js).
 // It is skipped where it cannot work (a downloaded file, or a preview that blocks it).
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"||location.hostname==="127.0.0.1")){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+
+// Update check: when the app comes back to the screen (and at most once a minute), the online page is compared with the one running.
+// If it is newer, a bar offers to refresh; nothing reloads by itself.
+(function(){if(!/^https?:$/.test(location.protocol)||!window.fetch)return;var mine=(document.querySelector('meta[name="ns-version"]')||{}).content||"",last=0,later="",seen="";if(!mine)return;
+  function check(){if(document.visibilityState==="hidden"||Date.now()-last<60000)return;last=Date.now();
+    fetch(location.href.split("#")[0],{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){var m=/<meta name="ns-version" content="([^"]*)"/.exec(t||""),v=m&&m[1];
+      if(v&&v!==mine&&v!==later){seen=v;$("nsUpd").hidden=false;if($("a2hs"))$("a2hs").hidden=true}}).catch(function(){})}
+  $("nsUpdGo").onclick=function(){location.reload()};
+  $("nsUpdNo").onclick=function(){later=seen;$("nsUpd").hidden=true};
+  document.addEventListener("visibilitychange",check);window.addEventListener("online",check);window.addEventListener("focus",check);setInterval(check,30*60000);setTimeout(check,5000)})();
 </script>
 <!-- Visitor counts (GoatCounter): page views and country only, no cookies. Only the address path is sent, never the part after #, so shared setups are not counted or sent. -->
-<script data-goatcounter="https://breidoo.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://breidoo.goatcounter.com/count" async src="https://gc.zgo.at/count.js">
+</script>
 </body>
 </html>
