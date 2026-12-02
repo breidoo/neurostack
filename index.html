@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="e6b58d60ab63">
+<meta name="ns-version" content="312f8232c2aa">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -560,7 +560,7 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
   <div id="caTools" class="catools" role="group" aria-label="Measurement"><button class="catb" data-k="cat" type="button" disabled><i style="background:#c9a3e8"></i>Catheter</button><button class="catb" data-k="mld" type="button" disabled><i style="background:#ff7b7b"></i>Stenosis</button><button class="catb" data-k="ica" type="button" disabled><i style="background:#4fd1bc"></i>Normal ICA</button><button class="catb" data-k="cca" type="button" disabled><i style="background:#2f62c4"></i>Normal CCA</button><button class="catb" data-k="len" type="button" disabled><i style="background:#e6b450"></i>Lesion length</button></div>
   <p id="caHint" class="dnote cahint" role="status"></p>
   </div>
-  <p class="dnote catapnote">Tap on each structure: the app finds the vessel or catheter edges around your tap and measures across it automatically. Drag the ends of a line to adjust it; move the image with two fingers, or by dragging with the mouse.</p>
+  <p class="dnote catapnote">Tap on each structure: the app finds the vessel or catheter edges around your tap and measures across it automatically. To preview first, press and hold, slide to the right spot and lift your finger (or hover with the mouse). Drag the ends of a line to adjust it; move the image with two fingers, or by dragging with the mouse.</p>
   <div class="cavp"><canvas id="caCv" aria-label="Angiography image for measuring"></canvas><div class="catop"><button id="caUndo" class="caundo" type="button" aria-label="Undo the last measurement" title="Undo" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button id="caWipe" class="caundo cawipe" type="button" aria-label="Clear all measurements in this view" title="Clear all measurements" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Clear</span></button></div><p id="caEmpty" class="caempty">No image yet</p>
     <div id="caZoom" class="cazm" hidden><button id="caZin" type="button" aria-label="Zoom in">+</button><button id="caZout" type="button" aria-label="Zoom out">−</button><button id="caZfit" type="button" aria-label="Reset zoom to show the whole image" title="Reset zoom (whole image)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="8.5" y="8.5" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div></div></div>
   <p id="caMsg" class="fitmsg" hidden></p>
@@ -5500,30 +5500,35 @@ function caDraw(live){var cv=$("caCv"),V=caView(),dpr=window.devicePixelRatio||1
   c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);$("caEmpty").hidden=!!(V&&V.cv);$("caEmpty").textContent=V?"Image not saved. Upload the same image again to see the lines.":"No image yet";if(!V||!V.cv)return;
   c.imageSmoothingEnabled=V.s<2;c.drawImage(V.cv,V.ox,V.oy,V.w*V.s,V.h*V.s);
   var P=function(x,y){return [V.ox+x*V.s,V.oy+y*V.s]},od=caOd(),r=caRes(V,od);
-  var placed=[],loupe=null;CATOOLS.forEach(function(T){var m=V.m[T.k];if(!m)return;var a=P(m.x0,m.y0),b=P(m.x1,m.y1),ax=a[0]+(b[0]-a[0])*m.a,ay=a[1]+(b[1]-a[1])*m.a,bx=a[0]+(b[0]-a[0])*m.b,by=a[1]+(b[1]-a[1])*m.b,
-      dx=b[0]-a[0],dy=b[1]-a[1],l=Math.sqrt(dx*dx+dy*dy)||1,nx=-dy/l*7,ny=dx/l*7;
-    c.lineCap="round";c.setLineDash([4,4]);c.strokeStyle=T.c;c.globalAlpha=.6;c.lineWidth=1.5;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();c.setLineDash([]);c.globalAlpha=1;
+  var gh=CA.ghost&&CA.ghost.v===CA.view&&CA.ghost.m?CA.ghost:null,MM=V.m;if(gh){MM={};Object.keys(V.m).forEach(function(k){MM[k]=V.m[k]});MM[gh.k]=gh.m;r=caRes({m:MM,w:V.w,h:V.h},od)}
+  var placed=[],loupe=null;CATOOLS.forEach(function(T){var m=MM[T.k];if(!m)return;var GA=gh&&gh.k===T.k?0.6:1;c.globalAlpha=GA;var a=P(m.x0,m.y0),b=P(m.x1,m.y1),ax=a[0]+(b[0]-a[0])*m.a,ay=a[1]+(b[1]-a[1])*m.a,bx=a[0]+(b[0]-a[0])*m.b,by=a[1]+(b[1]-a[1])*m.b,
+      dx=b[0]-a[0],dy=b[1]-a[1],l=Math.sqrt(dx*dx+dy*dy)||1,nx=-dy/l*9,ny=dx/l*9;
+    c.lineCap="round";c.setLineDash([4,4]);c.strokeStyle=T.c;c.globalAlpha=.6*GA;c.lineWidth=2;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();c.setLineDash([]);c.globalAlpha=GA;
     var act=CA.act&&CA.act.k===T.k;if(act){nx*=1.6;ny*=1.6}
-    c.lineWidth=act?3.5:1.5;c.beginPath();c.moveTo(ax,ay);c.lineTo(bx,by);c.moveTo(ax-nx,ay-ny);c.lineTo(ax+nx,ay+ny);c.moveTo(bx-nx,by-ny);c.lineTo(bx+nx,by+ny);c.stroke();
-    c.fillStyle=T.c;[[ax,ay,"a"],[bx,by,"b"]].forEach(function(q){c.beginPath();if(act&&CA.act.end===q[2]){c.arc(q[0],q[1],9,0,6.3);c.lineWidth=2.5;c.strokeStyle=T.c;c.stroke()}else{c.arc(q[0],q[1],act?4.5:2.5,0,6.3);c.fill()}
+    c.lineWidth=act?4.5:2.75;c.beginPath();c.moveTo(ax,ay);c.lineTo(bx,by);c.moveTo(ax-nx,ay-ny);c.lineTo(ax+nx,ay+ny);c.moveTo(bx-nx,by-ny);c.lineTo(bx+nx,by+ny);c.stroke();
+    c.fillStyle=T.c;[[ax,ay,"a"],[bx,by,"b"]].forEach(function(q){c.beginPath();if(act&&CA.act.end===q[2]){c.arc(q[0],q[1],9,0,6.3);c.lineWidth=2.5;c.strokeStyle=T.c;c.stroke()}else{c.arc(q[0],q[1],act?5:3.5,0,6.3);c.fill()}
       if(!act&&CA.hov&&CA.hov.k===T.k&&CA.hov.end===q[2]){c.beginPath();c.arc(q[0],q[1],9,0,6.3);c.fillStyle="rgba(255,255,255,.18)";c.fill();c.lineWidth=2.5;c.strokeStyle=T.c;c.stroke();c.lineWidth=1;c.strokeStyle="rgba(0,0,0,.6)";c.beginPath();c.arc(q[0],q[1],10.8,0,6.3);c.stroke();c.fillStyle=T.c}});
     if(act){var ea=CA.act.end==="a",mt=function(t){return [m.x0+(m.x1-m.x0)*t,m.y0+(m.y1-m.y0)*t]};loupe=[ea?ax:bx,ea?ay:by,T.c,mt(ea?m.b:m.a)]}
-    var v=T.k==="cat"?(od?od.toFixed(2)+" mm":Math.round(m.px)+" px"):r[T.k]!=null?r[T.k].toFixed(1)+" mm":Math.round(m.px)+" px",tx=Math.max(4,Math.min(W-110,b[0]+8)),ty=Math.max(14,Math.min(H-6,b[1]));
-    c.font="600 13px system-ui,sans-serif";var tw=c.measureText(T.t+" "+v).width,hit=function(){return placed.some(function(q){return tx<q[0]+q[2]+6&&tx+tw+6>q[0]&&ty-13<q[1]+20&&ty+7>q[1]-13})},g=0;
-    tx=Math.max(4,Math.min(W-tw-8,tx));while(hit()&&g<12){ty+=20;g++;if(ty>H-6){ty=14;tx=Math.max(4,tx-tw-20)}}placed.push([tx,ty,tw]);
-    c.fillStyle="rgba(0,0,0,.65)";c.fillRect(tx-3,ty-13,tw+6,18);c.fillStyle=T.c;c.fillText(T.t+" "+v,tx,ty)});
+    var v=T.k==="cat"?(od?od.toFixed(2)+" mm":Math.round(m.px)+" px"):r[T.k]!=null?r[T.k].toFixed(1)+" mm":Math.round(m.px)+" px",tx=Math.max(4,Math.min(W-110,b[0]+10)),ty=Math.max(18,Math.min(H-6,b[1]+5));
+    c.font="700 16px system-ui,sans-serif";var tw=c.measureText(T.t+" "+v).width,hit=function(){return placed.some(function(q){return tx<q[0]+q[2]+8&&tx+tw+8>q[0]&&ty-16<q[1]+24&&ty+8>q[1]-16})},g=0;
+    tx=Math.max(4,Math.min(W-tw-8,tx));while(hit()&&g<12){ty+=24;g++;if(ty>H-6){ty=18;tx=Math.max(4,tx-tw-20)}}placed.push([tx,ty,tw]);
+    c.fillStyle="rgba(0,0,0,.7)";c.fillRect(tx-4,ty-16,tw+8,22);c.fillStyle=T.c;c.fillText(T.t+" "+v,tx,ty);c.globalAlpha=1});
   if(CA.lenStart&&CA.lenStart.v===CA.view){var ls=P(CA.lenStart.x,CA.lenStart.y);c.fillStyle="#e6b450";c.beginPath();c.arc(ls[0],ls[1],6,0,6.3);c.fill();c.strokeStyle="#000";c.lineWidth=1.5;c.stroke()}
   // magnifier above the finger while an end is dragged: 3× of what is on screen around the end, with a fine crosshair
+  if(live){var a=P(live[0],live[1]),b=P(live[2],live[3]),T=CATOOLS.filter(function(t){return t.k===CA.tool})[0];c.strokeStyle=T?T.c:"#fff";c.lineWidth=1.25;c.setLineDash([6,4]);c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();c.setLineDash([])}
+  if(!loupe&&CA.aim){var TT=CATOOLS.filter(function(t){return t.k===CA.tool})[0];loupe=[CA.aim.sx,CA.aim.sy,TT?TT.c:"#fff",null]}
   if(loupe){var R=58,Z=3,k=V.s*Z,lx=Math.max(R+4,Math.min(W-R-4,loupe[0])),ly=loupe[1]-R-56;if(ly<R+4)ly=loupe[1]+R+56;
-    var ix=(loupe[0]-V.ox)/V.s,iy=(loupe[1]-V.oy)/V.s,am=V.m[CA.act.k],o=loupe[3];
+    var ix=(loupe[0]-V.ox)/V.s,iy=(loupe[1]-V.oy)/V.s,o=loupe[3];
     c.save();c.beginPath();c.arc(lx,ly,R,0,6.3);c.closePath();c.fillStyle="#000";c.fill();c.clip();c.imageSmoothingEnabled=k<3;
     c.drawImage(V.cv,lx-ix*k,ly-iy*k,V.w*k,V.h*k);
     // the line being moved, thin, stopping short of the exact point so the edge underneath stays visible
-    var dx=o[0]-ix,dy=o[1]-iy,dl=Math.hypot(dx,dy)||1;c.strokeStyle=loupe[2];c.lineWidth=2;c.beginPath();c.moveTo(lx+dx/dl*10,ly+dy/dl*10);c.lineTo(lx+dx*k,ly+dy*k);c.stroke();
+    if(o){var dx=o[0]-ix,dy=o[1]-iy,dl=Math.hypot(dx,dy)||1;c.strokeStyle=loupe[2];c.lineWidth=2;c.beginPath();c.moveTo(lx+dx/dl*10,ly+dy/dl*10);c.lineTo(lx+dx*k,ly+dy*k);c.stroke()}
+    var sg=CA.aim&&gh?[gh.m.x0+(gh.m.x1-gh.m.x0)*gh.m.a,gh.m.y0+(gh.m.y1-gh.m.y0)*gh.m.a,gh.m.x0+(gh.m.x1-gh.m.x0)*gh.m.b,gh.m.y0+(gh.m.y1-gh.m.y0)*gh.m.b]:CA.aim&&live?live:null;
+    if(sg){c.globalAlpha=.85;c.strokeStyle=loupe[2];c.lineWidth=2;c.beginPath();c.moveTo(lx+(sg[0]-ix)*k,ly+(sg[1]-iy)*k);c.lineTo(lx+(sg[2]-ix)*k,ly+(sg[3]-iy)*k);c.stroke();c.globalAlpha=1}
     c.strokeStyle="rgba(255,255,255,.85)";c.lineWidth=1;c.beginPath();c.moveTo(lx-R,ly);c.lineTo(lx-7,ly);c.moveTo(lx+7,ly);c.lineTo(lx+R,ly);c.moveTo(lx,ly-R);c.lineTo(lx,ly-7);c.moveTo(lx,ly+7);c.lineTo(lx,ly+R);c.stroke();
     c.fillStyle="#ff2a2a";c.beginPath();c.arc(lx,ly,1.6,0,6.3);c.fill();c.restore();
     c.lineWidth=3;c.strokeStyle=loupe[2];c.beginPath();c.arc(lx,ly,R,0,6.3);c.stroke();c.lineWidth=1;c.strokeStyle="rgba(0,0,0,.6)";c.beginPath();c.arc(lx,ly,R+2,0,6.3);c.stroke()}
-  if(live){var a=P(live[0],live[1]),b=P(live[2],live[3]),T=CATOOLS.filter(function(t){return t.k===CA.tool})[0];c.strokeStyle=T?T.c:"#fff";c.lineWidth=1.25;c.setLineDash([6,4]);c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();c.setLineDash([])}}
+}
 function caLoad(file){if(!file)return;var url=(window.URL||window.webkitURL).createObjectURL(file),img=new Image(),key=CA.view;
   img.onload=function(){var k=Math.min(1,2400/Math.max(img.naturalWidth,img.naturalHeight)),w=Math.max(1,Math.round(img.naturalWidth*k)),h=Math.max(1,Math.round(img.naturalHeight*k)),cv=document.createElement("canvas"),c,d,L,i;
     cv.width=w;cv.height=h;c=cv.getContext("2d");c.drawImage(img,0,0,w,h);try{d=c.getImageData(0,0,w,h).data}catch(e){d=null}(window.URL||window.webkitURL).revokeObjectURL(url);if(!d)return;
@@ -5583,7 +5588,7 @@ function caSnapM(V){var o={};Object.keys(V.m).forEach(function(k){o[k]=V.m[k]});
 function caPush(){var V=caView();if(!V)return;var h=CA.hist[CA.view]||(CA.hist[CA.view]=[]);h.push({m:caSnapM(V),ls:CA.lenStart});if(h.length>50)h.shift()}
 function caWipe(){var V=caView();if(!V||!Object.keys(V.m).length)return;caPush();V.m={};CA.lenStart=null;CA.tool=null;caNext();caRender();$("caHint").textContent="All measurements in this view cleared. Undo brings them back."}
 function caUndo(){var V=caView(),h=CA.hist[CA.view];if(!V||!h||!h.length)return;var x=h.pop();V.m=x.m;CA.lenStart=x.ls||null;caNext();if(CA.lenStart)CA.tool="len";caRender()}
-function caTool(k){if((k==="ica"||k==="mld")&&CA.occ)return;CA.tool=CA.tool===k?null:k;CA.lenStart=null;caRender()}
+function caTool(k){if((k==="ica"||k==="mld")&&CA.occ)return;CA.ghost=null;CA.tool=CA.tool===k?null:k;CA.lenStart=null;caRender()}
 // After a width or length is drawn, the next tool not yet used in this view is chosen.
 function caNext(){var V=caView();if(!V)return;for(var i=0;i<CATOOLS.length;i++)if(!V.m[CATOOLS[i].k]&&!(CA.occ&&(CATOOLS[i].k==="ica"||CATOOLS[i].k==="mld"))){CA.tool=CATOOLS[i].k;return}CA.tool=null}
 function caStickTop(){var hd=document.querySelector(".head"),st=$("caStick");if(!hd||!st)return;st.style.top=(getComputedStyle(hd).position==="sticky"?hd.getBoundingClientRect().height:0)+"px"}
@@ -5662,29 +5667,40 @@ function caPages(){if(!caAny())return null;var C=RC,W=920,H=1301,P=44,BOT=70,pag
     '<line x1="'+P+'" y1="'+(H-46)+'" x2="'+(W-P)+'" y2="'+(H-46)+'" stroke="'+C.line+'"/><text x="'+P+'" y="'+(H-28)+'" font-size="11" fill="'+C.muted+'">NeuroStack · estimate only · not for clinical decisions · does not replace the manufacturer’s Instructions for Use</text><text x="'+(W-P)+'" y="'+(H-28)+'" font-size="11" fill="'+C.muted+'" text-anchor="end">Page '+(i+1)+' of '+pages.length+'</text><text x="'+P+'" y="'+(H-12)+'" font-size="10" fill="'+C.muted+'">© 2026 NeuroStack. All rights reserved. The code, design and calculations may not be copied, modified or redistributed without permission.</text></svg>'})}
 function caOpen(){if(!CA||!CA.v){setTimeout(caOpen,0);return}
   [CA.v.ap,CA.v.lat].forEach(function(V){if(V&&!V.s)caFitView(V)});caRender()}
-(function(){var cv=$("caCv");if(!cv)return;var pts={},n=0,draw=null,pan=null,pin=null,drag=null,tap0=null,scr=null,fling=0,
+(function(){var cv=$("caCv");if(!cv)return;var pts={},n=0,draw=null,pan=null,pin=null,drag=null,tap0=null,scr=null,fling=0,gT=0,hT=0,aT=0,aim=false,hand=false,
     xy=function(e){var r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]},img=function(V,p){return [(p[0]-V.ox)/V.s,(p[1]-V.oy)/V.s]};
-  cv.addEventListener("pointerdown",function(e){var V=caView();if(!V||!V.cv)return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}pts[e.pointerId]=xy(e);n=Object.keys(pts).length;
+  cv.addEventListener("pointerdown",function(e){var V=caView();if(!V||!V.cv)return;clearTimeout(gT);e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}pts[e.pointerId]=xy(e);n=Object.keys(pts).length;
     if(n===1){var hd=caHandleAt(V,pts[e.pointerId][0],pts[e.pointerId][1],e.pointerType==="mouse"?12:22);if(hd){caPush();var hm=V.m[hd.k],ht=hd.end==="a"?hm.a:hm.b,hx=V.ox+(hm.x0+(hm.x1-hm.x0)*ht)*V.s,hy=V.oy+(hm.y0+(hm.y1-hm.y0)*ht)*V.s;hd.dx=hx-pts[e.pointerId][0];hd.dy=hy-pts[e.pointerId][1];drag=hd;CA.act=hd;CA.hov=null;caDraw();return}
       cancelAnimationFrame(fling);
       // On a touch screen one finger scrolls the page; only a quick, still touch counts as a tap. Two fingers move and zoom the image.
-      if(e.pointerType==="touch"){var pt=img(V,pts[e.pointerId]);draw=CA.tool?[pt[0],pt[1],pt[0],pt[1]]:null;tap0={x:pts[e.pointerId][0],y:pts[e.pointerId][1],moved:0,t:Date.now(),touch:true};scr={y:e.clientY,x:e.clientX,on:false,v:0,t:Date.now()};return}
+      if(e.pointerType==="touch"){var pt=img(V,pts[e.pointerId]);draw=CA.tool?[pt[0],pt[1],pt[0],pt[1]]:null;tap0={x:pts[e.pointerId][0],y:pts[e.pointerId][1],moved:0,t:Date.now(),touch:true};scr={y:e.clientY,x:e.clientX,on:false,v:0,t:Date.now()};clearTimeout(hT);
+        if(CA.tool){var pid=e.pointerId;hT=setTimeout(function(){if(!scr||scr.on||Object.keys(pts).length!==1||!pts[pid])return;var V2=caView(),q=pts[pid];if(!V2||!V2.cv)return;var ip=img(V2,q);
+          if(CA.tool!=="len"){var gm=caTapMeasure(V2,CA.tool,ip[0],ip[1]);if(gm&&!gm.wide){aim=true;CA.aim={sx:q[0],sy:q[1]};CA.ghost={k:CA.tool,v:CA.view,ix:ip[0],iy:ip[1],m:gm};scr=null;tap0=null;draw=null;caDraw();return}}
+          hand=true;scr=null;tap0=null;draw=[ip[0],ip[1],ip[0],ip[1]];CA.aim={sx:q[0],sy:q[1]};caDraw(draw)},260)}
+        return}
       // Mouse: drag moves the image, a click (no movement) measures, Shift + drag draws a line by hand
       var p=img(V,pts[e.pointerId]);if(CA.tool&&e.shiftKey){draw=[p[0],p[1],p[0],p[1]];tap0={x:pts[e.pointerId][0],y:pts[e.pointerId][1],moved:0}}
       else{pan={p:pts[e.pointerId],ox:V.ox,oy:V.oy};tap0={x:pts[e.pointerId][0],y:pts[e.pointerId][1],moved:0,ip:CA.tool?p:null}}}
-    else if(n===2){draw=null;pan=null;drag=null;CA.act=null;scr=null;tap0=null;var k=Object.keys(pts),a=pts[k[0]],b=pts[k[1]];pin={d:Math.max(1,Math.hypot(a[0]-b[0],a[1]-b[1])),m:[(a[0]+b[0])/2,(a[1]+b[1])/2],s:V.s,ox:V.ox,oy:V.oy};caDraw()}});
+    else if(n===2){clearTimeout(hT);clearTimeout(aT);aT=0;aim=false;hand=false;CA.aim=null;CA.ghost=null;draw=null;pan=null;drag=null;CA.act=null;scr=null;tap0=null;var k=Object.keys(pts),a=pts[k[0]],b=pts[k[1]];pin={d:Math.max(1,Math.hypot(a[0]-b[0],a[1]-b[1])),m:[(a[0]+b[0])/2,(a[1]+b[1])/2],s:V.s,ox:V.ox,oy:V.oy};caDraw()}});
   cv.addEventListener("pointermove",function(e){var V=caView();
     // mouse hovering over a line end: ring it, so it is clear a click will grab that end
-    if(V&&V.cv&&e.pointerType==="mouse"&&!pts[e.pointerId]){var hv=caHandleAt(V,xy(e)[0],xy(e)[1],12),o=CA.hov;if((hv&&hv.k+hv.end)!==(o&&o.k+o.end)){CA.hov=hv;caDraw()}return}
+    if(V&&V.cv&&e.pointerType==="mouse"&&!pts[e.pointerId]){var mp=xy(e),hv=caHandleAt(V,mp[0],mp[1],12),o=CA.hov,ch=(hv&&hv.k+hv.end)!==(o&&o.k+o.end);CA.hov=hv;
+      clearTimeout(gT);if(hv||!CA.tool){if(CA.ghost){CA.ghost=null;ch=true}if(ch)caDraw();return}
+      var ip=img(V,mp);if(CA.tool==="len"){CA.ghost=CA.lenStart&&CA.lenStart.v===CA.view?{k:"len",v:CA.view,ix:ip[0],iy:ip[1],m:caMeasure(V,"len",CA.lenStart.x,CA.lenStart.y,ip[0],ip[1])}:null;caDraw();return}
+      if(ch)caDraw();var tk=CA.tool,vw=CA.view;gT=setTimeout(function(){if(CA.tool!==tk||CA.view!==vw)return;var gm=caTapMeasure(V,tk,ip[0],ip[1]);CA.ghost=gm&&!gm.wide?{k:tk,v:vw,ix:ip[0],iy:ip[1],m:gm}:null;caDraw()},70);return}
     if(!V||!pts[e.pointerId])return;pts[e.pointerId]=xy(e);
     if(pin&&Object.keys(pts).length>=2){var k=Object.keys(pts),a=pts[k[0]],b=pts[k[1]],d=Math.hypot(a[0]-b[0],a[1]-b[1]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2],s=Math.max(0.05,Math.min(40,pin.s*d/pin.d)),ix=(pin.m[0]-pin.ox)/pin.s,iy=(pin.m[1]-pin.oy)/pin.s;
       V.s=s;V.ox=m[0]-ix*s;V.oy=m[1]-iy*s;caDraw()}
     else if(drag){var pd=img(V,[pts[e.pointerId][0]+(drag.dx||0),pts[e.pointerId][1]+(drag.dy||0)]);caHandleSet(V,drag.k,drag.end,pd[0],pd[1]);caDraw()}
+    else if(aim){var q=pts[e.pointerId];CA.aim={sx:q[0],sy:q[1]};var ip=img(V,q),tk=CA.tool;caDraw();
+      if(!aT)aT=setTimeout(function(){aT=0;if(!aim||!CA.aim)return;var V2=caView(),ip2=img(V2,[CA.aim.sx,CA.aim.sy]),gm=caTapMeasure(V2,tk,ip2[0],ip2[1]);CA.ghost=gm&&!gm.wide?{k:tk,v:CA.view,ix:ip2[0],iy:ip2[1],m:gm}:null;caDraw()},60)}
     else if(scr){var dx=e.clientX-scr.x,dy=e.clientY-scr.y,now=Date.now();if(!scr.on&&Math.hypot(e.clientX-tap0.x-cv.getBoundingClientRect().left,e.clientY-tap0.y-cv.getBoundingClientRect().top)>=8){scr.on=true;draw=null}
       if(scr.on){window.scrollBy(0,-dy);scr.v=-dy/Math.max(1,now-scr.t);scr.t=now;tap0.moved=99}scr.x=e.clientX;scr.y=e.clientY}
-    else if(draw){var p=img(V,pts[e.pointerId]);draw[2]=p[0];draw[3]=p[1];if(tap0)tap0.moved=Math.max(tap0.moved,Math.hypot(pts[e.pointerId][0]-tap0.x,pts[e.pointerId][1]-tap0.y));if(!tap0||tap0.moved>=8)caDraw(draw)}
+    else if(draw){var p=img(V,pts[e.pointerId]);draw[2]=p[0];draw[3]=p[1];if(hand){CA.aim={sx:pts[e.pointerId][0],sy:pts[e.pointerId][1]};caDraw(draw)}if(tap0)tap0.moved=Math.max(tap0.moved,Math.hypot(pts[e.pointerId][0]-tap0.x,pts[e.pointerId][1]-tap0.y));if(!tap0||tap0.moved>=8)caDraw(draw)}
     else if(pan){if(tap0){tap0.moved=Math.max(tap0.moved,Math.hypot(pts[e.pointerId][0]-tap0.x,pts[e.pointerId][1]-tap0.y));if(tap0.moved>=4)cv.style.cursor="grabbing"}V.ox=pan.ox+pts[e.pointerId][0]-pan.p[0];V.oy=pan.oy+pts[e.pointerId][1]-pan.p[1];caDraw()}});
-  var up=function(e){var V=caView();if(!pts[e.pointerId])return;delete pts[e.pointerId];
+  var up=function(e){var V=caView();if(!pts[e.pointerId])return;var lp=xy(e),inside=lp[0]>=0&&lp[1]>=0&&lp[0]<=cv.clientWidth&&lp[1]<=cv.clientHeight;delete pts[e.pointerId];clearTimeout(hT);
+    if(aim){aim=false;clearTimeout(aT);aT=0;CA.aim=null;var g=CA.ghost;CA.ghost=null;if(inside&&e.type!=="pointercancel"&&g&&g.m&&V&&g.k===CA.tool){caPush();V.m[g.k]=g.m;if(g.k==="ica"&&V.m.mld&&!V.m.mld.manual)caRefit(V.m.mld,V.m.ica);caNext()}caRender();return}
+    if(hand){hand=false;CA.aim=null;if(!inside||e.type==="pointercancel"){draw=null;caRender();return}if(CA.tool==="len")CA.lenStart=null}
     // a tap (no real movement): find the measurement near the tapped point; lesion length takes two taps
     if(scr){var sc=scr;scr=null;if(sc.on||!tap0||Date.now()-tap0.t>350||e.type==="pointercancel"){draw=null;tap0=null;
         if(sc.on&&Math.abs(sc.v)>0.2){var v=sc.v*16,go=function(){window.scrollBy(0,v);v*=0.93;if(Math.abs(v)>0.5)fling=requestAnimationFrame(go)};fling=requestAnimationFrame(go)}
@@ -5693,14 +5709,14 @@ function caOpen(){if(!CA||!CA.v){setTimeout(caOpen,0);return}
     cv.style.cursor="";if(!draw&&tap0&&tap0.ip&&tap0.moved<5&&V&&CA.tool)draw=[tap0.ip[0],tap0.ip[1],tap0.ip[0],tap0.ip[1]];
     if(draw&&V&&CA.tool&&tap0&&tap0.moved<8){var tx=draw[0],ty=draw[1],tk=CA.tool;
       if(tk==="len"){caPush();if(!CA.lenStart||CA.lenStart.v!==CA.view){CA.lenStart={v:CA.view,x:tx,y:ty};draw=null;tap0=null;caRender();$("caHint").textContent="Now tap the end of the diseased segment.";return}
-        V.m.len=caMeasure(V,"len",CA.lenStart.x,CA.lenStart.y,tx,ty);CA.lenStart=null;caNext()}
-      else{$("caHint").textContent="Measuring…";var tm=caTapMeasure(V,tk,tx,ty);if(tm&&tm.wide){draw=null;tap0=null;caRender();$("caHint").textContent="That looks like the vessel, not the catheter. If the catheter sits inside dense contrast, drag a line across it from one outer edge to the other.";return}if(tm){caPush();V.m[tk]=tm;if(tk==="ica"&&V.m.mld&&!V.m.mld.manual)caRefit(V.m.mld,V.m.ica);caNext()}
+        V.m.len=caMeasure(V,"len",CA.lenStart.x,CA.lenStart.y,tx,ty);CA.lenStart=null;CA.ghost=null;caNext()}
+      else{$("caHint").textContent="Measuring…";var gh=CA.ghost,tm=gh&&gh.k===tk&&gh.v===CA.view&&Math.hypot(gh.ix-tx,gh.iy-ty)*V.s<3?gh.m:caTapMeasure(V,tk,tx,ty);CA.ghost=null;if(tm&&tm.wide){draw=null;tap0=null;caRender();$("caHint").textContent="That looks like the vessel, not the catheter. If the catheter sits inside dense contrast, drag a line across it from one outer edge to the other.";return}if(tm){caPush();V.m[tk]=tm;if(tk==="ica"&&V.m.mld&&!V.m.mld.manual)caRefit(V.m.mld,V.m.ica);caNext()}
         else{draw=null;tap0=null;caRender();$("caHint").textContent="Nothing to measure was found there. Tap closer to the middle of the vessel, or drag a line across it.";return}}
       draw=null;tap0=null;caRender();return}
     tap0=null;
     if(draw&&V&&CA.tool){var dl=Math.hypot(draw[2]-draw[0],draw[3]-draw[1])*V.s;if(dl>=8){caPush();V.m[CA.tool]=caMeasure(V,CA.tool,draw[0],draw[1],draw[2],draw[3],{ref:V.m.ica});if(CA.tool==="ica"&&V.m.mld)caRefit(V.m.mld,V.m.ica);caNext()}}
     if(drag&&V&&V.m.ica&&drag.k==="ica"&&V.m.mld&&!V.m.mld.manual)caRefit(V.m.mld,V.m.ica);drag=null;CA.act=null;draw=null;if(Object.keys(pts).length<2)pin=null;if(!Object.keys(pts).length)pan=null;caRender()};
-  cv.addEventListener("pointerup",up);cv.addEventListener("pointerleave",function(e){if(e.pointerType==="mouse"&&CA.hov){CA.hov=null;caDraw()}});cv.addEventListener("pointercancel",up);
+  cv.addEventListener("pointerup",up);cv.addEventListener("pointerleave",function(e){clearTimeout(gT);if(e.pointerType==="mouse"&&(CA.hov||CA.ghost)){CA.hov=null;CA.ghost=null;caDraw()}});cv.addEventListener("pointercancel",up);
   cv.addEventListener("wheel",function(e){var V=caView();if(!V||!V.cv)return;e.preventDefault();var p=xy(e),f=Math.exp(-e.deltaY*0.0015),s=Math.max(0.05,Math.min(40,V.s*f));V.ox=p[0]-(p[0]-V.ox)*s/V.s;V.oy=p[1]-(p[1]-V.oy)*s/V.s;V.s=s;caDraw()},{passive:false});
   var zoom=function(f){var V=caView();if(!V)return;var W=cv.clientWidth/2,H=cv.clientHeight/2,s=Math.max(0.05,Math.min(40,V.s*f));V.ox=W-(W-V.ox)*s/V.s;V.oy=H-(H-V.oy)*s/V.s;V.s=s;caDraw()};
   $("caZin").onclick=function(){zoom(1.4)};$("caZout").onclick=function(){zoom(1/1.4)};$("caZfit").onclick=function(){caFitView(caView());caDraw()};
