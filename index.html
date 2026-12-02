@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="6ad350dfbe2c">
+<meta name="ns-version" content="e2681c955cf3">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -545,7 +545,7 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
   <div id="caRes" class="results" hidden></div></div>
   <p id="caSel" class="dnote casel" hidden></p>
   <div class="carow"><input id="caFr" class="fin" type="text" inputmode="decimal" autocomplete="off" placeholder="French size, e.g. 8" aria-label="Catheter outer size in French" hidden></div>
-  <div id="caViews" class="v3bar cavws" role="group" aria-label="View"><button class="v3b cavb on" data-v="ap" type="button" aria-pressed="true" aria-label="AP view"><svg class="cavic" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 6.5c-3-2.3-9.6-1.4-10.6 4-.6 3.4.3 6.6 1.7 8.7 1.2 1.8 2.6 3.4 4.6 4.1 1.7.6 3.3.4 4.3-.7 1 1.1 2.6 1.3 4.3.7 2-.7 3.4-2.3 4.6-4.1 1.4-2.1 2.3-5.3 1.7-8.7-1-5.4-7.6-6.3-10.6-4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M16 6.5v16.1M10.2 10.6c1.4.8 2 2.4 1.4 4.1M21.8 10.6c-1.4.8-2 2.4-1.4 4.1M8.4 16.6c1.3-.2 2.6.5 3 1.8M23.6 16.6c-1.3-.2-2.6.5-3 1.8M14.6 23.6l-.4 3.6M17.4 23.6l.4 3.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>AP</span></button><button class="v3b cavb" data-v="lat" type="button" aria-pressed="false" aria-label="Lateral view"><svg class="cavic" viewBox="0 0 32 32" aria-hidden="true"><path d="M5.2 17.2c-1.3-5.2 2.2-10.2 8.2-11.2 5.3-.9 10.8 1.4 12.3 6.3.8 2.9-.2 5.3-2.4 6.9-1.7 1.2-3.9 1.5-6.1 1.4-1.9-.1-3.6.4-5 1.6-1.8 1.5-5.6 1.1-7-1.4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M19.4 21.4c2.3.3 4.7-.3 5.6-2.2.6 2.2-.8 4.2-3 4.7-1.4.4-2.6-.2-2.6-2.5zM17.6 21.6l.9 5.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M11.6 9.4c1.1 1.4 1.1 3.3 0 4.7M17 8.2c1.1 1.6 1.3 3.6.5 5.4M8 15.8c1.4-.3 2.8.3 3.6 1.6M21.6 11.2c-.3 1.6.4 3 1.8 3.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>LL</span></button></div>
+  <div id="caViews" class="v3bar cavws" role="group" aria-label="View"><button class="v3b cavb on" data-v="ap" type="button" aria-pressed="true" aria-label="AP view"><svg class="cavic" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M16 30.5V19" stroke-width="5"/><path d="M16 19c-1.6-2.4-4.6-5.2-6-16" stroke-width="3.6"/><path d="M16 19c1.6-2.4 4.6-5.2 6-16" stroke-width="2.6"/><path d="M20.6 11.2l4.6-2.6M21.6 6.6l4-1.2" stroke-width="1.5"/></g><circle cx="13.9" cy="16.4" r="3" fill="currentColor"/></svg><span>AP</span></button><button class="v3b cavb" data-v="lat" type="button" aria-pressed="false" aria-label="Lateral view"><svg class="cavic" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M17.6 30.5l-.6-11.5" stroke-width="5"/><path d="M17 19c-2.6-2.2-4.4-6.6-5.4-16" stroke-width="3.6"/><path d="M17 19c2-2.6 3.6-7 4.2-15.5" stroke-width="2.4"/><path d="M18.6 17.4l5.6 2.2M20 12.8l5.4-1.4M20.8 8.4l4.6-2.6" stroke-width="1.5"/></g><circle cx="14.6" cy="16.2" r="3.2" fill="currentColor"/></svg><span>LL</span></button></div>
   <div class="carow"><button id="caCamB" class="maddr caib" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h3l1.6-2.5h6.8L17 8.5h3v10.5H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.4" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Take photo</span></button><button id="caFileB" class="ghost caib" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5V4.5M7.5 9L12 4.5 16.5 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 14.5v5h15v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Upload image</span></button><button id="caClr" class="ghost pgclr" type="button" hidden>Remove image</button>
     <input id="caCam" type="file" accept="image/*" capture="environment" hidden><input id="caFile" type="file" accept="image/*" hidden></div>
   <div id="caTools" class="catools" role="group" aria-label="Measurement"><button class="catb" data-k="cat" type="button" disabled><i style="background:#c9a3e8"></i>Catheter</button><button class="catb" data-k="mld" type="button" disabled><i style="background:#ff7b7b"></i>Narrowest</button><button class="catb" data-k="ica" type="button" disabled><i style="background:#4fd1bc"></i>Normal ICA</button><button class="catb" data-k="cca" type="button" disabled><i style="background:#7fb0e8"></i>CCA</button><button class="catb" data-k="len" type="button" disabled><i style="background:#e6b450"></i>Lesion length</button><button id="caAutoB" class="catb caauto" type="button" disabled>Find automatically</button></div>
@@ -556,6 +556,8 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
   <label class="cachk"><input id="caOcc" type="checkbox"> ICA occluded (no distal ICA to measure)</label>
   <label class="cachk"><input id="caCross" type="checkbox" checked> Stent will cross the bifurcation (CCA to ICA)</label>
   <div id="caOut" class="caout"></div>
+  <div class="row pgact"><button id="caSave" class="savebtn" type="button"></button><button id="caClear" class="ghost pgclr" type="button">Clear</button><button id="caPdf" class="ghost vsave pgpdf" type="button"><svg class="ic pdfic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v5h5" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/><path d="M7.600 18.500v-5h1.200a1.400 1.400 0 0 1 0 2.800H7.600M11.400 13.500v5h.600a2.500 2.500 0 0 0 0-5zM15.600 18.500v-5h1.800M15.600 16h1.400" fill="none" stroke="currentColor" stroke-width="1.100" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Save as PDF</span></button></div>
+  <p id="caSaveMsg" class="dnote" role="status"></p>
   <details class="wbsrc"><summary>Sources</summary><ul>
     <li>NASCET method: North American Symptomatic Carotid Endarterectomy Trial Collaborators, N Engl J Med 1991;325:445–453 (stenosis = 1 − narrowest lumen ÷ normal distal ICA).</li>
     <li>Abbott RX Acculink and X.ACT: CE ordering tables (ICA and CCA reference vessel diameters), cardiovascular.abbott.</li>
@@ -4435,7 +4437,7 @@ function cpEnc(o){return ["W1","W2","H1","H2"].map(function(k){return o[k]||""})
 function cpDec(str){var a=String(str).split("~"),o={},ok=a.length===8,R={F:"Framing",L:"Filling",N:"Finishing",A:"Added"};if(!ok)return null;["W1","W2","H1","H2"].forEach(function(k,i){if(!numOk(a[i]))ok=false;o[k]=a[i]});o.target=a[4];o.wire=a[5];o.auto=a[6]==="1";
   o.coils=a[7]?a[7].split(";").map(function(s){var c=s.split(":"),d=+c[0],l=+c[1],p=+c[2];if(!(d>0&&l>0&&p>0&&p<0.05))ok=false;return {d:d,l:l,p:p,role:R[c[3]]||"Added"}}):[];return ok&&numOk(o.target)&&o.coils.length<=60?o:null}
 // The part of a share link after "#" for a saved entry of any kind.
-function savedFrag(x){var o;if(!x.k)return "s="+x.s;if(x.k==="med")return null;try{o=JSON.parse(x.s)}catch(e){return null}return x.k==="web"?"web="+encodeURIComponent(wbEnc(o)):"coil="+encodeURIComponent(cpEnc(o))}
+function savedFrag(x){var o;if(!x.k)return "s="+x.s;if(x.k==="med"||x.k==="car")return null;try{o=JSON.parse(x.s)}catch(e){return null}return x.k==="web"?"web="+encodeURIComponent(wbEnc(o)):"coil="+encodeURIComponent(cpEnc(o))}
 function wbClearAll(){["W1","W2","H1","H2","N1","N2"].forEach(function(k){$("wb"+k).value="";numMark($("wb"+k))});wbPick=null;wbRecKey=null;wbViaPick=null;$("wbSaveMsg").textContent="";wbUpdate()}
 function cpClearAll(){["W1","W2","H1","H2"].forEach(function(k){$("cp"+k).value="";numMark($("cp"+k))});cpAuto=true;cpCoils=[];$("cpSaveMsg").textContent="";cpUpdate()}
 // ---------- Save, load and share setups ----------
@@ -4483,6 +4485,7 @@ function cpRestore(o){["W1","W2","H1","H2"].forEach(function(k){$("cp"+k).value=
 // Lines for the hover box of a saved WEB sizing or coil plan.
 function savedLines(x){var o;try{o=JSON.parse(x.s)}catch(e){return ["This entry could not be read."]}
   if(x.k==="med")return mdSavedLines(o);
+  if(x.k==="car")return ["Carotid stenosis"].concat(o.sum||[]);
   if(x.k==="web")return ["WEB sizing","Projection 1: width "+(o.W1||"\u2013")+", height "+(o.H1||"\u2013")+", neck "+(o.N1||"\u2013")+" mm","Projection 2: width "+(o.W2||"\u2013")+", height "+(o.H2||"\u2013")+", neck "+(o.N2||"\u2013")+" mm","Size shown: "+((wbAll().filter(function(d){return d.key===o.pick})[0]||{}).name||"\u2013")];
   return ["Coil plan","Aneurysm: "+o.W1+" \u00d7 "+o.W2+" mm wide, "+o.H1+" / "+o.H2+" mm high"].concat((o.coils||[]).map(function(c,i){return (i+1)+". "+c.role+": "+c.d+" mm \u00d7 "+c.l+" cm, "+c.p+"\u2033"}))}
 var QRIC='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 5.5h2v2h-2zM16.500 5.5h2v2h-2zM5.5 16.5h2v2h-2zM14 14h3v3h-3zM18 18h3v3h-3zM18 14h3v2h-3zM14 19h2v2h-2z" fill="currentColor"/></svg>';
@@ -4506,7 +4509,7 @@ function savedRender(){
   var box=$("savedList"),a=savedGet(),pick=savedPick(a);box.innerHTML="";stipHide();$("savedCnt").textContent=a.length||"";$("savedCnt").hidden=!a.length;$("savedBtn").setAttribute("aria-label","Saved stacks"+(a.length?" ("+a.length+")":""));
   $("shareBtn").disabled=!a.length;$("sideShareNote").textContent=a.length?(a.length>1?"Shares all "+a.length+" saved stacks. The other device opens on: "+a[pick].n+" (the one last saved or loaded).":"Shares: "+a[pick].n+"."):"";$("sideShareNote").hidden=!a.length;
   // heparin logs are patient data: they stay on this device and are left out of share links
-  var shr=a.filter(function(x){return x.k!=="med"});if(a.length&&shr.length<a.length){$("shareBtn").disabled=!shr.length;$("sideShareNote").textContent=(shr.length?"Shares "+shr.length+" saved stack"+(shr.length>1?"s":"")+". ":"")+"Heparin logs stay on this device and are not shared."}
+  var shr=a.filter(function(x){return x.k!=="med"&&x.k!=="car"});if(a.length&&shr.length<a.length){$("shareBtn").disabled=!shr.length;$("sideShareNote").textContent=(shr.length?"Shares "+shr.length+" saved stack"+(shr.length>1?"s":"")+". ":"")+"Heparin logs and carotid measurements stay on this device and are not shared."}
   if(!a.length){srename=null;box.appendChild(el("p","dnote","Nothing saved yet."));return}
   a.forEach(function(x,i){
     var r=el("div","srow"+(i===pick?" sel":"")),top=el("div","stop"),bt=el("div","sbtns"),ld=el("button","ghost sload","Load"),sh=el("button","ghost shx"),dl=el("button","x del","Delete"),specs=x.k?savedLines(x):savedSpecs(x.s),sub=x.k?(x.sub||""):x.c+(x.c===1?" device":" devices");sh.innerHTML=QRIC+"<span>Share</span>";ld.type=sh.type=dl.type="button";
@@ -4529,14 +4532,14 @@ function savedRender(){
     bt.appendChild(ld);bt.appendChild(dl);r.appendChild(top);r.appendChild(bt);box.appendChild(r)});
 }
 // Opens one saved entry on its own page. Used by "Load" and when a shared link arrives.
-function savedOpen(x,msg){if(x.k){var o;try{o=JSON.parse(x.s)}catch(e){return false}sideSet(false);if(x.k==="med"){pageOpen("#meds");mdRestore(o);$("mdSaveMsg").textContent=msg}else if(x.k==="web"){pageOpen("#web");wbRestore(o);$("wbSaveMsg").textContent=msg}else{pageOpen("#coils");cpRestore(o);$("cpSaveMsg").textContent=msg}return true}
+function savedOpen(x,msg){if(x.k){var o;try{o=JSON.parse(x.s)}catch(e){return false}sideSet(false);if(x.k==="med"){pageOpen("#meds");mdRestore(o);$("mdSaveMsg").textContent=msg}else if(x.k==="car"){pageOpen("#carotid");caRestore(o);$("caSaveMsg").textContent=msg}else if(x.k==="web"){pageOpen("#web");wbRestore(o);$("wbSaveMsg").textContent=msg}else{pageOpen("#coils");cpRestore(o);$("cpSaveMsg").textContent=msg}return true}
   if(loadSetup(x.s)){sideSet(false);pageClose();render();actSay(msg);return true}actSay("This saved stack contains a device that is no longer in the dataset.");return false}
 // Sharing sends the whole list of saved stacks plus which one is open, so the other device shows the same page and has the same entries under Saved stacks.
 function b64e(t){return window.btoa(unescape(encodeURIComponent(t))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
 function b64d(t){t=t.replace(/-/g,"+").replace(/_/g,"/");while(t.length%4)t+="=";return decodeURIComponent(escape(window.atob(t)))}
 // A sizing travels in its short link form ("e") to keep the link and the QR code small; a stack travels as it is stored ("s").
 function savedShort(x){try{var o=JSON.parse(x.s);return x.k==="web"?wbEnc(o):cpEnc(o)}catch(e){return null}}
-function savedAllJson(a,pick){var keep=a.filter(function(x){return x.k!=="med"}),p=keep.indexOf(a[pick]);a=keep;pick=p<0?Math.max(0,keep.length-1):p;return JSON.stringify([pick,a.map(function(x){var o={n:x.n};if(x.k){o.k=x.k;o.e=savedShort(x);o.sub=x.sub||""}else{o.s=x.s;o.c=x.c}return o})])}
+function savedAllJson(a,pick){var keep=a.filter(function(x){return x.k!=="med"&&x.k!=="car"}),p=keep.indexOf(a[pick]);a=keep;pick=p<0?Math.max(0,keep.length-1):p;return JSON.stringify([pick,a.map(function(x){var o={n:x.n};if(x.k){o.k=x.k;o.e=savedShort(x);o.sub=x.sub||""}else{o.s=x.s;o.c=x.c}return o})])}
 // Links carry only letters and digits after "#y=" or "#z=", because messaging apps stop recognising a link at some punctuation and cut it off.
 // "z" is the same data compressed (shorter link, simpler QR code); browsers without compression use "y".
 var B62="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",B62N=[0,2,3,5,6,7,9,10,11];
@@ -5291,11 +5294,11 @@ $("convBtn").onclick=function(e){e.stopPropagation();if($("convDlg").hidden)conv
 $("savedBtn").onclick=function(e){e.stopPropagation();sideSet($("side").hidden)};$("saveBtn").onclick=saveSetup;$("shareBtn").onclick=function(){var a=savedGet(),pk;if(!a.length)return;pk=savedPick(a);sideSet(false);shareOpen(savedAllFrag(a,pk));
   // The shorter compressed link replaces it a moment later where the browser can compress.
   if(zipOk())savedAllZip(a,pk).then(function(f){if(!$("shareDlg").hidden)shareOpen(f)},function(){})};
-$("webBtn").onclick=function(){pageOpen("#web")};$("coilBtn").onclick=function(){pageOpen("#coils")};[["wbSave","Save",wbSaveNow],["cpSave","Save",cpSaveNow]].forEach(function(b){$(b[0]).innerHTML=$("saveBtn").querySelector("svg").outerHTML+"<span>"+b[1]+"</span>";$(b[0]).onclick=b[2]});
+$("webBtn").onclick=function(){pageOpen("#web")};$("coilBtn").onclick=function(){pageOpen("#coils")};[["wbSave","Save",wbSaveNow],["cpSave","Save",cpSaveNow],["caSave","Save",caSaveNow]].forEach(function(b){$(b[0]).innerHTML=$("saveBtn").querySelector("svg").outerHTML+"<span>"+b[1]+"</span>";$(b[0]).onclick=b[2]});
 v3Bind("wb");v3Bind("cp");window.addEventListener("resize",function(){if(V3.on){if(!$("webPage").hidden)v3Draw("wb");if(!$("coilPage").hidden)v3Draw("cp")}});
 $("predBtn").onclick=function(){pageOpen("#predict")};mdBind();pdResetBind();pdTipBind();metaBind();[].forEach.call(document.querySelectorAll(".pdtabs .v3b"),function(b){b.onclick=function(){pdTab(b.getAttribute("data-tab"))}});
 [].forEach.call(document.querySelectorAll("#predPage .pdi"),function(i){var f=function(){if(i.classList.contains("pdn"))numMark(i);pdUpdate()};i.oninput=f;i.onchange=f});
-$("wbClear").onclick=wbClearAll;$("cpClear").onclick=cpClearAll;
+$("wbClear").onclick=wbClearAll;$("cpClear").onclick=cpClearAll;$("caClear").onclick=caClearAll;$("caPdf").onclick=function(){var pg=caPages();if(!pg){$("caSaveMsg").textContent="Measure something first.";return}savePdf(pg,"neurostack-carotid.pdf",function(t){$("caSaveMsg").textContent=t||""})};
 $("wbPdf").onclick=function(){savePdf(sizingPages("wb"),"neurostack-web-sizing.pdf",function(t){$("wbSaveMsg").textContent=t||""})};$("cpPdf").onclick=function(){savePdf(sizingPages("cp"),"neurostack-coil-sizing.pdf",function(t){$("cpSaveMsg").textContent=t||""})};
 $("homeBtn").onclick=pageClose;document.querySelector(".head h1").onclick=pageClose;
 [].forEach.call(document.querySelectorAll(".cpin"),function(i){i.oninput=function(){numMark(i);if(i.id==="cpTarget")cpAuto=true;cpUpdate()}});$("cpWire").onchange=function(){cpAuto=true;cpUpdate()};$("cpReset").onclick=function(){cpAuto=true;cpUpdate()};
@@ -5656,7 +5659,7 @@ function caView(){return CA.v[CA.view]}
 function caFitView(V){var cv=$("caCv"),W=cv.clientWidth,H=cv.clientHeight;if(!V||!W)return;V.s=Math.min(W/V.w,H/V.h);V.ox=(W-V.w*V.s)/2;V.oy=(H-V.h*V.s)/2}
 function caDraw(live){var cv=$("caCv"),V=caView(),dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight,c;if(!cv.getContext)return;c=cv.getContext("2d");if(!c)return;
   if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
-  c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);$("caEmpty").hidden=!!V;if(!V)return;
+  c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);$("caEmpty").hidden=!!(V&&V.cv);$("caEmpty").textContent=V?"Image not saved. Upload the same image again to see the lines.":"No image yet";if(!V||!V.cv)return;
   c.imageSmoothingEnabled=V.s<2;c.drawImage(V.cv,V.ox,V.oy,V.w*V.s,V.h*V.s);
   var P=function(x,y){return [V.ox+x*V.s,V.oy+y*V.s]},od=caOd(),r=caRes(V,od);
   if(V.auto){[["cath","#c9a3e8"],["cca","#7fb0e8"],["ica","#4fd1bc"],["eca","#9aa6b2"]].forEach(function(x){var pts=V.auto.paths[x[0]];if(!pts||pts.length<2)return;c.strokeStyle=x[1];c.globalAlpha=.55;c.lineWidth=1.5;c.beginPath();pts.forEach(function(q,i){var a=P(q[0],q[1]);if(i)c.lineTo(a[0],a[1]);else c.moveTo(a[0],a[1])});c.stroke();c.globalAlpha=1;
@@ -5676,7 +5679,7 @@ function caLoad(file){if(!file)return;var url=(window.URL||window.webkitURL).cre
   img.onload=function(){var k=Math.min(1,2400/Math.max(img.naturalWidth,img.naturalHeight)),w=Math.max(1,Math.round(img.naturalWidth*k)),h=Math.max(1,Math.round(img.naturalHeight*k)),cv=document.createElement("canvas"),c,d,L,i;
     cv.width=w;cv.height=h;c=cv.getContext("2d");c.drawImage(img,0,0,w,h);try{d=c.getImageData(0,0,w,h).data}catch(e){d=null}(window.URL||window.webkitURL).revokeObjectURL(url);if(!d)return;
     L=new Uint8ClampedArray(w*h);for(i=0;i<w*h;i++)L[i]=(d[i*4]*299+d[i*4+1]*587+d[i*4+2]*114)/1000;
-    CA.v[key]={cv:cv,L:L,w:w,h:h,m:{}};caFitView(CA.v[key]);CA.tool=null;caRender();if(CA.view===key)setTimeout(function(){$("caAutoB").click()},60)};
+    var old=CA.v[key];CA.v[key]={cv:cv,L:L,w:w,h:h,m:old&&!old.cv&&old.w===w&&old.h===h?old.m:{}};caFitView(CA.v[key]);CA.tool=null;caRender();if(CA.view===key)setTimeout(function(){$("caAutoB").click()},60)};
   img.onerror=function(){(window.URL||window.webkitURL).revokeObjectURL(url);$("caMsg").textContent="This image could not be opened. Try a JPG or PNG photo or screenshot.";$("caMsg").hidden=false};img.src=url}
 // ---- Tap-guided measuring: tap roughly on the structure; the app finds the exact line nearby ----
 // 1. At the tap, lines at 18 angles: the vessel (or catheter) is narrowest across its axis, which gives its direction.
@@ -5730,10 +5733,10 @@ function caTool(k){CA.tool=CA.tool===k?null:k;CA.lenStart=null;caRender()}
 // After a width or length is drawn, the next tool not yet used in this view is chosen.
 function caNext(){var V=caView();if(!V)return;for(var i=0;i<CATOOLS.length;i++)if(!V.m[CATOOLS[i].k]){CA.tool=CATOOLS[i].k;return}CA.tool=null}
 function caRender(){var V=caView(),od=caOd(),T=CATOOLS.filter(function(t){return t.k===CA.tool})[0];
-  [].forEach.call(document.querySelectorAll("#caTools .catb"),function(b){var k=b.getAttribute("data-k"),on=k===CA.tool;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");b.classList.toggle("done",!!(V&&V.m[k]));b.disabled=!V});
+  [].forEach.call(document.querySelectorAll("#caTools .catb"),function(b){var k=b.getAttribute("data-k"),on=k===CA.tool;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");b.classList.toggle("done",!!(V&&V.m[k]));b.disabled=!(V&&V.cv)});
   [].forEach.call(document.querySelectorAll("#caViews .v3b"),function(b){var k=b.getAttribute("data-v"),on=k===CA.view;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");b.classList.toggle("has",!!CA.v[k])});
-  $("caHint").textContent=!V?"Add a photo or image of the "+(CA.view==="ap"?"AP":"lateral")+" view.":T?T.h:"Drag the end of a line to adjust it. Pan with one finger and pinch to zoom, or choose a measurement to draw it again.";
-  $("caZoom").hidden=$("caClr").hidden=!V;$("caAutoB").disabled=!V;$("caFr").hidden=CA.cath!=="fr";var sl=$("caSel"),od=caOd();sl.hidden=!CA.cath;sl.textContent=CA.cath==="fr"?(od?"Outer diameter "+od.toFixed(2)+" mm ("+$("caFr").value.replace(",",".")+"F ÷ 3) sets the scale.":"Enter the French size of the catheter."):od?"Outer diameter "+od.toFixed(2)+" mm sets the scale.":"";caDraw();caResults()}
+  $("caHint").textContent=V&&!V.cv?"Measurements from a saved entry. Upload the same image of the "+(CA.view==="ap"?"AP":"lateral")+" view to see and change the lines.":!V?"Add a photo or image of the "+(CA.view==="ap"?"AP":"lateral")+" view.":T?T.h:"Drag the end of a line to adjust it. Pan with one finger and pinch to zoom, or choose a measurement to draw it again.";
+  $("caZoom").hidden=$("caClr").hidden=!V;$("caAutoB").disabled=!(V&&V.cv);$("caFr").hidden=CA.cath!=="fr";var sl=$("caSel"),od=caOd();sl.hidden=!CA.cath;sl.textContent=CA.cath==="fr"?(od?"Outer diameter "+od.toFixed(2)+" mm ("+$("caFr").value.replace(",",".")+"F ÷ 3) sets the scale.":"Enter the French size of the catheter."):od?"Outer diameter "+od.toFixed(2)+" mm sets the scale.":"";caDraw();caResults()}
 function caResults(){var od=caOd(),a=caRes(CA.v.ap,od),b=caRes(CA.v.lat,od),o=caBoth(a,b),box=$("caOut"),ul,f,i;box.innerHTML="";
   // nothing to show until something has been measured in either view
   var any=[CA.v.ap,CA.v.lat].some(function(V){return V&&Object.keys(V.m).length});box.hidden=!any;if(!any)return;
@@ -5760,11 +5763,53 @@ function caResults(){var od=caOd(),a=caRes(CA.v.ap,od),b=caRes(CA.v.lat,od),o=ca
     if(x.S.ln)c.appendChild(el("p","dnote",x.S.ln));c.appendChild(el("p","dnote casrc","Source: "+x.S.s));lst.appendChild(c)});
   if(lst.childNodes.length)box.appendChild(lst);else box.appendChild(el("p","dnote","No stent in the list has a labelled vessel range that fits these diameters."));
   if(none.length)box.appendChild(el("p","dnote","No size fits: "+none.join(", ")+"."))}
+// ---- Save, Clear and PDF for the carotid page. Saved entries hold the lines and settings, never the images. ----
+function caPack(V){if(!V)return null;var m={};Object.keys(V.m).forEach(function(k){var x=V.m[k];if(!x)return;m[k]={x0:x.x0,y0:x.y0,x1:x.x1,y1:x.y1,a:x.a,b:x.b,px:x.px,len:x.len,ok:x.ok!==false,manual:!!x.manual}});return {w:V.w,h:V.h,m:m}}
+function caAny(){return [CA.v.ap,CA.v.lat].some(function(V){return V&&Object.keys(V.m).length})}
+function caCathName(){var d=CA.cath&&CA.cath!=="fr"?dev(CA.cath):null,od=caOd();return d?d.name+" (OD "+d.od.toFixed(2)+" mm)":CA.cath==="fr"?(od?$("caFr").value.replace(",",".")+"F (OD "+od.toFixed(2)+" mm)":"French size not entered"):"not chosen"}
+// Short text lines of the result, used in Saved stacks and the PDF
+function caSummary(){var od=caOd(),a=caRes(CA.v.ap,od),b=caRes(CA.v.lat,od),o=caBoth(a,b),f=function(v,u){return v==null?"–":v.toFixed(1)+(u||" mm")},L=[];
+  L.push(CA.occ?"ICA occlusion (100%)":o.n!=null?"NASCET "+Math.round(o.n)+"%: "+caGrade(o.n)+" (graded on the "+o.nv+" view)":"NASCET not measured");
+  [["AP",a],["Lateral",b]].forEach(function(x){var r=x[1];if(r.catpx==null&&r.mld==null&&r.ica==null&&r.cca==null&&r.len==null)return;
+    L.push(x[0]+": narrowest "+f(r.mld)+", ICA "+f(r.ica)+", CCA "+f(r.cca)+", lesion "+f(r.len)+(r.n!=null&&!CA.occ?", NASCET "+Math.round(r.n)+"%":""))});
+  L.push("Catheter: "+caCathName());return L}
+function caState(){return {cath:CA.cath,fr:$("caFr").value,occ:!!CA.occ,cross:!!CA.cross,ap:caPack(CA.v.ap),lat:caPack(CA.v.lat),sum:caSummary()}}
+function caSaveNow(){if(!caAny()){$("caSaveMsg").textContent="Measure something first.";return}var st=caState(),od=caOd(),o=caBoth(caRes(CA.v.ap,od),caRes(CA.v.lat,od));
+  savedAdd("car",st,"Carotid",(CA.occ?"ICA occlusion":o.n!=null?"NASCET "+Math.round(o.n)+"%":"NASCET –")+(o.cca!=null?" · CCA "+o.cca.toFixed(1)+" mm":"")+(o.ica!=null?" · ICA "+o.ica.toFixed(1)+" mm":""),"caSaveMsg")}
+function caRestore(o){$("caFr").value=o.fr||"";CA.cath=o.cath||null;var cd=CA.cath&&CA.cath!=="fr"?dev(CA.cath):null;$("caQ").value=cd?cd.name:CA.cath==="fr"?"Other (French size)":"";$("caRes").hidden=true;var qx=$("caQ").parentNode.querySelector(".qx");if(qx)qx.hidden=!$("caQ").value;CA.occ=!!o.occ;$("caOcc").checked=CA.occ;CA.cross=o.cross!==false;$("caCross").checked=CA.cross;CA.tool=null;CA.lenStart=null;
+  ["ap","lat"].forEach(function(k){var x=o[k];CA.v[k]=x&&x.w>0&&x.h>0?{w:x.w,h:x.h,m:x.m||{}}:null;if(CA.v[k])caFitView(CA.v[k])});caRender()}
+function caClearAll(){CA.v.ap=null;CA.v.lat=null;CA.tool=null;CA.lenStart=null;CA.occ=false;$("caOcc").checked=false;CA.cross=true;$("caCross").checked=true;$("caFr").value="";caPick(null);try{$("caQ").blur()}catch(e){}$("caSaveMsg").textContent="";$("caMsg").hidden=true;caRender()}
+// One view as a JPEG with the measurement lines, for the PDF (longest side 900 px)
+function caSnap(V){if(!V||!V.cv)return null;var k=Math.min(1,900/Math.max(V.w,V.h)),w=Math.round(V.w*k),h=Math.round(V.h*k),cv=document.createElement("canvas"),c,od=caOd(),r=caRes(V,od);cv.width=w;cv.height=h;c=cv.getContext("2d");if(!c)return null;c.drawImage(V.cv,0,0,w,h);
+  CATOOLS.forEach(function(T){var m=V.m[T.k];if(!m)return;var ax=(m.x0+(m.x1-m.x0)*m.a)*k,ay=(m.y0+(m.y1-m.y0)*m.a)*k,bx=(m.x0+(m.x1-m.x0)*m.b)*k,by=(m.y0+(m.y1-m.y0)*m.b)*k,l=Math.hypot(bx-ax,by-ay)||1,nx=-(by-ay)/l*7,ny=(bx-ax)/l*7;
+    c.strokeStyle=T.c;c.lineWidth=3;c.lineCap="round";c.beginPath();c.moveTo(ax,ay);c.lineTo(bx,by);c.moveTo(ax-nx,ay-ny);c.lineTo(ax+nx,ay+ny);c.moveTo(bx-nx,by-ny);c.lineTo(bx+nx,by+ny);c.stroke();
+    var v=T.k==="cat"?(od?od.toFixed(2)+" mm":Math.round(m.px)+" px"):r[T.k]!=null?r[T.k].toFixed(1)+" mm":Math.round(m.px)+" px",t=T.t+" "+v;c.font="600 15px system-ui,sans-serif";var tw=c.measureText(t).width,tx=Math.max(4,Math.min(w-tw-8,bx+10)),ty=Math.max(18,Math.min(h-6,by));
+    c.fillStyle="rgba(0,0,0,.7)";c.fillRect(tx-4,ty-16,tw+8,22);c.fillStyle=T.c;c.fillText(t,tx,ty)});
+  try{return {url:cv.toDataURL("image/jpeg",0.85),w:w,h:h}}catch(e){return null}}
+function caPages(){if(!caAny())return null;var C=RC,W=920,H=1301,P=44,BOT=70,pages=[],cur,y,od=caOd(),a=caRes(CA.v.ap,od),b=caRes(CA.v.lat,od),o=caBoth(a,b);
+  var newPage=function(){cur=[];pages.push(cur);y=P},need=function(h){if(y+h>H-BOT)newPage()};
+  var line=function(t,q){q=q||{};var sz=q.sz||12.5,lh=q.lh||Math.round(sz*1.42),ind=q.ind||0;wrapTxt(t,Math.floor((W-2*P-ind)/(sz*0.53))).forEach(function(l){need(lh);rtx(cur,P+ind,y+sz,l,sz,q.col||C.ink,q.wt);y+=lh})};
+  var head=function(t){need(60);y+=14;rtx(cur,P,y+15,t,15.5,C.ink,700);y+=24;cur.push('<line x1="'+P+'" y1="'+y+'" x2="'+(W-P)+'" y2="'+y+'" stroke="'+C.line+'"/>');y+=12};
+  newPage();y+=pdfLogo(cur,P,y)+16;rtx(cur,P,y+22,"Carotid stenosis",24,C.ink,700);y+=38;
+  head("Grade");line(CA.occ?"ICA occlusion (100%)":o.n!=null?"NASCET "+Math.round(o.n)+"%: "+caGrade(o.n):"NASCET: narrowest lumen and normal ICA not measured",{sz:20,wt:700,col:CA.occ||o.n!=null&&o.n>=50?C.bad:C.ink});
+  if(!CA.occ&&o.n!=null)line("Graded on the "+o.nv+" view.");line("Guide catheter for the scale: "+caCathName());line("Stent "+(CA.cross?"crossing the bifurcation (CCA to ICA)":"in the ICA only")+".");
+  head("Measurements");var cols=[["",0],["AP",260],["Lateral",450]],f=function(v,d,u){return v==null?"–":v.toFixed(d)+(u||"")};need(24);cols.forEach(function(c){rtx(cur,P+c[1],y+12,c[0],11.5,C.muted,600)});y+=20;
+  [["Catheter (px)",a.catpx,b.catpx,0,""],["Narrowest lumen",a.mld,b.mld,1," mm"],["Normal ICA",a.ica,b.ica,1," mm"],["CCA",a.cca,b.cca,1," mm"],["Lesion length",a.len,b.len,1," mm"],["NASCET",a.n,b.n,0,"%"]].forEach(function(rw){need(20);rtx(cur,P,y+13,rw[0],12.5,C.ink,600);rtx(cur,P+260,y+13,f(rw[1],rw[3],rw[4]),12.5,C.ink);rtx(cur,P+450,y+13,f(rw[2],rw[3],rw[4]),12.5,C.ink);y+=20});
+  var wl=[].map.call(document.querySelectorAll("#caOut .cawarn li"),function(li){return li.textContent});if(wl.length){y+=6;wl.forEach(function(t){line("• "+t,{sz:11.5,col:C.bad})})}
+  [["AP view",CA.v.ap],["Lateral view",CA.v.lat]].forEach(function(x){var sn=caSnap(x[1]);if(!sn)return;var mw=W-2*P,mh=560,k=Math.min(mw/sn.w,mh/sn.h),iw=Math.round(sn.w*k),ih=Math.round(sn.h*k);head(x[0]);need(ih+10);
+    cur.push('<image x="'+P+'" y="'+y+'" width="'+iw+'" height="'+ih+'" href="'+sn.url+'" xlink:href="'+sn.url+'"/>');y+=ih+10});
+  head("Stent sizes that fit");var fit=$("caOut").querySelector(".cafit");
+  [].forEach.call($("caOut").querySelectorAll("h3.wbsec ~ p.dnote"),function(p){if(!p.closest(".cacard"))line(p.textContent,{sz:11.5,col:C.muted})});
+  if(fit)[].forEach.call(fit.querySelectorAll(".cacard"),function(cd){need(40);line(cd.querySelector("b").textContent,{wt:700});[].forEach.call(cd.querySelectorAll("p"),function(p){var dd=p.querySelector(".cad"),ch=[].map.call(p.querySelectorAll(".wbchip"),function(z){return z.textContent.replace(/^×\s*/,"")+" mm"});line(dd?dd.textContent+(ch.length?": lengths "+ch.join(", "):""):p.textContent,{sz:11.5,ind:12,col:p.classList.contains("dnote")?C.muted:C.ink})});y+=4});
+  head("Important");line(document.querySelector("#carPage .wbdisc p").textContent,{sz:11.5,col:C.muted});y+=6;
+  [].forEach.call(document.querySelectorAll("#carPage .wbsrc li"),function(li,i){line((i+1)+". "+li.textContent,{sz:10.5,col:C.muted})});
+  return pages.map(function(pg,i){return '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif"><rect width="100%" height="100%" fill="'+C.surface+'"/>'+pg.join("")+
+    '<line x1="'+P+'" y1="'+(H-46)+'" x2="'+(W-P)+'" y2="'+(H-46)+'" stroke="'+C.line+'"/><text x="'+P+'" y="'+(H-28)+'" font-size="11" fill="'+C.muted+'">NeuroStack · estimate only · not for clinical decisions · does not replace the manufacturer’s Instructions for Use</text><text x="'+(W-P)+'" y="'+(H-28)+'" font-size="11" fill="'+C.muted+'" text-anchor="end">Page '+(i+1)+' of '+pages.length+'</text><text x="'+P+'" y="'+(H-12)+'" font-size="10" fill="'+C.muted+'">© 2026 NeuroStack. All rights reserved. The code, design and calculations may not be copied, modified or redistributed without permission.</text></svg>'})}
 function caOpen(){if(!CA||!CA.v){setTimeout(caOpen,0);return}
   [CA.v.ap,CA.v.lat].forEach(function(V){if(V&&!V.s)caFitView(V)});caRender()}
 (function(){var cv=$("caCv");if(!cv)return;var pts={},n=0,draw=null,pan=null,pin=null,drag=null,tap0=null,
     xy=function(e){var r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]},img=function(V,p){return [(p[0]-V.ox)/V.s,(p[1]-V.oy)/V.s]};
-  cv.addEventListener("pointerdown",function(e){var V=caView();if(!V)return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}pts[e.pointerId]=xy(e);n=Object.keys(pts).length;
+  cv.addEventListener("pointerdown",function(e){var V=caView();if(!V||!V.cv)return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}pts[e.pointerId]=xy(e);n=Object.keys(pts).length;
     if(n===1){var hd=caHandleAt(V,pts[e.pointerId][0],pts[e.pointerId][1],e.pointerType==="mouse"?12:22);if(hd){drag=hd;return}
       if(CA.tool){var p=img(V,pts[e.pointerId]);draw=[p[0],p[1],p[0],p[1]];tap0={x:pts[e.pointerId][0],y:pts[e.pointerId][1],moved:0}}else pan={p:pts[e.pointerId],ox:V.ox,oy:V.oy}}
     else if(n===2){draw=null;pan=null;drag=null;var k=Object.keys(pts),a=pts[k[0]],b=pts[k[1]];pin={d:Math.max(1,Math.hypot(a[0]-b[0],a[1]-b[1])),m:[(a[0]+b[0])/2,(a[1]+b[1])/2],s:V.s,ox:V.ox,oy:V.oy};caDraw()}});
@@ -5786,11 +5831,11 @@ function caOpen(){if(!CA||!CA.v){setTimeout(caOpen,0);return}
     if(draw&&V&&CA.tool){var dl=Math.hypot(draw[2]-draw[0],draw[3]-draw[1])*V.s;if(dl>=8){V.m[CA.tool]=caMeasure(V,CA.tool,draw[0],draw[1],draw[2],draw[3],{ref:V.m.ica});if(CA.tool==="ica"&&V.m.mld)caRefit(V.m.mld,V.m.ica);caNext()}}
     if(drag&&V&&V.m.ica&&drag.k==="ica"&&V.m.mld&&!V.m.mld.manual)caRefit(V.m.mld,V.m.ica);drag=null;draw=null;if(Object.keys(pts).length<2)pin=null;if(!Object.keys(pts).length)pan=null;caRender()};
   cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
-  cv.addEventListener("wheel",function(e){var V=caView();if(!V)return;e.preventDefault();var p=xy(e),f=Math.exp(-e.deltaY*0.0015),s=Math.max(0.05,Math.min(40,V.s*f));V.ox=p[0]-(p[0]-V.ox)*s/V.s;V.oy=p[1]-(p[1]-V.oy)*s/V.s;V.s=s;caDraw()},{passive:false});
+  cv.addEventListener("wheel",function(e){var V=caView();if(!V||!V.cv)return;e.preventDefault();var p=xy(e),f=Math.exp(-e.deltaY*0.0015),s=Math.max(0.05,Math.min(40,V.s*f));V.ox=p[0]-(p[0]-V.ox)*s/V.s;V.oy=p[1]-(p[1]-V.oy)*s/V.s;V.s=s;caDraw()},{passive:false});
   var zoom=function(f){var V=caView();if(!V)return;var W=cv.clientWidth/2,H=cv.clientHeight/2,s=Math.max(0.05,Math.min(40,V.s*f));V.ox=W-(W-V.ox)*s/V.s;V.oy=H-(H-V.oy)*s/V.s;V.s=s;caDraw()};
   $("caZin").onclick=function(){zoom(1.4)};$("caZout").onclick=function(){zoom(1/1.4)};$("caZfit").onclick=function(){caFitView(caView());caDraw()};
   $("caClr").onclick=function(){CA.v[CA.view]=null;CA.tool=null;caRender()};
-  $("caAutoB").onclick=function(){var V=caView();if(!V)return;$("caHint").textContent="Looking for the bifurcation…";setTimeout(function(){var r;try{r=caAuto(V)}catch(e){r={ok:false,msg:"The automatic search failed on this image."}}
+  $("caAutoB").onclick=function(){var V=caView();if(!V||!V.cv)return;$("caHint").textContent="Looking for the bifurcation…";setTimeout(function(){var r;try{r=caAuto(V)}catch(e){r={ok:false,msg:"The automatic search failed on this image."}}
     if(r.ok){["mld","ica","cca","len","cat"].forEach(function(k){if(r.m[k]&&(k!=="cat"||!V.m.cat||V.m.cat.auto)&&!(V.m[k]&&V.m[k].manual))V.m[k]=r.m[k]});V.auto=r;CA.tool=V.m.cat?null:"cat";caRender();
       $("caHint").textContent=(r.occ?"ICA occluded: the CCA"+(r.m.cat?" and the catheter were":" was")+" measured automatically. Draw the lesion length by hand.":r.tracked?"Found automatically: the route through the CCA and ICA is outlined"+(r.m.cat?", the catheter in purple.":"."):r.sure?"Found automatically: CCA, ICA and ECA are outlined.":"Found automatically, but the ICA and ECA look alike: check that the green line (ICA) is the right branch.")+" Check every line: drag an end to adjust it, or choose a measurement and draw it again."+(!r.occ&&r.m.ica&&r.m.cca&&r.m.ica.px<0.6*r.m.cca.px?" The vessel taken as the ICA is much narrower than the CCA: if the ICA is occluded, tick \u201cICA occluded\u201d.":"")+(r.m.cat?"":V.m.cat?"":" The catheter was not found automatically: choose Catheter and draw a short line across it (it sets the mm scale).")}
     else{caRender();$("caHint").textContent=r.msg+" Measure by hand instead."}},30)};
