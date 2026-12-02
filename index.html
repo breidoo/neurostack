@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="1ebd1927e510">
+<meta name="ns-version" content="ca66badf9b08">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -382,6 +382,7 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
 .catb.caauto{border-style:dashed;color:var(--accent)}.catb i{width:10px;height:10px;border-radius:50%;flex:none}.catb.on{border-color:var(--accent);background:var(--accent);color:var(--surface)}.catb.done:not(.on){border-color:var(--ok)}.catb:disabled{opacity:.45;cursor:default}
 .cahint{min-height:1.4em;margin:2px 0 8px}.cavp{position:relative;width:100%;height:min(62vh,560px);background:#000;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 #caCv{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}.caempty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;color:var(--muted);pointer-events:none}
+.caundo{position:absolute;left:8px;top:8px;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:rgba(13,17,23,.8);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer;z-index:1}.caundo[hidden]{display:none}.caundo .ic{width:18px;height:18px}
 .cazm{position:absolute;right:8px;bottom:8px;display:flex;gap:6px}.cazm button{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:rgba(13,17,23,.8);color:var(--ink);font:inherit;font-size:16px;cursor:pointer}
 .cachk{display:flex;align-items:center;gap:10px;margin:12px 0;min-height:44px;font-size:14.5px}.cachk input{width:24px;height:24px;flex:none;margin:0}
 .caout{margin-top:6px}.catab{border-collapse:collapse;margin:10px 0;font-size:14px;width:100%;max-width:520px}.catab th,.catab td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}.catab td{font-variant-numeric:tabular-nums}.catab tr:first-child th{color:var(--muted);font-weight:600}
@@ -548,13 +549,11 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
   <div id="caViews" class="v3bar cavws" role="group" aria-label="View"><button class="v3b cavb on" data-v="ap" type="button" aria-pressed="true" aria-label="AP view"><svg class="cavic" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="M16 2.5c-4.2 0-7.2 3.4-7.2 8.4 0 3.6 1.6 6.4 3.8 7.8V22c-3.6.8-7 2.4-8.6 7h24c-1.6-4.6-5-6.2-8.6-7v-3.3c2.2-1.4 3.8-4.2 3.8-7.8 0-5-3-8.4-7.2-8.4z" stroke-width="1.8"/><path d="M14.2 26.5v-3.2l-.9-3M14.2 23.3l1.2-3M17.8 26.5v-3.2l.9-3M17.8 23.3l-1.2-3" stroke-width="1.3"/></g></svg><span>AP</span></button><button class="v3b cavb" data-v="lat" type="button" aria-pressed="false" aria-label="Lateral view"><svg class="cavic" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="M9.5 29.5v-5.8C6.8 21.8 5.2 18.6 5.2 14.8c0-6.6 5-11.3 11.3-11.3 5.6 0 9.6 3.8 9.6 9.2l2.3 4.2c.3.5 0 1-.5 1.1l-1.8.4v2.6c0 1.6-1.3 2.8-2.9 2.6l-2.6-.3v6.2" stroke-width="1.8"/><path d="M15.6 28v-3.6l-1.6-3.2M15.6 24.4l1.7-3" stroke-width="1.3"/></g></svg><span>LL</span></button></div>
   <div class="carow"><button id="caCamB" class="maddr caib" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h3l1.6-2.5h6.8L17 8.5h3v10.5H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.4" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Take photo</span></button><button id="caFileB" class="ghost caib" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5V4.5M7.5 9L12 4.5 16.5 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 14.5v5h15v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Upload image</span></button><button id="caClr" class="ghost pgclr" type="button" hidden>Remove image</button>
     <input id="caCam" type="file" accept="image/*" capture="environment" hidden><input id="caFile" type="file" accept="image/*" hidden></div>
-  <div id="caTools" class="catools" role="group" aria-label="Measurement"><button class="catb" data-k="cat" type="button" disabled><i style="background:#c9a3e8"></i>Catheter</button><button class="catb" data-k="mld" type="button" disabled><i style="background:#ff7b7b"></i>Narrowest</button><button class="catb" data-k="ica" type="button" disabled><i style="background:#4fd1bc"></i>Normal ICA</button><button class="catb" data-k="cca" type="button" disabled><i style="background:#7fb0e8"></i>CCA</button><button class="catb" data-k="len" type="button" disabled><i style="background:#e6b450"></i>Lesion length</button><button id="caAutoB" class="catb caauto" type="button" disabled>Find automatically</button></div>
+  <div id="caTools" class="catools" role="group" aria-label="Measurement"><button class="catb" data-k="cat" type="button" disabled><i style="background:#c9a3e8"></i>Catheter</button><button class="catb" data-k="mld" type="button" disabled><i style="background:#ff7b7b"></i>Stenosis</button><button class="catb" data-k="ica" type="button" disabled><i style="background:#4fd1bc"></i>Normal ICA</button><button class="catb" data-k="cca" type="button" disabled><i style="background:#2f62c4"></i>Normal CCA</button><button class="catb" data-k="len" type="button" disabled><i style="background:#e6b450"></i>Lesion length</button></div>
   <p id="caHint" class="dnote cahint" role="status"></p>
-  <div class="cavp"><canvas id="caCv" aria-label="Angiography image for measuring"></canvas><p id="caEmpty" class="caempty">No image yet</p>
+  <div class="cavp"><canvas id="caCv" aria-label="Angiography image for measuring"></canvas><button id="caUndo" class="caundo" type="button" aria-label="Undo the last measurement" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Undo</span></button><p id="caEmpty" class="caempty">No image yet</p>
     <div id="caZoom" class="cazm" hidden><button id="caZin" type="button" aria-label="Zoom in">+</button><button id="caZout" type="button" aria-label="Zoom out">−</button><button id="caZfit" type="button" aria-label="Fit image">Fit</button></div></div>
   <p id="caMsg" class="fitmsg" hidden></p>
-  <label class="cachk"><input id="caOcc" type="checkbox"> ICA occluded (no distal ICA to measure)</label>
-  <label class="cachk"><input id="caCross" type="checkbox" checked> Stent will cross the bifurcation (CCA to ICA)</label>
   <div id="caOut" class="caout"></div>
   <div class="row pgact"><button id="caSave" class="savebtn" type="button"></button><button id="caClear" class="ghost pgclr" type="button">Clear</button><button id="caPdf" class="ghost vsave pgpdf" type="button"><svg class="ic pdfic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v5h5" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/><path d="M7.600 18.500v-5h1.200a1.400 1.400 0 0 1 0 2.800H7.600M11.400 13.500v5h.600a2.500 2.500 0 0 0 0-5zM15.600 18.500v-5h1.800M15.600 16h1.400" fill="none" stroke="currentColor" stroke-width="1.100" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Save as PDF</span></button></div>
   <p id="caSaveMsg" class="dnote" role="status"></p>
@@ -5349,11 +5348,11 @@ var CAST=[
   {d:"6/8 tapered",p:[6,8],q:[4,6],L:[29,35,41]},{d:"8/10 tapered",p:[8,10],q:[6,8],L:[29,36,43]}]},
  {n:"Medtronic Neuroguard IEP",s:"Neuroguard IEP ordering information",ln:"Hourglass stent: the first range is the CCA, the second the distal ICA.",rows:[
   {d:"8/6/7",p:[6,7],q:[5,6],L:[30,40]},{d:"9/7/8",p:[7,8],q:[6,7],L:[30,40]}]}];
-var CA={view:"ap",tool:null,cross:true,occ:false,cath:null,v:{ap:null,lat:null}},CATOOLS=[
+var CA={hist:{ap:[],lat:[]},view:"ap",tool:null,cross:true,occ:false,cath:null,v:{ap:null,lat:null}},CATOOLS=[
   {k:"cat",t:"Catheter",c:"#c9a3e8",h:"Tap on the guide catheter, just below its tip. If it sits inside dense contrast, drag a line across it instead."},
-  {k:"mld",t:"Narrowest",c:"#ff7b7b",h:"Tap on the narrowest part of the stenosis (or drag a line across it)."},
+  {k:"mld",t:"Stenosis",c:"#ff7b7b",h:"Tap on the narrowest part of the stenosis (or drag a line across it)."},
   {k:"ica",t:"Normal ICA",c:"#4fd1bc",h:"Tap on the normal ICA beyond the stenosis, where the walls run parallel (or drag a line across it)."},
-  {k:"cca",t:"CCA",c:"#7fb0e8",h:"Tap on the distal CCA, the straight part just below the bulb (or drag a line across it)."},
+  {k:"cca",t:"Normal CCA",c:"#2f62c4",h:"Tap on the distal CCA, the straight part just below the bulb (or drag a line across it)."},
   {k:"len",t:"Lesion length",c:"#e6b450",h:"Tap the start, then the end of the diseased segment (or drag from start to end)."}];
 // Brightness along a line, averaged over a 5-pixel band across it. L: luminance array (0–255), w×h.
 function caProfile(L,w,h,x0,y0,x1,y1){var dx=x1-x0,dy=y1-y0,len=Math.sqrt(dx*dx+dy*dy),n=Math.max(16,Math.min(2000,Math.ceil(len)+1)),ux=dx/(len||1),uy=dy/(len||1),out=[],i,k,
@@ -5472,179 +5471,6 @@ function caFit(o,cross){var need=o.len!=null?Math.ceil(o.len+10):null,ref=cross?
   return CAST.map(function(S){var fits=[],near=[];S.rows.forEach(function(R){var ok=R.r?caIn(ref,R.r):cross&&caIn(o.cca,R.p)&&caIn(o.ica,R.q);if(!ok)return;
       var Ls=need==null?R.L:R.L.filter(function(l){return l>=need});if(Ls.length)fits.push({d:R.d,L:Ls});else near.push({d:R.d,max:Math.max.apply(null,R.L)})});
     return {S:S,fits:fits,near:near}})}
-// ---- Automatic finding of the carotid bifurcation and stenosis ------------------------------------------------
-// Works on a reduced copy of the image: separates vessels from background (Otsu threshold), keeps the largest vessel tree,
-// thins it to a centreline and measures the distance to the wall along it. The lowest point is taken as the CCA; the
-// bifurcation is where the two longest branches part. The ICA is the branch with fewer side branches (then the wider one).
-// Positions found here are then measured on the full image with the same edge snapping as the manual tool.
-function caAuto(V){var r=null,tries=[2,4,7];for(var i=0;i<tries.length;i++){r=caAuto1(V,tries[i]);if(r.ok)return r}return r}
-function caAuto1(V,passes){var S=Math.min(1,700/Math.max(V.w,V.h)),w=Math.max(8,Math.round(V.w*S)),h=Math.max(8,Math.round(V.h*S)),N=w*h,g=new Float32Array(N),t=new Float32Array(N),x,y,i,j,k;
-  for(y=0;y<h;y++)for(x=0;x<w;x++)g[y*w+x]=V.L[Math.min(V.h-1,Math.floor((y+0.5)/S))*V.w+Math.min(V.w-1,Math.floor((x+0.5)/S))];
-  for(k=0;k<passes;k++){for(y=0;y<h;y++)for(x=0;x<w;x++){var s=0,c=0;for(j=-1;j<=1;j++)for(i=-1;i<=1;i++){var xx=x+i,yy=y+j;if(xx>=0&&yy>=0&&xx<w&&yy<h){s+=g[yy*w+xx];c++}}t[y*w+x]=s/c}var tmp=g;g=t;t=tmp}
-  // running max/min over a window of 2r+1 (van Herk / Gil–Werman: three passes per line, whatever r is)
-  var mm=function(src,r,isMax){var out=new Float32Array(N),tmp=new Float32Array(N),f=isMax?function(a,b){return a>b?a:b}:function(a,b){return a<b?a:b},
-      run=function(get,set,n){var L2=2*r+1,G=new Float32Array(n),Hh=new Float32Array(n),z;for(z=0;z<n;z++)G[z]=(z%L2===0)?get(z):f(G[z-1],get(z));
-        for(z=n-1;z>=0;z--)Hh[z]=(z===n-1||(z+1)%L2===0)?get(z):f(Hh[z+1],get(z));for(z=0;z<n;z++){var lo3=Math.max(0,z-r),hi3=Math.min(n-1,z+r);set(z,f(Hh[lo3],G[hi3]))}},yy,xx;
-      for(yy=0;yy<h;yy++)(function(yy){run(function(z){return src[yy*w+z]},function(z,v){tmp[yy*w+z]=v},w)})(yy);
-      for(xx=0;xx<w;xx++)(function(xx){run(function(z){return tmp[z*w+xx]},function(z,v){out[z*w+xx]=v},h)})(xx);return out},
-    R=Math.max(10,Math.round(Math.max(w,h)*0.04)),cl=mm(mm(g,R,true),R,false),op=mm(mm(g,R,false),R,true),sD=new Float32Array(N),sB2=new Float32Array(N),pc=function(a){var b=[];for(var z=0;z<N;z+=7)b.push(a[z]);b.sort(function(x,y){return x-y});return b[Math.floor(b.length*0.995)]||0};
-  for(i=0;i<N;i++){sD[i]=Math.max(0,Math.log((cl[i]+2)/(g[i]+2)));sB2[i]=Math.max(0,Math.log((g[i]+2)/(op[i]+2)))}
-  // a dark frame around a photo of the screen (and a little margin) is not vessel
-  var cs2=[];for(i=0;i<N;i+=5)cs2.push(cl[i]);cs2.sort(function(x,y){return x-y});var cmed=cs2[Math.floor(cs2.length/2)],FR=new Uint8Array(N);
-  for(i=0;i<N;i++)if(cl[i]<0.45*cmed)FR[i]=1;
-  // also near-black areas reached from the picture's edge (a thin frame strip can look like a vessel)
-  var gs=[];for(i=0;i<N;i+=5)gs.push(g[i]);gs.sort(function(x,y){return x-y});var gmed=gs[Math.floor(gs.length/2)],fq=[],fp=0,blk=function(o){return g[o]<0.18*gmed};
-  for(x=0;x<w;x++){[x,(h-1)*w+x].forEach(function(o){if(blk(o)&&!FR[o]){FR[o]=1;fq.push(o)}})}for(y=0;y<h;y++){[y*w,y*w+w-1].forEach(function(o){if(blk(o)&&!FR[o]){FR[o]=1;fq.push(o)}})}
-  while(fp<fq.length){var c7=fq[fp++],x7=c7%w,y7=(c7-x7)/w;for(j=0;j<4;j++){var xn=x7+(j===0?1:j===1?-1:0),yn=y7+(j===2?1:j===3?-1:0);if(xn<0||yn<0||xn>=w||yn>=h)continue;var o7=yn*w+xn;if(!FR[o7]&&blk(o7)){FR[o7]=1;fq.push(o7)}}}var FRd=mm(FR,Math.max(8,R),true);for(i=0;i<N;i++)if(FRd[i]>0){sD[i]=0;sB2[i]=0}
-  var pD=pc(sD),pB=pc(sB2),dark=pD>=pB,sg=dark?sD:sB2,P=dark?pD:pB,M=new Uint8Array(N);if(!(P>0.02))return {ok:false,msg:"No vessels stand out from the background."};
-  var hiT=0.45*P,loT=0.1*P,qs=[],qp=0;for(i=0;i<N;i++)if(sg[i]>=hiT){M[i]=1;qs.push(i)}
-  while(qp<qs.length){var c9=qs[qp++],x9=c9%w,y9=(c9-x9)/w;for(j=-1;j<=1;j++)for(k=-1;k<=1;k++){if(!j&&!k)continue;var xa=x9+k,ya=y9+j;if(xa<0||ya<0||xa>=w||ya>=h)continue;var o9=ya*w+xa;if(!M[o9]&&sg[o9]>=loT){M[o9]=1;qs.push(o9)}}}
-  V.sig={s:sg,w:w,h:h,S:S,P:P,dark:dark};
-  // connected parts: keep the largest one that does not touch three or more image borders (a monitor frame does)
-  var lab=new Int32Array(N),parts=[],q=new Int32Array(N);for(i=0;i<N;i++){if(!M[i]||lab[i])continue;var id=parts.length+1,qh=0,qt=0,n=0,bd={};q[qt++]=i;lab[i]=id;
-    while(qh<qt){var p=q[qh++],px=p%w,py=(p-px)/w;n++;if(px===0)bd.l=1;if(py===0)bd.t=1;if(px===w-1)bd.r=1;if(py===h-1)bd.b=1;
-      for(j=0;j<4;j++){var nx=px+(j===0?1:j===1?-1:0),ny=py+(j===2?1:j===3?-1:0);if(nx<0||ny<0||nx>=w||ny>=h)continue;var o=ny*w+nx;if(M[o]&&!lab[o]){lab[o]=id;q[qt++]=o}}}
-    parts.push({id:id,n:n,b:Object.keys(bd).length})}
-  var keep=null;parts.forEach(function(P){if(P.b<3&&P.n>=N*0.002&&(!keep||P.n>keep.n))keep=P});if(!keep)parts.forEach(function(P){if(P.b===3&&P.n>=N*0.002&&(!keep||P.n>keep.n))keep=P});if(!keep)return {ok:false,msg:"No vessel tree could be separated from the background."};
-  // pieces cut off by a tight stenosis (too faint to see) are joined back with a thin bridge when they lie close to the main tree
-  var Gm=Math.max(8,Math.round(Math.max(w,h)*0.06)),dd=new Int32Array(N).fill(-1),src=new Int32Array(N),bq=[],bp=0;for(i=0;i<N;i++)if(lab[i]===keep.id){dd[i]=0;src[i]=i;bq.push(i)}
-  while(bp<bq.length){var c8=bq[bp++];if(dd[c8]>=Gm)continue;var x8=c8%w,y8=(c8-x8)/w;for(j=-1;j<=1;j++)for(k=-1;k<=1;k++){var xb2=x8+k,yb2=y8+j;if(xb2<0||yb2<0||xb2>=w||yb2>=h)continue;var o8=yb2*w+xb2;if(dd[o8]<0){dd[o8]=dd[c8]+1;src[o8]=src[c8];bq.push(o8)}}}
-  var bridges=[];parts.forEach(function(Pt){if(Pt.id===keep.id||Pt.b>=3||Pt.n<Math.max(N*0.002,keep.n*0.08))return;var bi=-1,bd2=1e9;for(var z=0;z<N;z++)if(lab[z]===Pt.id&&dd[z]>=0&&dd[z]<bd2){bd2=dd[z];bi=z}if(bi<0)return;bridges.push([bi,src[bi],Pt.id])});
-  for(i=0;i<N;i++)M[i]=lab[i]===keep.id?1:0;
-  bridges.forEach(function(B){for(var z=0;z<N;z++)if(lab[z]===B[2])M[z]=1;var xa2=B[0]%w,ya2=(B[0]-xa2)/w,xb3=B[1]%w,yb3=(B[1]-xb3)/w,st=Math.max(Math.abs(xb3-xa2),Math.abs(yb3-ya2))||1;
-    for(var u=0;u<=st;u++){var xu=Math.round(xa2+(xb3-xa2)*u/st),yu=Math.round(ya2+(yb3-ya2)*u/st);for(var e1=-1;e1<=1;e1++)for(var e2=-1;e2<=1;e2++){var xv=xu+e2,yv=yu+e1;if(xv>=0&&yv>=0&&xv<w&&yv<h)M[yv*w+xv]=1}}});
-  // fill holes (catheter lumen, small gaps)
-  var out=new Uint8Array(N),qh2=0,qt2=0;for(x=0;x<w;x++){[x,(h-1)*w+x].forEach(function(o){if(!M[o]&&!out[o]){out[o]=1;q[qt2++]=o}})}for(y=0;y<h;y++){[y*w,y*w+w-1].forEach(function(o){if(!M[o]&&!out[o]){out[o]=1;q[qt2++]=o}})}
-  while(qh2<qt2){var p2=q[qh2++],x2=p2%w,y2=(p2-x2)/w;for(j=0;j<4;j++){var nx2=x2+(j===0?1:j===1?-1:0),ny2=y2+(j===2?1:j===3?-1:0);if(nx2<0||ny2<0||nx2>=w||ny2>=h)continue;var o2=ny2*w+nx2;if(!M[o2]&&!out[o2]){out[o2]=1;q[qt2++]=o2}}}
-  for(i=0;i<N;i++)if(!out[i])M[i]=1;
-  // distance to the wall (chamfer 3-4, in pixels)
-  var D=new Float32Array(N),BIG=1e9;for(i=0;i<N;i++)D[i]=M[i]?BIG:0;
-  for(y=0;y<h;y++)for(x=0;x<w;x++){i=y*w+x;if(!D[i])continue;var v=D[i];if(x>0)v=Math.min(v,D[i-1]+3);if(y>0){v=Math.min(v,D[i-w]+3);if(x>0)v=Math.min(v,D[i-w-1]+4);if(x<w-1)v=Math.min(v,D[i-w+1]+4)}if(x===0||y===0||x===w-1||y===h-1)v=Math.min(v,3);D[i]=v}
-  for(y=h-1;y>=0;y--)for(x=w-1;x>=0;x--){i=y*w+x;if(!D[i])continue;var u=D[i];if(x<w-1)u=Math.min(u,D[i+1]+3);if(y<h-1){u=Math.min(u,D[i+w]+3);if(x<w-1)u=Math.min(u,D[i+w+1]+4);if(x>0)u=Math.min(u,D[i+w-1]+4)}D[i]=u}
-  for(i=0;i<N;i++)D[i]/=3;
-  // ---- Lumen tracking (works with overlapping vessels and a catheter coming up from below) ----
-  // Route: the cheapest path through the vessel signal from the lowest vessel point (usually the catheter) to the highest
-  // (the ICA leaving the picture towards the skull base). Cheap = dark and far from the wall, so it keeps to the lumen.
-  var tr=(function(){var top=-1,bot=-1,z;for(z=0;z<N;z++)if(M[z]){var yz=Math.floor(z/w);if(top<0||yz<Math.floor(top/w))top=z;if(bot<0||yz>Math.floor(bot/w))bot=z}
-    if(top<0||Math.floor(bot/w)-Math.floor(top/w)<h*0.3)return null;
-    // only inside the vessel mask (plus a 3-pixel margin to cross small gaps); typed-array heap
-    var near=mm(M,3,true),cost=new Float32Array(N);for(z=0;z<N;z++){var sn=Math.min(1,sg[z]/P);cost[z]=M[z]?1/(0.05+0.5*sn+0.5*Math.min(1,D[z]/6)):near[z]>0?40:-1}
-    var dist2=new Float64Array(N).fill(1e30),prv=new Int32Array(N).fill(-1),hk=new Float64Array(N*4+16),hv=new Int32Array(N*4+16),hn=0,
-      push=function(n2,d2){if(hn>=hv.length)return;var c3=hn++;hk[c3]=d2;hv[c3]=n2;while(c3>0){var p3=(c3-1)>>1;if(hk[p3]<=hk[c3])break;var tk=hk[p3],tv=hv[p3];hk[p3]=hk[c3];hv[p3]=hv[c3];hk[c3]=tk;hv[c3]=tv;c3=p3}},
-      popK=0,pop=function(){var rv=hv[0];popK=hk[0];hn--;if(hn>0){hk[0]=hk[hn];hv[0]=hv[hn];var c3=0;for(;;){var a3=2*c3+1,b3=a3+1,m3=c3;if(a3<hn&&hk[a3]<hk[m3])m3=a3;if(b3<hn&&hk[b3]<hk[m3])m3=b3;if(m3===c3)break;var tk=hk[m3],tv=hv[m3];hk[m3]=hk[c3];hv[m3]=hv[c3];hk[c3]=tk;hv[c3]=tv;c3=m3}}return rv},
-      DX=[-1,0,1,-1,1,-1,0,1],DY=[-1,-1,-1,0,0,1,1,1];
-    dist2[bot]=0;push(bot,0);while(hn>0){var u2=pop(),du=popK;if(du>dist2[u2])continue;if(u2===top)break;var ux=u2%w,uy=(u2-ux)/w;
-      for(var q4=0;q4<8;q4++){var vx=ux+DX[q4],vy=uy+DY[q4];if(vx<0||vy<0||vx>=w||vy>=h)continue;var v4=vy*w+vx;if(cost[v4]<0)continue;var nd2=du+cost[v4]*((DX[q4]&&DY[q4])?1.414:1);if(nd2<dist2[v4]){dist2[v4]=nd2;prv[v4]=u2;push(v4,nd2)}}}
-    if(prv[top]<0)return null;var pth=[];for(z=top;z>=0;z=prv[z])pth.push(z);pth.reverse();// bottom -> top
-    // smooth and resample in full-image pixels, about every 4 px
-    var raw=pth.map(function(z){var x=z%w,y=(z-x)/w;return [(x+0.5)/S,(y+0.5)/S,D[z]/S]}),sm2=[],K2=4;for(z=0;z<raw.length;z++){var ax=0,ay=0,ad=0,cn=0;for(var o5=-K2;o5<=K2;o5++){var r5=raw[Math.max(0,Math.min(raw.length-1,z+o5))];ax+=r5[0];ay+=r5[1];ad+=r5[2];cn++}sm2.push([ax/cn,ay/cn,ad/cn])}
-    var pts=[sm2[0]],acc=0;for(z=1;z<sm2.length;z++){acc+=Math.hypot(sm2[z][0]-sm2[z-1][0],sm2[z][1]-sm2[z-1][1]);if(acc>=4){pts.push(sm2[z]);acc=0}}return pts.length>20?pts:null})();
-  if(tr){var T2=tr.length,acr=function(k,key,ang,quick){k=Math.max(0,Math.min(T2-1,k));var a=tr[Math.max(0,k-3)],b=tr[Math.min(T2-1,k+3)],c=tr[k],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.sqrt(dx*dx+dy*dy)||1,hl=Math.max(14,c[2]*2.4),nx=-dy/l,ny=dx/l,ca=Math.cos(ang||0),sa=Math.sin(ang||0),rx=nx*ca-ny*sa,ry=nx*sa+ny*ca;
-        return caMeasure(V,key,c[0]-rx*hl,c[1]-ry*hl,c[0]+rx*hl,c[1]+ry*hl,quick?{quick:true}:{})},
-      pct=function(a,p){var b=a.slice().sort(function(x,y){return x-y});return b.length?b[Math.min(b.length-1,Math.floor(b.length*p))]:0};
-    // local half-length of the measuring line: wide enough for the widest nearby lumen (a bulb), from the mask's distance map
-    var dmax=tr.map(function(z,k){var m4=0;for(var j4=Math.max(0,k-6);j4<=Math.min(T2-1,k+6);j4++)m4=Math.max(m4,tr[j4][2]);return m4}),
-      // the route can hug one wall: after a first look the line is re-centred on the band it found and sized to it
-      cen=function(cx,cy,rx,ry,hl,key,quick,hmin){var m6=null;for(var it=0;it<3;it++){var z=caMeasure(V,key,cx-rx*hl,cy-ry*hl,cx+rx*hl,cy+ry*hl,{quick:true});if(!z.ok){if(!m6)m6=z;break}m6=z;var t6=(z.a+z.b)/2*2-1;cx+=rx*hl*t6;cy+=ry*hl*t6;
-          var nh=Math.max(hmin,z.px*0.85+10);if(Math.abs(t6)<0.03&&Math.abs(nh-hl)<2)break;hl=nh}if(m6&&m6.ok&&!quick)caRefit(m6);return m6},
-      acr2=function(k,key,ang,quick){k=Math.max(0,Math.min(T2-1,k));var a=tr[Math.max(0,k-3)],b=tr[Math.min(T2-1,k+3)],c=tr[k],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.sqrt(dx*dx+dy*dy)||1,hl=Math.max(16,dmax[k]*2.6),nx=-dy/l,ny=dx/l,ca=Math.cos(ang||0),sa=Math.sin(ang||0),rx=nx*ca-ny*sa,ry=nx*sa+ny*ca;
-        return cen(c[0],c[1],rx,ry,hl,key,quick,16)};
-    acr=acr2;var qw=[];for(var k2=0;k2<T2;k2++){var qz=acr(k2,"ica",0,true);qw.push(qz.ok?qz.px:null)}
-    var W=function(k){return k>=0&&k<T2?qw[k]:null};
-    var WS=function(k){var v5=[];for(var j5=k-2;j5<=k+2;j5++){var x5=W(j5);if(x5!=null)v5.push(x5)}if(v5.length<3)return null;v5.sort(function(x,y){return x-y});return v5[Math.floor(v5.length/2)]};
-    // 1. the catheter: a run of steady widths from the bottom of the route; where the width changes for good is the tip
-    var tip=0,catM=null,run=[],grow=function(s0){var rn=[],ms=0;for(var k5=s0;k5<T2*0.75;k5++){var wv0=W(k5);if(wv0==null){if(++ms>4&&rn.length)break;continue}
-        var med0=rn.length?pct(rn.map(function(z){return z.w}),0.5):wv0;if(rn.length>=3&&Math.abs(wv0-med0)>0.15*med0){if(++ms>4)break;continue}ms=0;rn.push({k:k5,w:wv0})}return rn};
-    for(var s5=1;s5<T2*0.3;s5+=3){var rn2=grow(s5);if(rn2.length>run.length)run=rn2}
-    // a catheter is narrower than the vessel it opens into: beyond the run the width must clearly grow, otherwise the run was just the CCA
-    var jumpOK=function(){if(run.length<12)return false;var e7=run[run.length-1].k,cm7=pct(run.map(function(z){return z.w}),0.5),after=[];for(var k7=e7+3;k7<Math.min(T2,e7+20);k7++)if(W(k7)!=null)after.push(W(k7));for(var k8=e7+3;k8<Math.min(T2,e7+Math.round((T2-e7)*0.4));k8++)if(WS(k8)!=null)after.push(WS(k8));return after.length>=6&&cm7<=0.5*pct(after,0.9)};
-    if(run.length>=12&&run[run.length-1].k-run[0].k>=15&&jumpOK()){var cmed=pct(run.map(function(z){return z.w}),0.5);tip=run[run.length-1].k;
-      var ck0=run[Math.max(0,run.length-4)].k;catM=acr(ck0,"cat",0,true);var ratio=cmed/(catM.px||cmed);catM.px=cmed;catM.ok=true;catM.auto=true;
-      var mid=(catM.a+catM.b)/2,half=cmed/2/(catM.len||1);catM.a=mid-half;catM.b=mid+half;tip=Math.min(T2-1,tip+2)}
-    if(!catM){var cand4=[];for(k2=2;k2<T2*0.45;k2+=Math.max(2,Math.floor(T2*0.45/9))){var cz4=acr(k2,"cat",0,true);if(cz4.fit&&cz4.fit.kind==="inside"&&cz4.fit.wf<1&&cz4.fit.snr>4&&cz4.px>=3)cand4.push(cz4)}
-      var grp4=[];cand4.forEach(function(z){var g4=cand4.filter(function(y4){return Math.abs(y4.px-z.px)<=0.1*z.px});if(g4.length>grp4.length)grp4=g4});
-      if(grp4.length>=4){var wm4=pct(grp4.map(function(z){return z.px}),0.5);catM=grp4.sort(function(a,b){return Math.abs(a.px-wm4)-Math.abs(b.px-wm4)})[0];catM.auto=true}}
-    // distal CCA: the straight stretch just below the bulb. The bulb is the widest part above the catheter; the CCA is the
-    // highest position below where the width starts to grow, whose width is close to the typical width of that stretch
-    var lngC=function(k,an,hmax){k=Math.max(0,Math.min(T2-1,k));var a=tr[Math.max(0,k-3)],b=tr[Math.min(T2-1,k+3)],c=tr[k],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.sqrt(dx*dx+dy*dy)||1,hl=Math.max(30,hmax*1.6),ca2=Math.cos(an),sa2=Math.sin(an),nx=-dy/l,ny=dx/l,rx=nx*ca2-ny*sa2,ry=nx*sa2+ny*ca2;
-        return cen(c[0],c[1],rx,ry,hl,"cca",true,24)},
-      ccaFind=function(s0,s1){s1=Math.min(T2-1,s1);var ks=[],vs=[];for(var k9=s0+2;k9<=s1;k9++)if(WS(k9)!=null){ks.push(k9);vs.push(WS(k9))}if(ks.length<4)return null;
-        var bp=ks[0];ks.forEach(function(k,i){if(vs[i]>WS(bp))bp=k});var low=[];ks.forEach(function(k,i){if(k<=s0+2+(bp-s0-2)*0.6)low.push(vs[i])});if(low.length<2)low=vs.slice(0,Math.max(2,Math.floor(vs.length/3)));
-        var med=pct(low,0.5),b0=bp;for(var k10=s0+2;k10<bp;k10++){var a1=WS(k10),a2=WS(k10+1),a3=WS(k10+2);if(a1!=null&&a2!=null&&a3!=null&&a1>1.18*med&&a2>1.18*med&&a3>1.18*med){b0=k10;break}}
-        var kc=-1;for(var k11=b0-2;k11>=s0+2;k11--){var v=WS(k11);if(v!=null&&Math.abs(v-med)<=0.12*med){kc=k11;break}}if(kc<0)kc=Math.round((s0+2+b0)/2);
-        var hmax=Math.max.apply(null,vs),zz=[];[-0.2,0,0.2].forEach(function(an){var z=lngC(kc,an,hmax);if(z.ok)zz.push(z)});if(!zz.length)return null;zz.sort(function(a,b){return a.px-b.px});var cz=zz[Math.floor((zz.length-1)/2)];caRefit(cz);return cz};
-    // ICA occluded: no stenosis to grade; the CCA and the catheter are still measured
-    if(CA.occ){var mO={},cO=ccaFind(tip,tip+Math.floor((T2-tip)*0.7));if(cO)mO.cca=cO;if(catM)mO.cat=catM;
-      return {ok:true,m:mO,paths:{ica:tr.slice(tip).map(function(z){return [z[0],z[1]]}),cath:tr.slice(0,tip+1).map(function(z){return [z[0],z[1]]})},sure:true,tracked:true,occ:true}}
-    // 3. the narrowest point: in the lower part of the route above the catheter (the stenosis sits near the bifurcation)
-    // widths smoothed with a running median of 5, so one odd profile (a crossing vessel, a junction) cannot win
-    var lo2=tip+(tip?6:2),hi2=tip?tip+Math.max(10,Math.floor((T2-tip)*0.55)):Math.floor(T2*0.75),mi=-1;for(k2=lo2;k2<hi2;k2++){var wv=WS(k2);if(wv!=null&&(mi<0||wv<WS(mi)))mi=k2}
-    if(mi>0){var Wref=[];for(k2=mi;k2<T2;k2++)if(WS(k2)!=null)Wref.push(WS(k2));var wR=pct(Wref,0.6),gap=Math.max(6,Math.round(wR*1.5/4)),r0=mi+gap,r1=Math.min(T2-2,mi+Math.round(wR*7/4)),rv=[],rk=[];
-      for(k2=r0;k2<=r1;k2++)if(WS(k2)!=null){rv.push(WS(k2));rk.push(k2)}
-      if(rv.length>=3){// normal ICA: a high but not extreme width beyond the stenosis (overlaps make single values too wide)
-        var tgt=pct(rv,0.75),ri=rk[0];rk.forEach(function(k3){if(Math.abs(WS(k3)-tgt)<Math.abs(WS(ri)-tgt))ri=k3});
-        var icaT=acr(ri,"ica");caRefit(icaT);
-        // narrowest lumen: for each tilt of the measuring line, the median width over the 7 nearest positions (one odd profile
-        // cannot win); the tilt with the smallest median is the one most nearly square to the vessel
-        var best=null,bm=1e9;[-0.4,-0.2,0,0.2,0.4].forEach(function(an){var zs=[];for(k2=Math.max(lo2,mi-1);k2<=Math.min(hi2,mi+1);k2++){var z=acr(k2,"mld",an,true);if(z.ok)zs.push(z)}if(zs.length<2)return;
-          // the smallest of them, unless it is far below the others (then it is an odd profile, not the lumen)
-          var v6=zs.map(function(z){return z.px}).sort(function(x,y){return x-y}),md6=v6[Math.floor(v6.length/2)],ok6=zs.filter(function(z){return z.px>=0.6*md6}).sort(function(a,b){return a.px-b.px});
-          // real images are noisy: the two smallest are averaged (a single low profile is often an artefact)
-          if(!ok6.length)return;var v7=ok6.length>1?(ok6[0].px+ok6[1].px)/2:ok6[0].px;if(v7<bm){bm=v7;best=ok6[0];var mid7=(best.a+best.b)/2,h7=v7/2/(best.len||1);best.px=v7;best.a=mid7-h7;best.b=mid7+h7}});
-        if(best){caRefit(best,icaT);var mT={ica:icaT,mld:best};if(catM)mT.cat=catM;
-          // CCA: the distal CCA below the bulb, between the catheter tip and the stenosis
-          var cF=ccaFind(tip,mi);if(cF)mT.cca=cF;
-          var thr2=icaT.px*0.8,l0=mi,l1=mi;while(l0>tip&&W(l0-1)!=null&&W(l0-1)<thr2)l0--;while(l1<T2-1&&W(l1+1)!=null&&W(l1+1)<thr2)l1++;
-          if(l1>l0)mT.len=caMeasure(V,"len",tr[l0][0],tr[l0][1],tr[l1][0],tr[l1][1]);
-          return {ok:true,m:mT,paths:{ica:tr.slice(tip).map(function(z){return [z[0],z[1]]}),cath:tr.slice(0,tip+1).map(function(z){return [z[0],z[1]]})},sure:true,tracked:true}}}}}
-  // centreline (Zhang–Suen thinning)
-  var K=new Uint8Array(M),chg=true,del=[],nb=function(i){var x=i%w,y=(i-x)/w;if(x<1||y<1||x>=w-1||y>=h-1)return null;return [K[i-w],K[i-w+1],K[i+1],K[i+w+1],K[i+w],K[i+w-1],K[i-1],K[i-w-1]]};
-  for(i=0;i<N;i++){var xb=i%w,yb=(i-xb)/w;if(xb<1||yb<1||xb>=w-1||yb>=h-1)K[i]=0}
-  while(chg){chg=false;for(var st=0;st<2;st++){del.length=0;for(i=0;i<N;i++){if(!K[i])continue;var P=nb(i);if(!P)continue;var B=0,A=0;for(j=0;j<8;j++){B+=P[j];if(!P[j]&&P[(j+1)%8])A++}
-        if(B<2||B>6||A!==1)continue;if(st===0?(P[0]*P[2]*P[4]===0&&P[2]*P[4]*P[6]===0):(P[0]*P[2]*P[6]===0&&P[0]*P[4]*P[6]===0))del.push(i)}
-      for(j=0;j<del.length;j++)K[del[j]]=0;if(del.length)chg=true}}
-  var NB=[-w-1,-w,-w+1,-1,1,w-1,w,w+1],deg=function(i){var c=0;for(var j=0;j<8;j++)if(K[i+NB[j]])c++;return c};
-  // remove short spurs twice
-  for(var pass=0;pass<2;pass++){for(i=0;i<N;i++){if(!K[i]||deg(i)!==1)continue;var ch=[i],cur=i,prev=-1,guard=0;
-      while(guard++<400){var nx3=-1,cnt=0;for(j=0;j<8;j++){var o3=cur+NB[j];if(K[o3]&&o3!==prev&&ch.indexOf(o3)<0){cnt++;nx3=o3}}if(cnt!==1)break;if(deg(nx3)>2)break;prev=cur;cur=nx3;ch.push(cur)}
-      var jn=-1;for(j=0;j<8;j++){var o4=cur+NB[j];if(K[o4]&&ch.indexOf(o4)<0&&deg(o4)>2)jn=o4}
-      if(jn>=0&&ch.length<Math.max(8,1.6*D[jn]))ch.forEach(function(c){K[c]=0})}}
-  V.dbg={M:M,K:K,w:w,h:h};var sk=[];for(i=0;i<N;i++)if(K[i])sk.push(i);if(sk.length<20)return {ok:false,msg:"The vessels were too small or faint to follow."};
-  // root: the lowest centreline point (the CCA comes in from the bottom of the image)
-  var root=sk[0];sk.forEach(function(i){var yi=Math.floor(i/w),yr=Math.floor(root/w);if(yi>yr||(yi===yr&&Math.abs(i%w-w/2)<Math.abs(root%w-w/2)))root=i});
-  var dist=new Float32Array(N).fill(-1),par=new Int32Array(N).fill(-1),qq=[root],qi=0;dist[root]=0;
-  while(qi<qq.length){var c0=qq[qi++];for(j=0;j<8;j++){var o5=c0+NB[j];if(K[o5]&&dist[o5]<0){dist[o5]=dist[c0]+((j===1||j===3||j===4||j===6)?1:1.414);par[o5]=c0;qq.push(o5)}}}
-  var ends=sk.filter(function(i){return i!==root&&dist[i]>=0&&deg(i)===1});if(ends.length<2)return {ok:false,msg:"Only one vessel was found, so the bifurcation could not be located."};
-  var A=ends[0];ends.forEach(function(e){if(dist[e]>dist[A])A=e});var onA=new Uint8Array(N);for(var a0=A;a0>=0;a0=par[a0])onA[a0]=1;
-  var Bt=-1,J=-1,bl=0;ends.forEach(function(e){if(e===A)return;var c=e;while(c>=0&&!onA[c])c=par[c];if(c<0)return;var L=dist[e]-dist[c];if(dist[c]<0.12*dist[A])return;if(L>bl&&L>=0.25*(dist[A]-dist[c])){bl=L;Bt=e;J=c}});
-  if(Bt<0)return {ok:false,msg:"The bifurcation could not be found: no second branch long enough."};
-  var path=function(from,to){var p=[];for(var c=from;c>=0&&c!==to;c=par[c])p.push(c);p.push(to);return p.reverse()},cca=path(J,root).reverse(),bA=path(A,J),bB=path(Bt,J);
-  // cca runs root -> J; branches run J -> tip
-  var di=function(i){return 2*D[i]},med=function(a){var b=a.slice().sort(function(x,y){return x-y});return b.length?b[Math.floor(b.length/2)]:0},
-    junc=function(p){var c=0,skip=Math.max(4,D[J]*1.5);for(var k=0;k<p.length;k++){if(dist[p[k]]-dist[J]<skip)continue;if(deg(p[k])>2)c++}return c},
-    look=function(p){var n=p.length,s0=0;while(s0<n-1&&dist[p[s0]]-dist[J]<D[J]*0.8)s0++;var e0=Math.max(s0+1,Math.floor(n*0.6)),mi=s0;for(var k=s0;k<e0;k++)if(di(p[k])<di(p[mi]))mi=k;
-      var d0=Math.floor(n*0.55),d1=Math.max(d0+1,Math.floor(n*0.9)),ds=[];for(k=d0;k<d1;k++)ds.push(di(p[k]));var ref=med(ds),ri=d0,bd=1e9;for(k=d0;k<d1;k++){var dv=Math.abs(di(p[k])-ref);if(dv<bd){bd=dv;ri=k}}
-      return {p:p,mi:mi,ri:ri,ref:ref,j:junc(p)}},LA=look(bA),LB=look(bB),ica=Math.abs(LA.ref-LB.ref)>0.15*Math.max(LA.ref,LB.ref)?(LA.ref>=LB.ref?LA:LB):(LA.j!==LB.j?(LA.j<LB.j?LA:LB):(LA.ref>=LB.ref?LA:LB)),eca=ica===LA?LB:LA;
-  // full-image coordinates and a line across the vessel at path index k
-  var F=function(i){var x=i%w,y=(i-x)/w;return [(x+0.5)/S,(y+0.5)/S]},across=function(p,k,key,ang){var a=F(p[Math.max(0,k-5)]),b=F(p[Math.min(p.length-1,k+5)]),c=F(p[k]),dx=b[0]-a[0],dy=b[1]-a[1],l=Math.sqrt(dx*dx+dy*dy)||1,hl=Math.max(6/S,D[p[k]]*2.3/S),nx=-dy/l,ny=dx/l,ca=Math.cos(ang||0),sa=Math.sin(ang||0),rx=nx*ca-ny*sa,ry=nx*sa+ny*ca;nx=rx;ny=ry;
-      return caMeasure(V,key,c[0]-nx*hl,c[1]-ny*hl,c[0]+nx*hl,c[1]+ny*hl,{quick:true})};
-  var near=function(p,k0,key,span,pick){var best=null,all=[],angs=pick==="min"?[-0.42,-0.21,0,0.21,0.42]:[0];for(var k=Math.max(0,k0-span);k<=Math.min(p.length-1,k0+span);k++)for(var ai=0;ai<angs.length;ai++){var z=across(p,k,key,angs[ai]);if(!z.ok)continue;if(!angs[ai])all.push(z);if(!best||(pick==="min"?z.px<best.px:false))best=z}
-      if(pick==="med"&&all.length){all.sort(function(a,b){return a.px-b.px});best=all[Math.floor(all.length/2)]}return best||across(p,k0,key)},
-    icaM=near(ica.p,ica.ri,"ica",6,"med"),m=(caRefit(icaM),{ica:icaM,mld:near(ica.p,ica.mi,"mld",Math.max(4,Math.round(D[ica.p[ica.mi]]*3)),"min")}),cs=[],c1=Math.floor(cca.length*0.2),c2=Math.max(c1+1,Math.floor(cca.length*0.8));
-  for(k=c1;k<c2;k++)cs.push(di(cca[k]));var cm=med(cs),ci=c1,cb=1e9;for(k=c1;k<c2;k++){var dc=Math.abs(di(cca[k])-cm);if(dc<cb){cb=dc;ci=k}}caRefit(m.mld,icaM);if(cca.length>4){m.cca=across(cca,ci,"cca");caRefit(m.cca)}
-  // the guide catheter: a narrower, darker band of steady width inside the CCA (often not visible on subtracted runs)
-  var cand=[];for(k=Math.floor(cca.length*0.08);k<Math.floor(cca.length*0.95);k+=Math.max(1,Math.floor(cca.length/12))){var cz=across(cca,k,"cat");
-    if(cz.fit&&cz.fit.kind==="inside"&&cz.fit.wf<1&&cz.fit.snr>4&&cz.px>=3)cand.push({k:k,px:cz.px,m:cz})}
-
-  // the largest group of similar widths (within 10%) is the catheter
-  var grp=[];cand.forEach(function(z){var g2=cand.filter(function(y2){return Math.abs(y2.px-z.px)<=0.1*z.px});if(g2.length>grp.length)grp=g2});
-  if(grp.length>=4){var wm=grp.map(function(z){return z.px}).sort(function(x,y){return x-y})[Math.floor(grp.length/2)],near2=grp.slice();
-    {near2.sort(function(x,y){return Math.abs(x.px-wm)-Math.abs(y.px-wm)});m.cat=near2[0].m;m.cat.auto=true}}
-  // lesion: around the narrowest point, where the ICA is below 80% of its normal width
-  var thr=ica.ref*0.8,l0=ica.mi,l1=ica.mi;if(di(ica.p[ica.mi])<thr){while(l0>0&&di(ica.p[l0-1])<thr)l0--;while(l1<ica.p.length-1&&di(ica.p[l1+1])<thr)l1++;
-    var pa=F(ica.p[l0]),pb=F(ica.p[l1]);if(l1>l0)m.len=caMeasure(V,"len",pa[0],pa[1],pb[0],pb[1])}
-  var ln=function(p){return p.map(function(i){return F(i)})};
-  return {ok:true,m:m,paths:{cca:ln(cca),ica:ln(ica.p),eca:ln(eca.p)},sure:Math.abs(LA.ref-LB.ref)>0.15*Math.max(LA.ref,LB.ref)}}
 function caOds(){var a=[];DB.forEach(function(d){if((d.type==="guide"||d.type==="balloon guide"||d.type==="sheath")&&d.od>0)a.push(d)});a.sort(function(x,y){return x.name<y.name?-1:1});return a}
 function caOd(){if(!CA.cath)return null;if(CA.cath==="fr"){var f=parseFloat(String($("caFr").value).replace(",","."));return f>0&&f<=12?f/3:null}var d=dev(CA.cath);return d&&d.od>0?d.od:null}
 // Catheter search: the same search box as on the Devices page, listing guide catheters, balloon guides and sheaths.
@@ -5662,8 +5488,6 @@ function caDraw(live){var cv=$("caCv"),V=caView(),dpr=window.devicePixelRatio||1
   c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);$("caEmpty").hidden=!!(V&&V.cv);$("caEmpty").textContent=V?"Image not saved. Upload the same image again to see the lines.":"No image yet";if(!V||!V.cv)return;
   c.imageSmoothingEnabled=V.s<2;c.drawImage(V.cv,V.ox,V.oy,V.w*V.s,V.h*V.s);
   var P=function(x,y){return [V.ox+x*V.s,V.oy+y*V.s]},od=caOd(),r=caRes(V,od);
-  if(V.auto){[["cath","#c9a3e8"],["cca","#7fb0e8"],["ica","#4fd1bc"],["eca","#9aa6b2"]].forEach(function(x){var pts=V.auto.paths[x[0]];if(!pts||pts.length<2)return;c.strokeStyle=x[1];c.globalAlpha=.55;c.lineWidth=1.5;c.beginPath();pts.forEach(function(q,i){var a=P(q[0],q[1]);if(i)c.lineTo(a[0],a[1]);else c.moveTo(a[0],a[1])});c.stroke();c.globalAlpha=1;
-      var e=P(pts[pts.length-1][0],pts[pts.length-1][1]);c.font="600 12px system-ui,sans-serif";c.fillStyle=x[1];c.fillText(x[0]==="cath"?"":x[0]==="ica"&&V.auto.tracked?"":x[0].toUpperCase(),e[0]+4,e[1]-4)})}
   var placed=[];CATOOLS.forEach(function(T){var m=V.m[T.k];if(!m)return;var a=P(m.x0,m.y0),b=P(m.x1,m.y1),ax=a[0]+(b[0]-a[0])*m.a,ay=a[1]+(b[1]-a[1])*m.a,bx=a[0]+(b[0]-a[0])*m.b,by=a[1]+(b[1]-a[1])*m.b,
       dx=b[0]-a[0],dy=b[1]-a[1],l=Math.sqrt(dx*dx+dy*dy)||1,nx=-dy/l*7,ny=dx/l*7;
     c.lineCap="round";c.setLineDash([4,4]);c.strokeStyle=T.c;c.globalAlpha=.6;c.lineWidth=1.5;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();c.setLineDash([]);c.globalAlpha=1;
@@ -5679,7 +5503,7 @@ function caLoad(file){if(!file)return;var url=(window.URL||window.webkitURL).cre
   img.onload=function(){var k=Math.min(1,2400/Math.max(img.naturalWidth,img.naturalHeight)),w=Math.max(1,Math.round(img.naturalWidth*k)),h=Math.max(1,Math.round(img.naturalHeight*k)),cv=document.createElement("canvas"),c,d,L,i;
     cv.width=w;cv.height=h;c=cv.getContext("2d");c.drawImage(img,0,0,w,h);try{d=c.getImageData(0,0,w,h).data}catch(e){d=null}(window.URL||window.webkitURL).revokeObjectURL(url);if(!d)return;
     L=new Uint8ClampedArray(w*h);for(i=0;i<w*h;i++)L[i]=(d[i*4]*299+d[i*4+1]*587+d[i*4+2]*114)/1000;
-    var old=CA.v[key];CA.v[key]={cv:cv,L:L,w:w,h:h,m:old&&!old.cv&&old.w===w&&old.h===h?old.m:{}};caFitView(CA.v[key]);CA.tool=null;caRender();if(CA.view===key)setTimeout(function(){$("caAutoB").click()},60)};
+    var old=CA.v[key];CA.v[key]={cv:cv,L:L,w:w,h:h,m:old&&!old.cv&&old.w===w&&old.h===h?old.m:{}};caFitView(CA.v[key]);CA.hist[key]=[];CA.tool=null;if(CA.view===key)caNext();caRender()};
   img.onerror=function(){(window.URL||window.webkitURL).revokeObjectURL(url);$("caMsg").textContent="This image could not be opened. Try a JPG or PNG photo or screenshot.";$("caMsg").hidden=false};img.src=url}
 // ---- Tap-guided measuring: tap roughly on the structure; the app finds the exact line nearby ----
 // 1. At the tap, lines at 18 angles: the vessel (or catheter) is narrowest across its axis, which gives its direction.
@@ -5729,20 +5553,24 @@ function caTapMeasure(V,key,x,y){var sc=V.s||1,R=Math.max(8,20/sc),best=null,i,h
 function caHandleAt(V,sx,sy,tol){var best=null,bd=tol;CATOOLS.forEach(function(T){var m=V.m[T.k];if(!m)return;[["a",m.a],["b",m.b]].forEach(function(h){var x=V.ox+(m.x0+(m.x1-m.x0)*h[1])*V.s,y=V.oy+(m.y0+(m.y1-m.y0)*h[1])*V.s,d=Math.hypot(x-sx,y-sy);if(d<bd){bd=d;best={k:T.k,end:h[0]}}})});return best}
 function caHandleSet(V,k,end,ix,iy){var m=V.m[k];if(!m)return;var ax=m.x0+(m.x1-m.x0)*m.a,ay=m.y0+(m.y1-m.y0)*m.a,bx=m.x0+(m.x1-m.x0)*m.b,by=m.y0+(m.y1-m.y0)*m.b;
   if(end==="a"){ax=ix;ay=iy}else{bx=ix;by=iy}var len=Math.hypot(bx-ax,by-ay);V.m[k]={x0:ax,y0:ay,x1:bx,y1:by,len:len,a:0,b:1,px:len,ok:true,manual:true}}
+// Undo: each view keeps the lines as they were before each change (tap, drawn line, moved end, second tap of a length)
+function caSnapM(V){var o={};Object.keys(V.m).forEach(function(k){o[k]=V.m[k]});return o}
+function caPush(){var V=caView();if(!V)return;var h=CA.hist[CA.view]||(CA.hist[CA.view]=[]);h.push({m:caSnapM(V),ls:CA.lenStart});if(h.length>50)h.shift()}
+function caUndo(){var V=caView(),h=CA.hist[CA.view];if(!V||!h||!h.length)return;var x=h.pop();V.m=x.m;CA.lenStart=x.ls||null;caNext();if(CA.lenStart)CA.tool="len";caRender()}
 function caTool(k){CA.tool=CA.tool===k?null:k;CA.lenStart=null;caRender()}
 // After a width or length is drawn, the next tool not yet used in this view is chosen.
 function caNext(){var V=caView();if(!V)return;for(var i=0;i<CATOOLS.length;i++)if(!V.m[CATOOLS[i].k]){CA.tool=CATOOLS[i].k;return}CA.tool=null}
 function caRender(){var V=caView(),od=caOd(),T=CATOOLS.filter(function(t){return t.k===CA.tool})[0];
   [].forEach.call(document.querySelectorAll("#caTools .catb"),function(b){var k=b.getAttribute("data-k"),on=k===CA.tool;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");b.classList.toggle("done",!!(V&&V.m[k]));b.disabled=!(V&&V.cv)});
   [].forEach.call(document.querySelectorAll("#caViews .v3b"),function(b){var k=b.getAttribute("data-v"),on=k===CA.view;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");b.classList.toggle("has",!!CA.v[k])});
-  $("caHint").textContent=V&&!V.cv?"Measurements from a saved entry. Upload the same image of the "+(CA.view==="ap"?"AP":"lateral")+" view to see and change the lines.":!V?"":T?T.h:"Drag the end of a line to adjust it. Pan with one finger and pinch to zoom, or choose a measurement to draw it again.";
-  $("caZoom").hidden=$("caClr").hidden=!V;$("caAutoB").disabled=!(V&&V.cv);$("caFr").hidden=CA.cath!=="fr";var sl=$("caSel"),od=caOd();sl.hidden=!CA.cath;sl.textContent=CA.cath==="fr"?(od?"Outer diameter "+od.toFixed(2)+" mm ("+$("caFr").value.replace(",",".")+"F ÷ 3) sets the scale.":"Enter the French size of the catheter."):od?"Outer diameter "+od.toFixed(2)+" mm sets the scale.":"";caDraw();caResults()}
+  $("caHint").textContent=V&&!V.cv?"Measurements from a saved entry. Upload the same image of the "+(CA.view==="ap"?"AP":"lateral")+" view to see and change the lines.":!V?"":T?T.h:"All measured. Drag the end of a line to adjust it, or choose a measurement and tap again. Pan with one finger and pinch to zoom.";
+  $("caZoom").hidden=$("caClr").hidden=!V;$("caUndo").hidden=!(V&&V.cv&&CA.hist[CA.view]&&CA.hist[CA.view].length);$("caFr").hidden=CA.cath!=="fr";var sl=$("caSel"),od=caOd();sl.hidden=!CA.cath;sl.textContent=CA.cath==="fr"?(od?"Outer diameter "+od.toFixed(2)+" mm ("+$("caFr").value.replace(",",".")+"F ÷ 3) sets the scale.":"Enter the French size of the catheter."):od?"Outer diameter "+od.toFixed(2)+" mm sets the scale.":"";caDraw();caResults()}
 function caResults(){var od=caOd(),a=caRes(CA.v.ap,od),b=caRes(CA.v.lat,od),o=caBoth(a,b),box=$("caOut"),ul,f,i;box.innerHTML="";
   // nothing to show until something has been measured in either view
   var any=[CA.v.ap,CA.v.lat].some(function(V){return V&&Object.keys(V.m).length});box.hidden=!any;if(!any)return;
   var row=function(lbl,x,y,dec,u){var tr=el("tr");tr.appendChild(el("th","",lbl));[x,y].forEach(function(v){tr.appendChild(el("td","",v==null?"–":v.toFixed(dec)+(u||"")))});return tr},t=el("table","catab"),hr=el("tr");
   hr.appendChild(el("th",""));hr.appendChild(el("th","","AP"));hr.appendChild(el("th","","Lateral"));t.appendChild(hr);
-  t.appendChild(row("Catheter (px)",a.catpx,b.catpx,0));t.appendChild(row("Narrowest lumen",a.mld,b.mld,1," mm"));t.appendChild(row("Normal ICA",a.ica,b.ica,1," mm"));t.appendChild(row("CCA",a.cca,b.cca,1," mm"));t.appendChild(row("Lesion length",a.len,b.len,1," mm"));t.appendChild(row("NASCET",a.n,b.n,0,"%"));
+  t.appendChild(row("Catheter (px)",a.catpx,b.catpx,0));t.appendChild(row("Stenosis (narrowest lumen)",a.mld,b.mld,1," mm"));t.appendChild(row("Normal ICA",a.ica,b.ica,1," mm"));t.appendChild(row("Normal CCA",a.cca,b.cca,1," mm"));t.appendChild(row("Lesion length",a.len,b.len,1," mm"));t.appendChild(row("NASCET",a.n,b.n,0,"%"));
   var big=el("div","wbrec"+(o.n==null?" none":""));if(CA.occ){big.appendChild(el("div","wbbig","ICA occlusion (100%)"));big.appendChild(el("p","","Graded as occluded. The CCA, catheter and lesion length are still measured for the stent."))}else if(o.n==null)big.appendChild(el("div","wbbig","NASCET: measure the narrowest lumen and the normal ICA"));
   else if(!CA.occ){big.appendChild(el("div","wbbig","NASCET "+Math.round(o.n)+"%: "+caGrade(o.n)));big.appendChild(el("p","","Graded on the "+o.nv+" view."+(a.n!=null&&b.n!=null?"":" The "+(o.nv==="AP"?"lateral":"AP")+" view is not measured yet.")))}
   box.appendChild(big);box.appendChild(t);
@@ -5771,14 +5599,14 @@ function caCathName(){var d=CA.cath&&CA.cath!=="fr"?dev(CA.cath):null,od=caOd();
 function caSummary(){var od=caOd(),a=caRes(CA.v.ap,od),b=caRes(CA.v.lat,od),o=caBoth(a,b),f=function(v,u){return v==null?"–":v.toFixed(1)+(u||" mm")},L=[];
   L.push(CA.occ?"ICA occlusion (100%)":o.n!=null?"NASCET "+Math.round(o.n)+"%: "+caGrade(o.n)+" (graded on the "+o.nv+" view)":"NASCET not measured");
   [["AP",a],["Lateral",b]].forEach(function(x){var r=x[1];if(r.catpx==null&&r.mld==null&&r.ica==null&&r.cca==null&&r.len==null)return;
-    L.push(x[0]+": narrowest "+f(r.mld)+", ICA "+f(r.ica)+", CCA "+f(r.cca)+", lesion "+f(r.len)+(r.n!=null&&!CA.occ?", NASCET "+Math.round(r.n)+"%":""))});
+    L.push(x[0]+": stenosis "+f(r.mld)+", ICA "+f(r.ica)+", CCA "+f(r.cca)+", lesion "+f(r.len)+(r.n!=null&&!CA.occ?", NASCET "+Math.round(r.n)+"%":""))});
   L.push("Catheter: "+caCathName());return L}
 function caState(){return {cath:CA.cath,fr:$("caFr").value,occ:!!CA.occ,cross:!!CA.cross,ap:caPack(CA.v.ap),lat:caPack(CA.v.lat),sum:caSummary()}}
 function caSaveNow(){if(!caAny()){$("caSaveMsg").textContent="Measure something first.";return}var st=caState(),od=caOd(),o=caBoth(caRes(CA.v.ap,od),caRes(CA.v.lat,od));
   savedAdd("car",st,"Carotid",(CA.occ?"ICA occlusion":o.n!=null?"NASCET "+Math.round(o.n)+"%":"NASCET –")+(o.cca!=null?" · CCA "+o.cca.toFixed(1)+" mm":"")+(o.ica!=null?" · ICA "+o.ica.toFixed(1)+" mm":""),"caSaveMsg")}
-function caRestore(o){$("caFr").value=o.fr||"";CA.cath=o.cath||null;var cd=CA.cath&&CA.cath!=="fr"?dev(CA.cath):null;$("caQ").value=cd?cd.name:CA.cath==="fr"?"Other (French size)":"";$("caRes").hidden=true;var qx=$("caQ").parentNode.querySelector(".qx");if(qx)qx.hidden=!$("caQ").value;CA.occ=!!o.occ;$("caOcc").checked=CA.occ;CA.cross=o.cross!==false;$("caCross").checked=CA.cross;CA.tool=null;CA.lenStart=null;
+function caRestore(o){$("caFr").value=o.fr||"";CA.cath=o.cath||null;var cd=CA.cath&&CA.cath!=="fr"?dev(CA.cath):null;$("caQ").value=cd?cd.name:CA.cath==="fr"?"Other (French size)":"";$("caRes").hidden=true;var qx=$("caQ").parentNode.querySelector(".qx");if(qx)qx.hidden=!$("caQ").value;CA.occ=false;CA.cross=true;CA.hist={ap:[],lat:[]};CA.tool=null;CA.lenStart=null;
   ["ap","lat"].forEach(function(k){var x=o[k];CA.v[k]=x&&x.w>0&&x.h>0?{w:x.w,h:x.h,m:x.m||{}}:null;if(CA.v[k])caFitView(CA.v[k])});caRender()}
-function caClearAll(){CA.v.ap=null;CA.v.lat=null;CA.tool=null;CA.lenStart=null;CA.occ=false;$("caOcc").checked=false;CA.cross=true;$("caCross").checked=true;$("caFr").value="";caPick(null);try{$("caQ").blur()}catch(e){}$("caSaveMsg").textContent="";$("caMsg").hidden=true;caRender()}
+function caClearAll(){CA.v.ap=null;CA.v.lat=null;CA.tool=null;CA.lenStart=null;CA.occ=false;CA.cross=true;CA.hist={ap:[],lat:[]};$("caFr").value="";caPick(null);try{$("caQ").blur()}catch(e){}$("caSaveMsg").textContent="";$("caMsg").hidden=true;caRender()}
 // One view as a JPEG with the measurement lines, for the PDF (longest side 900 px)
 function caSnap(V){if(!V||!V.cv)return null;var k=Math.min(1,900/Math.max(V.w,V.h)),w=Math.round(V.w*k),h=Math.round(V.h*k),cv=document.createElement("canvas"),c,od=caOd(),r=caRes(V,od);cv.width=w;cv.height=h;c=cv.getContext("2d");if(!c)return null;c.drawImage(V.cv,0,0,w,h);
   CATOOLS.forEach(function(T){var m=V.m[T.k];if(!m)return;var ax=(m.x0+(m.x1-m.x0)*m.a)*k,ay=(m.y0+(m.y1-m.y0)*m.a)*k,bx=(m.x0+(m.x1-m.x0)*m.b)*k,by=(m.y0+(m.y1-m.y0)*m.b)*k,l=Math.hypot(bx-ax,by-ay)||1,nx=-(by-ay)/l*7,ny=(bx-ax)/l*7;
@@ -5794,7 +5622,7 @@ function caPages(){if(!caAny())return null;var C=RC,W=920,H=1301,P=44,BOT=70,pag
   head("Grade");line(CA.occ?"ICA occlusion (100%)":o.n!=null?"NASCET "+Math.round(o.n)+"%: "+caGrade(o.n):"NASCET: narrowest lumen and normal ICA not measured",{sz:20,wt:700,col:CA.occ||o.n!=null&&o.n>=50?C.bad:C.ink});
   if(!CA.occ&&o.n!=null)line("Graded on the "+o.nv+" view.");line("Guide catheter for the scale: "+caCathName());line("Stent "+(CA.cross?"crossing the bifurcation (CCA to ICA)":"in the ICA only")+".");
   head("Measurements");var cols=[["",0],["AP",260],["Lateral",450]],f=function(v,d,u){return v==null?"–":v.toFixed(d)+(u||"")};need(24);cols.forEach(function(c){rtx(cur,P+c[1],y+12,c[0],11.5,C.muted,600)});y+=20;
-  [["Catheter (px)",a.catpx,b.catpx,0,""],["Narrowest lumen",a.mld,b.mld,1," mm"],["Normal ICA",a.ica,b.ica,1," mm"],["CCA",a.cca,b.cca,1," mm"],["Lesion length",a.len,b.len,1," mm"],["NASCET",a.n,b.n,0,"%"]].forEach(function(rw){need(20);rtx(cur,P,y+13,rw[0],12.5,C.ink,600);rtx(cur,P+260,y+13,f(rw[1],rw[3],rw[4]),12.5,C.ink);rtx(cur,P+450,y+13,f(rw[2],rw[3],rw[4]),12.5,C.ink);y+=20});
+  [["Catheter (px)",a.catpx,b.catpx,0,""],["Stenosis (narrowest lumen)",a.mld,b.mld,1," mm"],["Normal ICA",a.ica,b.ica,1," mm"],["Normal CCA",a.cca,b.cca,1," mm"],["Lesion length",a.len,b.len,1," mm"],["NASCET",a.n,b.n,0,"%"]].forEach(function(rw){need(20);rtx(cur,P,y+13,rw[0],12.5,C.ink,600);rtx(cur,P+260,y+13,f(rw[1],rw[3],rw[4]),12.5,C.ink);rtx(cur,P+450,y+13,f(rw[2],rw[3],rw[4]),12.5,C.ink);y+=20});
   var wl=[].map.call(document.querySelectorAll("#caOut .cawarn li"),function(li){return li.textContent});if(wl.length){y+=6;wl.forEach(function(t){line("• "+t,{sz:11.5,col:C.bad})})}
   [["AP view",CA.v.ap],["Lateral view",CA.v.lat]].forEach(function(x){var sn=caSnap(x[1]);if(!sn)return;var mw=W-2*P,mh=560,k=Math.min(mw/sn.w,mh/sn.h),iw=Math.round(sn.w*k),ih=Math.round(sn.h*k);head(x[0]);need(ih+10);
     cur.push('<image x="'+P+'" y="'+y+'" width="'+iw+'" height="'+ih+'" href="'+sn.url+'" xlink:href="'+sn.url+'"/>');y+=ih+10});
@@ -5810,7 +5638,7 @@ function caOpen(){if(!CA||!CA.v){setTimeout(caOpen,0);return}
 (function(){var cv=$("caCv");if(!cv)return;var pts={},n=0,draw=null,pan=null,pin=null,drag=null,tap0=null,
     xy=function(e){var r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]},img=function(V,p){return [(p[0]-V.ox)/V.s,(p[1]-V.oy)/V.s]};
   cv.addEventListener("pointerdown",function(e){var V=caView();if(!V||!V.cv)return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}pts[e.pointerId]=xy(e);n=Object.keys(pts).length;
-    if(n===1){var hd=caHandleAt(V,pts[e.pointerId][0],pts[e.pointerId][1],e.pointerType==="mouse"?12:22);if(hd){drag=hd;return}
+    if(n===1){var hd=caHandleAt(V,pts[e.pointerId][0],pts[e.pointerId][1],e.pointerType==="mouse"?12:22);if(hd){caPush();drag=hd;return}
       if(CA.tool){var p=img(V,pts[e.pointerId]);draw=[p[0],p[1],p[0],p[1]];tap0={x:pts[e.pointerId][0],y:pts[e.pointerId][1],moved:0}}else pan={p:pts[e.pointerId],ox:V.ox,oy:V.oy}}
     else if(n===2){draw=null;pan=null;drag=null;var k=Object.keys(pts),a=pts[k[0]],b=pts[k[1]];pin={d:Math.max(1,Math.hypot(a[0]-b[0],a[1]-b[1])),m:[(a[0]+b[0])/2,(a[1]+b[1])/2],s:V.s,ox:V.ox,oy:V.oy};caDraw()}});
   cv.addEventListener("pointermove",function(e){var V=caView();if(!V||!pts[e.pointerId])return;pts[e.pointerId]=xy(e);
@@ -5822,23 +5650,19 @@ function caOpen(){if(!CA||!CA.v){setTimeout(caOpen,0);return}
   var up=function(e){var V=caView();if(!pts[e.pointerId])return;delete pts[e.pointerId];
     // a tap (no real movement): find the measurement near the tapped point; lesion length takes two taps
     if(draw&&V&&CA.tool&&tap0&&tap0.moved<8){var tx=draw[0],ty=draw[1],tk=CA.tool;
-      if(tk==="len"){if(!CA.lenStart||CA.lenStart.v!==CA.view){CA.lenStart={v:CA.view,x:tx,y:ty};draw=null;tap0=null;caRender();$("caHint").textContent="Now tap the end of the diseased segment.";return}
+      if(tk==="len"){caPush();if(!CA.lenStart||CA.lenStart.v!==CA.view){CA.lenStart={v:CA.view,x:tx,y:ty};draw=null;tap0=null;caRender();$("caHint").textContent="Now tap the end of the diseased segment.";return}
         V.m.len=caMeasure(V,"len",CA.lenStart.x,CA.lenStart.y,tx,ty);CA.lenStart=null;caNext()}
-      else{$("caHint").textContent="Measuring…";var tm=caTapMeasure(V,tk,tx,ty);if(tm&&tm.wide){draw=null;tap0=null;caRender();$("caHint").textContent="That looks like the vessel, not the catheter. If the catheter sits inside dense contrast, drag a line across it from one outer edge to the other.";return}if(tm){V.m[tk]=tm;if(tk==="ica"&&V.m.mld&&!V.m.mld.manual)caRefit(V.m.mld,V.m.ica);caNext()}
+      else{$("caHint").textContent="Measuring…";var tm=caTapMeasure(V,tk,tx,ty);if(tm&&tm.wide){draw=null;tap0=null;caRender();$("caHint").textContent="That looks like the vessel, not the catheter. If the catheter sits inside dense contrast, drag a line across it from one outer edge to the other.";return}if(tm){caPush();V.m[tk]=tm;if(tk==="ica"&&V.m.mld&&!V.m.mld.manual)caRefit(V.m.mld,V.m.ica);caNext()}
         else{draw=null;tap0=null;caRender();$("caHint").textContent="Nothing to measure was found there. Tap closer to the middle of the vessel, or drag a line across it.";return}}
       draw=null;tap0=null;caRender();return}
     tap0=null;
-    if(draw&&V&&CA.tool){var dl=Math.hypot(draw[2]-draw[0],draw[3]-draw[1])*V.s;if(dl>=8){V.m[CA.tool]=caMeasure(V,CA.tool,draw[0],draw[1],draw[2],draw[3],{ref:V.m.ica});if(CA.tool==="ica"&&V.m.mld)caRefit(V.m.mld,V.m.ica);caNext()}}
+    if(draw&&V&&CA.tool){var dl=Math.hypot(draw[2]-draw[0],draw[3]-draw[1])*V.s;if(dl>=8){caPush();V.m[CA.tool]=caMeasure(V,CA.tool,draw[0],draw[1],draw[2],draw[3],{ref:V.m.ica});if(CA.tool==="ica"&&V.m.mld)caRefit(V.m.mld,V.m.ica);caNext()}}
     if(drag&&V&&V.m.ica&&drag.k==="ica"&&V.m.mld&&!V.m.mld.manual)caRefit(V.m.mld,V.m.ica);drag=null;draw=null;if(Object.keys(pts).length<2)pin=null;if(!Object.keys(pts).length)pan=null;caRender()};
   cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
   cv.addEventListener("wheel",function(e){var V=caView();if(!V||!V.cv)return;e.preventDefault();var p=xy(e),f=Math.exp(-e.deltaY*0.0015),s=Math.max(0.05,Math.min(40,V.s*f));V.ox=p[0]-(p[0]-V.ox)*s/V.s;V.oy=p[1]-(p[1]-V.oy)*s/V.s;V.s=s;caDraw()},{passive:false});
   var zoom=function(f){var V=caView();if(!V)return;var W=cv.clientWidth/2,H=cv.clientHeight/2,s=Math.max(0.05,Math.min(40,V.s*f));V.ox=W-(W-V.ox)*s/V.s;V.oy=H-(H-V.oy)*s/V.s;V.s=s;caDraw()};
   $("caZin").onclick=function(){zoom(1.4)};$("caZout").onclick=function(){zoom(1/1.4)};$("caZfit").onclick=function(){caFitView(caView());caDraw()};
-  $("caClr").onclick=function(){CA.v[CA.view]=null;CA.tool=null;caRender()};
-  $("caAutoB").onclick=function(){var V=caView();if(!V||!V.cv)return;$("caHint").textContent="Looking for the bifurcation…";setTimeout(function(){var r;try{r=caAuto(V)}catch(e){r={ok:false,msg:"The automatic search failed on this image."}}
-    if(r.ok){["mld","ica","cca","len","cat"].forEach(function(k){if(r.m[k]&&(k!=="cat"||!V.m.cat||V.m.cat.auto)&&!(V.m[k]&&V.m[k].manual))V.m[k]=r.m[k]});V.auto=r;CA.tool=V.m.cat?null:"cat";caRender();
-      $("caHint").textContent=(r.occ?"ICA occluded: the CCA"+(r.m.cat?" and the catheter were":" was")+" measured automatically. Draw the lesion length by hand.":r.tracked?"Found automatically: the route through the CCA and ICA is outlined"+(r.m.cat?", the catheter in purple.":"."):r.sure?"Found automatically: CCA, ICA and ECA are outlined.":"Found automatically, but the ICA and ECA look alike: check that the green line (ICA) is the right branch.")+" Check every line: drag an end to adjust it, or choose a measurement and draw it again."+(!r.occ&&r.m.ica&&r.m.cca&&r.m.ica.px<0.6*r.m.cca.px?" The vessel taken as the ICA is much narrower than the CCA: if the ICA is occluded, tick \u201cICA occluded\u201d.":"")+(r.m.cat?"":V.m.cat?"":" The catheter was not found automatically: choose Catheter and draw a short line across it (it sets the mm scale).")}
-    else{caRender();$("caHint").textContent=r.msg+" Measure by hand instead."}},30)};
+  $("caClr").onclick=function(){CA.v[CA.view]=null;CA.hist[CA.view]=[];CA.tool=null;CA.lenStart=null;caRender()};$("caUndo").onclick=caUndo;
   $("caCam").onchange=function(){caLoad(this.files&&this.files[0]);this.value=""};$("caFile").onchange=function(){caLoad(this.files&&this.files[0]);this.value=""};
   $("caCamB").onclick=function(){$("caCam").click()};$("caFileB").onclick=function(){$("caFile").click()};
   [].forEach.call(document.querySelectorAll("#caTools .catb[data-k]"),function(b){b.onclick=function(){caTool(b.getAttribute("data-k"))}});
@@ -5847,9 +5671,6 @@ function caOpen(){if(!CA||!CA.v){setTimeout(caOpen,0);return}
   cq.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();var f=$("caRes").querySelector(".res");if(f)f.click()}else if(e.key==="Escape"){$("caRes").hidden=true}});
   cq.addEventListener("blur",function(){setTimeout(function(){var a=document.activeElement;if(!a||!$("caRes").contains(a))$("caRes").hidden=true},150)});
   $("caRes").addEventListener("mousedown",function(e){e.preventDefault()});$("caFr").addEventListener("input",function(){numMark(this);caRender()});
-  $("caCross").onchange=function(){CA.cross=this.checked;caRender()};
-  // occluded: drop the automatic narrowest/ICA lines (they were on another vessel) and search again for the CCA and catheter
-  $("caOcc").onchange=function(){CA.occ=this.checked;[CA.v.ap,CA.v.lat].forEach(function(V){if(!V)return;["mld","ica","len"].forEach(function(k){if(V.m[k]&&!V.m[k].manual&&CA.occ)delete V.m[k]})});caRender();if(CA.occ&&caView())$("caAutoB").click()};
   window.addEventListener("resize",function(){if(!$("carPage").hidden){[CA.v.ap,CA.v.lat].forEach(function(V){if(V)caFitView(V)});caDraw()}})})();
 
 // Update check: when the app comes back to the screen (and at most once a minute), the online page is compared with the one running.
