@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="e121332f616b">
+<meta name="ns-version" content="e7716f906648">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -543,9 +543,8 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
 <section id="carPage" class="wbpage" aria-label="Carotid stenosis" hidden>
   <div class="wbhead"><h1 class="wbtitle">Carotid stenosis</h1></div>
   <p class="dnote caintro">Photograph the angiography screen or upload an image. Ensure a portion of the guide catheter is visible in the image for scaling purposes. Images stay on this device and are not saved.</p>
-  <label class="pdl" for="caQ">Guide catheter or sheath in the image (for scaling purposes)</label>
   <div class="swrap caswrap"><div class="row qrow"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-    <input id="caQ" type="search" placeholder="Search guide catheters and sheaths" aria-label="Search guide catheters and sheaths" autocomplete="off" aria-controls="caRes"><button type="button" class="qx" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
+    <input id="caQ" type="search" placeholder="Guide catheter in the image" aria-label="Guide catheter or sheath in the image (sets the mm scale)" autocomplete="off" aria-controls="caRes"><button type="button" class="qx" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
   <div id="caRes" class="results" hidden></div></div>
   <p id="caSel" class="dnote casel" hidden></p>
   <div class="carow"><input id="caFr" class="fin" type="text" inputmode="decimal" autocomplete="off" placeholder="French size, e.g. 8" aria-label="Catheter outer size in French" hidden></div>
