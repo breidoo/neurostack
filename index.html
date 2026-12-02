@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="e7716f906648">
+<meta name="ns-version" content="c2b6d20bbfa6">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -381,7 +381,7 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
 .catools{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}.catb{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
 .catb.caauto{border-style:dashed;color:var(--accent)}.catb i{width:10px;height:10px;border-radius:50%;flex:none}.catb.on{border-color:var(--accent);background:var(--accent);color:var(--surface)}.catb.done:not(.on){border-color:var(--ok)}.catb:disabled{opacity:.45;cursor:default}
 .cahint{min-height:1.4em;margin:2px 0 8px}.cavp{position:relative;width:100%;height:min(62vh,560px);background:#000;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-#caCv{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}.caempty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;color:var(--muted);pointer-events:none}
+#caCv{display:block;width:100%;height:100%;touch-action:none;cursor:url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%2725%27%20height=%2725%27%3E%3Cpath%20d=%27M12.5%201v8M12.5%2016v8M1%2012.5h8M16%2012.5h8%27%20stroke=%27%23000%27%20stroke-opacity=%27.55%27%20stroke-width=%273%27/%3E%3Cpath%20d=%27M12.5%201v8M12.5%2016v8M1%2012.5h8M16%2012.5h8%27%20stroke=%27%23fff%27%20stroke-width=%271%27/%3E%3Ccircle%20cx=%2712.5%27%20cy=%2712.5%27%20r=%271.6%27%20fill=%27%23ff2a2a%27%20stroke=%27%23000%27%20stroke-opacity=%27.5%27%20stroke-width=%27.6%27/%3E%3C/svg%3E") 12 12,crosshair}.caempty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;color:var(--muted);pointer-events:none}
 .caundo{position:absolute;left:8px;top:8px;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:rgba(13,17,23,.8);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer;z-index:1}.caundo[hidden]{display:none}.caundo .ic{width:18px;height:18px}
 .cazm{position:absolute;right:8px;bottom:8px;display:flex;gap:6px}.cazm button{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:rgba(13,17,23,.8);color:var(--ink);font:inherit;font-size:16px;cursor:pointer}
 .nsc-mild{--nsc:#3fb56b;--nscbg:rgba(63,181,107,.14)}.nsc-mod{--nsc:#e0a526;--nscbg:rgba(224,165,38,.15)}.nsc-sev{--nsc:#f0623f;--nscbg:rgba(240,98,63,.15)}.nsc-occ{--nsc:#c2185b;--nscbg:rgba(194,24,91,.16)}
@@ -5496,14 +5496,14 @@ function caDraw(live){var cv=$("caCv"),V=caView(),dpr=window.devicePixelRatio||1
   var placed=[];CATOOLS.forEach(function(T){var m=V.m[T.k];if(!m)return;var a=P(m.x0,m.y0),b=P(m.x1,m.y1),ax=a[0]+(b[0]-a[0])*m.a,ay=a[1]+(b[1]-a[1])*m.a,bx=a[0]+(b[0]-a[0])*m.b,by=a[1]+(b[1]-a[1])*m.b,
       dx=b[0]-a[0],dy=b[1]-a[1],l=Math.sqrt(dx*dx+dy*dy)||1,nx=-dy/l*7,ny=dx/l*7;
     c.lineCap="round";c.setLineDash([4,4]);c.strokeStyle=T.c;c.globalAlpha=.6;c.lineWidth=1.5;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();c.setLineDash([]);c.globalAlpha=1;
-    c.lineWidth=2.5;c.beginPath();c.moveTo(ax,ay);c.lineTo(bx,by);c.moveTo(ax-nx,ay-ny);c.lineTo(ax+nx,ay+ny);c.moveTo(bx-nx,by-ny);c.lineTo(bx+nx,by+ny);c.stroke();
-    c.fillStyle=T.c;[[ax,ay],[bx,by]].forEach(function(q){c.beginPath();c.arc(q[0],q[1],3.5,0,6.3);c.fill()});
+    c.lineWidth=1.5;c.beginPath();c.moveTo(ax,ay);c.lineTo(bx,by);c.moveTo(ax-nx,ay-ny);c.lineTo(ax+nx,ay+ny);c.moveTo(bx-nx,by-ny);c.lineTo(bx+nx,by+ny);c.stroke();
+    c.fillStyle=T.c;[[ax,ay],[bx,by]].forEach(function(q){c.beginPath();c.arc(q[0],q[1],2.5,0,6.3);c.fill()});
     var v=T.k==="cat"?(od?od.toFixed(2)+" mm":Math.round(m.px)+" px"):r[T.k]!=null?r[T.k].toFixed(1)+" mm":Math.round(m.px)+" px",tx=Math.max(4,Math.min(W-110,b[0]+8)),ty=Math.max(14,Math.min(H-6,b[1]));
     c.font="600 13px system-ui,sans-serif";var tw=c.measureText(T.t+" "+v).width,hit=function(){return placed.some(function(q){return tx<q[0]+q[2]+6&&tx+tw+6>q[0]&&ty-13<q[1]+20&&ty+7>q[1]-13})},g=0;
     tx=Math.max(4,Math.min(W-tw-8,tx));while(hit()&&g<12){ty+=20;g++;if(ty>H-6){ty=14;tx=Math.max(4,tx-tw-20)}}placed.push([tx,ty,tw]);
     c.fillStyle="rgba(0,0,0,.65)";c.fillRect(tx-3,ty-13,tw+6,18);c.fillStyle=T.c;c.fillText(T.t+" "+v,tx,ty)});
   if(CA.lenStart&&CA.lenStart.v===CA.view){var ls=P(CA.lenStart.x,CA.lenStart.y);c.fillStyle="#e6b450";c.beginPath();c.arc(ls[0],ls[1],6,0,6.3);c.fill();c.strokeStyle="#000";c.lineWidth=1.5;c.stroke()}
-  if(live){var a=P(live[0],live[1]),b=P(live[2],live[3]),T=CATOOLS.filter(function(t){return t.k===CA.tool})[0];c.strokeStyle=T?T.c:"#fff";c.lineWidth=2;c.setLineDash([6,4]);c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();c.setLineDash([])}}
+  if(live){var a=P(live[0],live[1]),b=P(live[2],live[3]),T=CATOOLS.filter(function(t){return t.k===CA.tool})[0];c.strokeStyle=T?T.c:"#fff";c.lineWidth=1.25;c.setLineDash([6,4]);c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();c.setLineDash([])}}
 function caLoad(file){if(!file)return;var url=(window.URL||window.webkitURL).createObjectURL(file),img=new Image(),key=CA.view;
   img.onload=function(){var k=Math.min(1,2400/Math.max(img.naturalWidth,img.naturalHeight)),w=Math.max(1,Math.round(img.naturalWidth*k)),h=Math.max(1,Math.round(img.naturalHeight*k)),cv=document.createElement("canvas"),c,d,L,i;
     cv.width=w;cv.height=h;c=cv.getContext("2d");c.drawImage(img,0,0,w,h);try{d=c.getImageData(0,0,w,h).data}catch(e){d=null}(window.URL||window.webkitURL).revokeObjectURL(url);if(!d)return;
@@ -5562,11 +5562,11 @@ function caHandleSet(V,k,end,ix,iy){var m=V.m[k];if(!m)return;var ax=m.x0+(m.x1-
 function caSnapM(V){var o={};Object.keys(V.m).forEach(function(k){o[k]=V.m[k]});return o}
 function caPush(){var V=caView();if(!V)return;var h=CA.hist[CA.view]||(CA.hist[CA.view]=[]);h.push({m:caSnapM(V),ls:CA.lenStart});if(h.length>50)h.shift()}
 function caUndo(){var V=caView(),h=CA.hist[CA.view];if(!V||!h||!h.length)return;var x=h.pop();V.m=x.m;CA.lenStart=x.ls||null;caNext();if(CA.lenStart)CA.tool="len";caRender()}
-function caTool(k){if(k==="ica"&&CA.occ)return;CA.tool=CA.tool===k?null:k;CA.lenStart=null;caRender()}
+function caTool(k){if((k==="ica"||k==="mld")&&CA.occ)return;CA.tool=CA.tool===k?null:k;CA.lenStart=null;caRender()}
 // After a width or length is drawn, the next tool not yet used in this view is chosen.
-function caNext(){var V=caView();if(!V)return;for(var i=0;i<CATOOLS.length;i++)if(!V.m[CATOOLS[i].k]&&!(CA.occ&&CATOOLS[i].k==="ica")){CA.tool=CATOOLS[i].k;return}CA.tool=null}
+function caNext(){var V=caView();if(!V)return;for(var i=0;i<CATOOLS.length;i++)if(!V.m[CATOOLS[i].k]&&!(CA.occ&&(CATOOLS[i].k==="ica"||CATOOLS[i].k==="mld"))){CA.tool=CATOOLS[i].k;return}CA.tool=null}
 function caRender(){var V=caView(),od=caOd(),T=CATOOLS.filter(function(t){return t.k===CA.tool})[0];
-  [].forEach.call(document.querySelectorAll("#caTools .catb"),function(b){var k=b.getAttribute("data-k"),on=k===CA.tool;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");b.classList.toggle("done",!!(V&&V.m[k]));var off=k==="ica"&&CA.occ;b.classList.toggle("off",off);b.setAttribute("aria-disabled",off?"true":"false");b.disabled=!(V&&V.cv)||off});
+  [].forEach.call(document.querySelectorAll("#caTools .catb"),function(b){var k=b.getAttribute("data-k"),on=k===CA.tool;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");b.classList.toggle("done",!!(V&&V.m[k]));var off=(k==="ica"||k==="mld")&&CA.occ;b.classList.toggle("off",off);b.setAttribute("aria-disabled",off?"true":"false");b.disabled=!(V&&V.cv)||off});
   [].forEach.call(document.querySelectorAll("#caViews .v3b"),function(b){var k=b.getAttribute("data-v"),on=k===CA.view;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");b.classList.toggle("has",!!CA.v[k])});
   $("caHint").textContent=V&&!V.cv?"Measurements from a saved entry. Upload the same image of the "+(CA.view==="ap"?"AP":"lateral")+" view to see and change the lines.":!V?"":T?T.h:"All measured. Drag the end of a line to adjust it, or choose a measurement and tap again. Pan with one finger and pinch to zoom.";
   $("caZoom").hidden=$("caClr").hidden=!V;$("caUndo").hidden=!(V&&V.cv&&CA.hist[CA.view]&&CA.hist[CA.view].length);$("caFr").hidden=CA.cath!=="fr";var sl=$("caSel"),od=caOd();sl.hidden=!CA.cath;sl.textContent=CA.cath==="fr"?(od?"Outer diameter "+od.toFixed(2)+" mm ("+$("caFr").value.replace(",",".")+"F ÷ 3) sets the scale.":"Enter the French size of the catheter."):od?"Outer diameter "+od.toFixed(2)+" mm sets the scale.":"";caDraw();caResults()}
@@ -5676,7 +5676,7 @@ function caOpen(){if(!CA||!CA.v){setTimeout(caOpen,0);return}
   cq.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();var f=$("caRes").querySelector(".res");if(f)f.click()}else if(e.key==="Escape"){$("caRes").hidden=true}});
   cq.addEventListener("blur",function(){setTimeout(function(){var a=document.activeElement;if(!a||!$("caRes").contains(a))$("caRes").hidden=true},150)});
   $("caRes").addEventListener("mousedown",function(e){e.preventDefault()});$("caFr").addEventListener("input",function(){numMark(this);caRender()});
-  $("caOcc").onchange=function(){CA.occ=this.checked;if(CA.occ&&CA.tool==="ica")caNext();caRender()};
+  $("caOcc").onchange=function(){CA.occ=this.checked;if(CA.occ&&(CA.tool==="ica"||CA.tool==="mld"))caNext();caRender()};
   window.addEventListener("resize",function(){if(!$("carPage").hidden){[CA.v.ap,CA.v.lat].forEach(function(V){if(V)caFitView(V)});caDraw()}})})();
 
 // Update check: when the app comes back to the screen (and at most once a minute), the online page is compared with the one running.
