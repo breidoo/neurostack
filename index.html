@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="55ec8f7f0d29">
+<meta name="ns-version" content="6ad350dfbe2c">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -390,6 +390,9 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
 @media(min-width:861px) and (max-width:1200px){.hbtns .hbtn{padding:0 5px;font-size:13px;gap:4px}}@media(min-width:861px) and (max-width:1000px){.hbtns .hbtn{padding:0 3px;font-size:12.5px;gap:3px}.hbtns .hbtn .ic{width:13px;height:13px}.head h1 .logo{font-size:25px}.head .hconv,.head .hsaved{min-width:44px;padding:0 10px}}
 #caQ{padding-left:40px;padding-right:48px;min-width:0;width:100%;box-sizing:border-box;font-size:16px}.caswrap{margin:6px 0 4px}.casel{margin:4px 0 8px}
 #sizTabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}#sizTabs .v3b{padding:0 14px;min-height:44px;min-width:84px}#sizTabs[hidden]{display:none!important}
+.caib{display:inline-flex;align-items:center;gap:8px}.caib .ic{width:20px;height:20px;flex:none}
+.cavws{gap:8px}.cavws .cavb{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:76px;min-height:72px;padding:6px 12px;position:relative}.cavws .cavb span{font-size:13px;font-weight:700;letter-spacing:.04em}
+.cavic{width:36px;height:36px;display:block}.cavws .cavb.has:after{position:absolute;top:7px;right:7px;margin:0}
 </style>
 </head>
 <body>
@@ -535,15 +538,15 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
 </section>
 <section id="carPage" class="wbpage" aria-label="Carotid stenosis" hidden>
   <div class="wbhead"><h1 class="wbtitle">Carotid stenosis</h1></div>
-  <p class="dnote caintro">Photograph the angiography screen or choose an image, for the AP and the lateral view. Measure the guide catheter to set the scale, then the narrowest lumen, the normal ICA beyond the stenosis, the CCA and the lesion length. Lines snap to the vessel edges. Images stay on this device and are not saved.</p>
+  <p class="dnote caintro">Photograph the angiography screen or upload an image, for the AP and the lateral view. Measure the guide catheter to set the scale, then the narrowest lumen, the normal ICA beyond the stenosis, the CCA and the lesion length. Tap on each part and the app finds the line across it; drag a line, or its ends, to set it by hand. Images stay on this device and are not saved.</p>
   <label class="pdl" for="caQ">Guide catheter or sheath in the image (sets the mm scale)</label>
   <div class="swrap caswrap"><div class="row qrow"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     <input id="caQ" type="search" placeholder="Search guide catheters and sheaths" aria-label="Search guide catheters and sheaths" autocomplete="off" aria-controls="caRes"><button type="button" class="qx" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
   <div id="caRes" class="results" hidden></div></div>
   <p id="caSel" class="dnote casel" hidden></p>
   <div class="carow"><input id="caFr" class="fin" type="text" inputmode="decimal" autocomplete="off" placeholder="French size, e.g. 8" aria-label="Catheter outer size in French" hidden></div>
-  <div id="caViews" class="v3bar cavws" role="group" aria-label="View"><button class="v3b on" data-v="ap" type="button" aria-pressed="true">AP view</button><button class="v3b" data-v="lat" type="button" aria-pressed="false">Lateral view</button></div>
-  <div class="carow"><button id="caCamB" class="maddr" type="button">Take photo</button><button id="caFileB" class="ghost" type="button">Choose image</button><button id="caClr" class="ghost pgclr" type="button" hidden>Remove image</button>
+  <div id="caViews" class="v3bar cavws" role="group" aria-label="View"><button class="v3b cavb on" data-v="ap" type="button" aria-pressed="true" aria-label="AP view"><svg class="cavic" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 6.5c-3-2.3-9.6-1.4-10.6 4-.6 3.4.3 6.6 1.7 8.7 1.2 1.8 2.6 3.4 4.6 4.1 1.7.6 3.3.4 4.3-.7 1 1.1 2.6 1.3 4.3.7 2-.7 3.4-2.3 4.6-4.1 1.4-2.1 2.3-5.3 1.7-8.7-1-5.4-7.6-6.3-10.6-4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M16 6.5v16.1M10.2 10.6c1.4.8 2 2.4 1.4 4.1M21.8 10.6c-1.4.8-2 2.4-1.4 4.1M8.4 16.6c1.3-.2 2.6.5 3 1.8M23.6 16.6c-1.3-.2-2.6.5-3 1.8M14.6 23.6l-.4 3.6M17.4 23.6l.4 3.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>AP</span></button><button class="v3b cavb" data-v="lat" type="button" aria-pressed="false" aria-label="Lateral view"><svg class="cavic" viewBox="0 0 32 32" aria-hidden="true"><path d="M5.2 17.2c-1.3-5.2 2.2-10.2 8.2-11.2 5.3-.9 10.8 1.4 12.3 6.3.8 2.9-.2 5.3-2.4 6.9-1.7 1.2-3.9 1.5-6.1 1.4-1.9-.1-3.6.4-5 1.6-1.8 1.5-5.6 1.1-7-1.4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M19.4 21.4c2.3.3 4.7-.3 5.6-2.2.6 2.2-.8 4.2-3 4.7-1.4.4-2.6-.2-2.6-2.5zM17.6 21.6l.9 5.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M11.6 9.4c1.1 1.4 1.1 3.3 0 4.7M17 8.2c1.1 1.6 1.3 3.6.5 5.4M8 15.8c1.4-.3 2.8.3 3.6 1.6M21.6 11.2c-.3 1.6.4 3 1.8 3.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>LL</span></button></div>
+  <div class="carow"><button id="caCamB" class="maddr caib" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h3l1.6-2.5h6.8L17 8.5h3v10.5H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.4" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Take photo</span></button><button id="caFileB" class="ghost caib" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5V4.5M7.5 9L12 4.5 16.5 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 14.5v5h15v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Upload image</span></button><button id="caClr" class="ghost pgclr" type="button" hidden>Remove image</button>
     <input id="caCam" type="file" accept="image/*" capture="environment" hidden><input id="caFile" type="file" accept="image/*" hidden></div>
   <div id="caTools" class="catools" role="group" aria-label="Measurement"><button class="catb" data-k="cat" type="button" disabled><i style="background:#c9a3e8"></i>Catheter</button><button class="catb" data-k="mld" type="button" disabled><i style="background:#ff7b7b"></i>Narrowest</button><button class="catb" data-k="ica" type="button" disabled><i style="background:#4fd1bc"></i>Normal ICA</button><button class="catb" data-k="cca" type="button" disabled><i style="background:#7fb0e8"></i>CCA</button><button class="catb" data-k="len" type="button" disabled><i style="background:#e6b450"></i>Lesion length</button><button id="caAutoB" class="catb caauto" type="button" disabled>Find automatically</button></div>
   <p id="caHint" class="dnote cahint" role="status"></p>
@@ -5344,11 +5347,11 @@ var CAST=[
  {n:"Medtronic Neuroguard IEP",s:"Neuroguard IEP ordering information",ln:"Hourglass stent: the first range is the CCA, the second the distal ICA.",rows:[
   {d:"8/6/7",p:[6,7],q:[5,6],L:[30,40]},{d:"9/7/8",p:[7,8],q:[6,7],L:[30,40]}]}];
 var CA={view:"ap",tool:null,cross:true,occ:false,cath:null,v:{ap:null,lat:null}},CATOOLS=[
-  {k:"cat",t:"Catheter",c:"#c9a3e8",h:"Drag a line straight across the guide catheter, starting and ending just outside its edges. Use a frame where the catheter is clearly visible."},
-  {k:"mld",t:"Narrowest",c:"#ff7b7b",h:"Drag a line across the narrowest part of the stenosis, from outside one wall to outside the other."},
-  {k:"ica",t:"Normal ICA",c:"#4fd1bc",h:"Drag a line across the normal internal carotid artery beyond the stenosis, where the walls run parallel (NASCET)."},
-  {k:"cca",t:"CCA",c:"#7fb0e8",h:"Drag a line across the common carotid artery below the bifurcation, where it is normal."},
-  {k:"len",t:"Lesion length",c:"#e6b450",h:"Drag a line from the start to the end of the diseased segment."}];
+  {k:"cat",t:"Catheter",c:"#c9a3e8",h:"Tap on the guide catheter, just below its tip. If it sits inside dense contrast, drag a line across it instead."},
+  {k:"mld",t:"Narrowest",c:"#ff7b7b",h:"Tap on the narrowest part of the stenosis (or drag a line across it)."},
+  {k:"ica",t:"Normal ICA",c:"#4fd1bc",h:"Tap on the normal ICA beyond the stenosis, where the walls run parallel (or drag a line across it)."},
+  {k:"cca",t:"CCA",c:"#7fb0e8",h:"Tap on the distal CCA, the straight part just below the bulb (or drag a line across it)."},
+  {k:"len",t:"Lesion length",c:"#e6b450",h:"Tap the start, then the end of the diseased segment (or drag from start to end)."}];
 // Brightness along a line, averaged over a 5-pixel band across it. L: luminance array (0–255), w×h.
 function caProfile(L,w,h,x0,y0,x1,y1){var dx=x1-x0,dy=y1-y0,len=Math.sqrt(dx*dx+dy*dy),n=Math.max(16,Math.min(2000,Math.ceil(len)+1)),ux=dx/(len||1),uy=dy/(len||1),out=[],i,k,
     at=function(x,y){x=Math.max(0,Math.min(w-1.001,x));y=Math.max(0,Math.min(h-1.001,y));var xi=Math.floor(x),yi=Math.floor(y),fx=x-xi,fy=y-yi,o=yi*w+xi;
@@ -5402,7 +5405,8 @@ function caMeasure(V,k,x0,y0,x1,y1,opt){opt=opt||{};var len=Math.sqrt((x1-x0)*(x
   if(k==="len"){m.px=len;m.ok=true;m.a=0;m.b=1;return m}
   var pr=caProfile(V.L,V.w,V.h,x0,y0,x1,y1),e=caEdges(pr.p,k==="cat",k==="cca"),n=pr.p.length;
   if(e.ok){m.a=e.a/(n-1);m.b=e.b/(n-1);m.ok=true}else{m.a=0;m.b=1;m.ok=false}
-  m.px=(m.b-m.a)*len;if(k==="cat"){
+  m.px=(m.b-m.a)*len;if(k==="cat"&&opt.quick){var cq=caCatEdges(pr.p);if(cq.ok&&(cq.b-cq.a)*len/(n-1)>=5){m.ok=true;m.a=cq.a/(n-1);m.b=cq.b/(n-1);m.px=(m.b-m.a)*len}else m.ok=false;return m}
+  if(k==="cat"){
     // a catheter inside a contrast-filled vessel (ring + vessel model) when that fits clearly; otherwise its two sharpest edges
     var e2=caEdges(pr.p);if(!e2.ok)e2=e;var cf=e2.ok?caCathFit(caOD(pr.p,e2,len)):null;
     if(cf&&cf.kind==="inside"&&cf.wf<1&&cf.snr>4){m.fit=cf;m.ok=true;m.px=2*cf.ro;m.a=(cf.c-cf.ro)/len;m.b=(cf.c+cf.ro)/len;return m}
@@ -5666,6 +5670,7 @@ function caDraw(live){var cv=$("caCv"),V=caView(),dpr=window.devicePixelRatio||1
     c.font="600 13px system-ui,sans-serif";var tw=c.measureText(T.t+" "+v).width,hit=function(){return placed.some(function(q){return tx<q[0]+q[2]+6&&tx+tw+6>q[0]&&ty-13<q[1]+20&&ty+7>q[1]-13})},g=0;
     tx=Math.max(4,Math.min(W-tw-8,tx));while(hit()&&g<12){ty+=20;g++;if(ty>H-6){ty=14;tx=Math.max(4,tx-tw-20)}}placed.push([tx,ty,tw]);
     c.fillStyle="rgba(0,0,0,.65)";c.fillRect(tx-3,ty-13,tw+6,18);c.fillStyle=T.c;c.fillText(T.t+" "+v,tx,ty)});
+  if(CA.lenStart&&CA.lenStart.v===CA.view){var ls=P(CA.lenStart.x,CA.lenStart.y);c.fillStyle="#e6b450";c.beginPath();c.arc(ls[0],ls[1],6,0,6.3);c.fill();c.strokeStyle="#000";c.lineWidth=1.5;c.stroke()}
   if(live){var a=P(live[0],live[1]),b=P(live[2],live[3]),T=CATOOLS.filter(function(t){return t.k===CA.tool})[0];c.strokeStyle=T?T.c:"#fff";c.lineWidth=2;c.setLineDash([6,4]);c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();c.setLineDash([])}}
 function caLoad(file){if(!file)return;var url=(window.URL||window.webkitURL).createObjectURL(file),img=new Image(),key=CA.view;
   img.onload=function(){var k=Math.min(1,2400/Math.max(img.naturalWidth,img.naturalHeight)),w=Math.max(1,Math.round(img.naturalWidth*k)),h=Math.max(1,Math.round(img.naturalHeight*k)),cv=document.createElement("canvas"),c,d,L,i;
@@ -5673,11 +5678,55 @@ function caLoad(file){if(!file)return;var url=(window.URL||window.webkitURL).cre
     L=new Uint8ClampedArray(w*h);for(i=0;i<w*h;i++)L[i]=(d[i*4]*299+d[i*4+1]*587+d[i*4+2]*114)/1000;
     CA.v[key]={cv:cv,L:L,w:w,h:h,m:{}};caFitView(CA.v[key]);CA.tool=null;caRender();if(CA.view===key)setTimeout(function(){$("caAutoB").click()},60)};
   img.onerror=function(){(window.URL||window.webkitURL).revokeObjectURL(url);$("caMsg").textContent="This image could not be opened. Try a JPG or PNG photo or screenshot.";$("caMsg").hidden=false};img.src=url}
+// ---- Tap-guided measuring: tap roughly on the structure; the app finds the exact line nearby ----
+// 1. At the tap, lines at 18 angles: the vessel (or catheter) is narrowest across its axis, which gives its direction.
+// 2. Positions along the axis within a small radius are measured square to it (±10°), and one is chosen:
+//    narrowest lumen = the smallest (odd low profiles dropped), the others = the typical (median) width.
+// Every candidate band must contain the point it was measured from, so a neighbouring vessel cannot be picked.
+function caTapAt(V,key,x,y,hl,ang){var nx=Math.cos(ang),ny=Math.sin(ang),m=null,cx=x,cy=y;
+  for(var it=0;it<3;it++){m=caMeasure(V,key,cx-nx*hl,cy-ny*hl,cx+nx*hl,cy+ny*hl,{quick:true});if(!m.ok)return null;
+    // the point measured from must lie inside the band (with a little margin)
+    var t0=0.5,a=m.a,b=m.b,mg=Math.max(2,(b-a)*m.len*0.15)/m.len;if(it===0&&(t0<a-mg||t0>b+mg))return null;
+    var tc=(a+b)/2*2-1;cx+=nx*hl*tc;cy+=ny*hl*tc;var nh=Math.max(14,m.px*0.85+10);if(Math.abs(tc)<0.03&&Math.abs(nh-hl)<2)break;hl=nh}
+  m.ang=ang;return m}
+// Direction across the structure at a point, from the image gradients around it (structure tensor, about 2× the vessel size).
+function caDir(V,x,y,rad){var L=V.L,w=V.w,h=V.h,jxx=0,jxy=0,jyy=0,st=Math.max(1,Math.round(rad/12));
+  for(var yy=Math.round(y-rad);yy<=y+rad;yy+=st)for(var xx=Math.round(x-rad);xx<=x+rad;xx+=st){if(xx<2||yy<2||xx>=w-2||yy>=h-2)continue;var d2=(xx-x)*(xx-x)+(yy-y)*(yy-y);if(d2>rad*rad)continue;
+    var gx=(L[yy*w+xx+2]-L[yy*w+xx-2])/4,gy=(L[(yy+2)*w+xx]-L[(yy-2)*w+xx])/4,wt=Math.exp(-d2/(rad*rad));jxx+=wt*gx*gx;jxy+=wt*gx*gy;jyy+=wt*gy*gy}
+  return 0.5*Math.atan2(2*jxy,jxx-jyy)}
+function caTapMeasure(V,key,x,y){var sc=V.s||1,R=Math.max(8,20/sc),best=null,i,hl0=Math.max(40,90/sc);
+  // the catheter: short lines first, so the band found is the catheter itself (also inside dense contrast, where it looks lighter)
+  var lighter=function(px,py,nx,ny,hl){var pr=caProfile(V.L,V.w,V.h,px-nx*hl,py-ny*hl,px+nx*hl,py+ny*hl).p,n=pr.length,e0=Math.max(2,Math.round(n*0.15)),em=0,mm2=0,mc=0,q;for(q=0;q<e0;q++)em+=pr[q]+pr[n-1-q];em/=2*e0;for(q=Math.round(n*0.3);q<Math.round(n*0.7);q++){mm2+=pr[q];mc++}return mm2/(mc||1)>em+8},
+    catAt=function(px,py,ang){var nx=Math.cos(ang),ny=Math.sin(ang),longM=null,hl,j,m;
+      for(j=0,hl=Math.max(30,60/sc);j<3&&!longM;j++,hl*=1.5){m=caMeasure(V,"cat",px-nx*hl,py-ny*hl,px+nx*hl,py+ny*hl,{quick:true});if(m.ok&&m.a>0.04&&m.b<0.96&&0.5>m.a-0.08&&0.5<m.b+0.08)longM=m}
+      var hls=[10,14,19,26,35,47];for(j=0;j<hls.length;j++){hl=hls[j];if(!lighter(px,py,nx,ny,hl))continue;m=caMeasure(V,"cat",px-nx*hl,py-ny*hl,px+nx*hl,py+ny*hl,{quick:true});
+        if(m.ok&&m.a>0.06&&m.b<0.94&&m.px>=5&&0.5>m.a-0.1&&0.5<m.b+0.1&&(!longM||m.px<0.75*longM.px)){m.ang=ang;return m}}
+      // a catheter is never most of the vessel: if the band found is the vessel itself, look for the catheter inside it
+      if(longM){var ves=caTapAt(V,"cca",px,py,Math.max(40,90/sc),ang);if(ves&&longM.px>0.6*ves.px&&(lighter(px,py,nx,ny,Math.min(19,ves.px/3))||lighter(px,py,nx,ny,Math.min(12,ves.px/4)))){var inner=null;
+        for(j=0;j<hls.length;j++){hl=hls[j];if(2*hl>ves.px*0.9)break;m=caMeasure(V,"cat",px-nx*hl,py-ny*hl,px+nx*hl,py+ny*hl,{quick:true});
+          if(m.ok&&m.px>=5&&m.px<0.6*ves.px&&m.a>0.04&&m.b<0.96&&0.5>m.a-0.1&&0.5<m.b+0.1){inner=m;break}}
+        if(!inner)return null;longM=inner}longM.ang=ang}return longM},
+    meas=function(px,py,ang){return key==="cat"?catAt(px,py,ang):caTapAt(V,key,px,py,best?Math.max(14,best.px*0.85+10):hl0,ang)};
+  // direction from the image pattern, refined by the narrowest crossing within ±20°
+  var g=caDir(V,x,y,Math.max(12,40/sc));if(key==="cat")best=meas(x,y,g);else for(i=-3;i<=3;i++){var z=meas(x,y,g+i*0.12);if(z&&(!best||z.px<best.px))best=z}
+  if(!best)for(i=0;i<18;i++){var z2=meas(x,y,i*Math.PI/18);if(z2&&(!best||z2.px<best.px))best=z2}if(!best)return null;
+  var ang=best.ang,ax=-Math.sin(ang),ay=Math.cos(ang),cs=[],span=key==="cat"?R*0.6:R;
+  for(var t=-span;t<=span+1e-9;t+=Math.max(2,span/6)){var bz=null;(key==="cat"?[0]:[-0.12,0,0.12]).forEach(function(da){var z=meas(x+ax*t,y+ay*t,ang+da);if(z&&(!bz||z.px<bz.px))bz=z});if(bz)cs.push(bz)}
+  // the catheter: keep the positions that found the same thing as at the tap (catheter, not the vessel around it)
+  if(key==="cat")cs=cs.filter(function(z){return Math.abs(z.px-best.px)<=0.3*best.px});
+  if(!cs.length)cs=[best];var v=cs.map(function(z){return z.px}).sort(function(a,b){return a-b}),med=v[Math.floor(v.length/2)],pick;
+  if(key==="mld"){var ok=cs.filter(function(z){return z.px>=0.6*med}).sort(function(a,b){return a.px-b.px});
+    // the two smallest are averaged (a single low profile is often an artefact)
+    var full=(ok.length?ok.slice(0,2):[best]).map(function(z){var f=caMeasure(V,"mld",z.x0,z.y0,z.x1,z.y1,{ref:V.m.ica});return f.ok?f:z});
+    pick=full[0];if(full.length>1){var v2=(full[0].px+full[1].px)/2,mid=(pick.a+pick.b)/2,h2=v2/2/(pick.len||1);pick.px=v2;pick.a=mid-h2;pick.b=mid+h2}pick.tap=true;return pick}
+  else pick=cs.slice().sort(function(a,b){return Math.abs(a.px-med)-Math.abs(b.px-med)})[0];
+  if(key==="cat"){var vm=V.m.cca||V.m.ica;if(vm&&vm.px&&pick.px>0.6*vm.px)return {wide:true};pick.tap=true;return pick}
+  var fm=caMeasure(V,key,pick.x0,pick.y0,pick.x1,pick.y1,{ref:V.m.ica});if(!fm.ok)fm=pick;fm.tap=true;return fm}
 // Dragging an end of a drawn line moves just that end; the line is then taken exactly as placed (no snapping).
 function caHandleAt(V,sx,sy,tol){var best=null,bd=tol;CATOOLS.forEach(function(T){var m=V.m[T.k];if(!m)return;[["a",m.a],["b",m.b]].forEach(function(h){var x=V.ox+(m.x0+(m.x1-m.x0)*h[1])*V.s,y=V.oy+(m.y0+(m.y1-m.y0)*h[1])*V.s,d=Math.hypot(x-sx,y-sy);if(d<bd){bd=d;best={k:T.k,end:h[0]}}})});return best}
 function caHandleSet(V,k,end,ix,iy){var m=V.m[k];if(!m)return;var ax=m.x0+(m.x1-m.x0)*m.a,ay=m.y0+(m.y1-m.y0)*m.a,bx=m.x0+(m.x1-m.x0)*m.b,by=m.y0+(m.y1-m.y0)*m.b;
   if(end==="a"){ax=ix;ay=iy}else{bx=ix;by=iy}var len=Math.hypot(bx-ax,by-ay);V.m[k]={x0:ax,y0:ay,x1:bx,y1:by,len:len,a:0,b:1,px:len,ok:true,manual:true}}
-function caTool(k){CA.tool=CA.tool===k?null:k;caRender()}
+function caTool(k){CA.tool=CA.tool===k?null:k;CA.lenStart=null;caRender()}
 // After a width or length is drawn, the next tool not yet used in this view is chosen.
 function caNext(){var V=caView();if(!V)return;for(var i=0;i<CATOOLS.length;i++)if(!V.m[CATOOLS[i].k]){CA.tool=CATOOLS[i].k;return}CA.tool=null}
 function caRender(){var V=caView(),od=caOd(),T=CATOOLS.filter(function(t){return t.k===CA.tool})[0];
@@ -5713,19 +5762,27 @@ function caResults(){var od=caOd(),a=caRes(CA.v.ap,od),b=caRes(CA.v.lat,od),o=ca
   if(none.length)box.appendChild(el("p","dnote","No size fits: "+none.join(", ")+"."))}
 function caOpen(){if(!CA||!CA.v){setTimeout(caOpen,0);return}
   [CA.v.ap,CA.v.lat].forEach(function(V){if(V&&!V.s)caFitView(V)});caRender()}
-(function(){var cv=$("caCv");if(!cv)return;var pts={},n=0,draw=null,pan=null,pin=null,drag=null,
+(function(){var cv=$("caCv");if(!cv)return;var pts={},n=0,draw=null,pan=null,pin=null,drag=null,tap0=null,
     xy=function(e){var r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]},img=function(V,p){return [(p[0]-V.ox)/V.s,(p[1]-V.oy)/V.s]};
   cv.addEventListener("pointerdown",function(e){var V=caView();if(!V)return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}pts[e.pointerId]=xy(e);n=Object.keys(pts).length;
     if(n===1){var hd=caHandleAt(V,pts[e.pointerId][0],pts[e.pointerId][1],e.pointerType==="mouse"?12:22);if(hd){drag=hd;return}
-      if(CA.tool){var p=img(V,pts[e.pointerId]);draw=[p[0],p[1],p[0],p[1]]}else pan={p:pts[e.pointerId],ox:V.ox,oy:V.oy}}
+      if(CA.tool){var p=img(V,pts[e.pointerId]);draw=[p[0],p[1],p[0],p[1]];tap0={x:pts[e.pointerId][0],y:pts[e.pointerId][1],moved:0}}else pan={p:pts[e.pointerId],ox:V.ox,oy:V.oy}}
     else if(n===2){draw=null;pan=null;drag=null;var k=Object.keys(pts),a=pts[k[0]],b=pts[k[1]];pin={d:Math.max(1,Math.hypot(a[0]-b[0],a[1]-b[1])),m:[(a[0]+b[0])/2,(a[1]+b[1])/2],s:V.s,ox:V.ox,oy:V.oy};caDraw()}});
   cv.addEventListener("pointermove",function(e){var V=caView();if(!V||!pts[e.pointerId])return;pts[e.pointerId]=xy(e);
     if(pin&&Object.keys(pts).length>=2){var k=Object.keys(pts),a=pts[k[0]],b=pts[k[1]],d=Math.hypot(a[0]-b[0],a[1]-b[1]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2],s=Math.max(0.05,Math.min(40,pin.s*d/pin.d)),ix=(pin.m[0]-pin.ox)/pin.s,iy=(pin.m[1]-pin.oy)/pin.s;
       V.s=s;V.ox=m[0]-ix*s;V.oy=m[1]-iy*s;caDraw()}
     else if(drag){var pd=img(V,pts[e.pointerId]);caHandleSet(V,drag.k,drag.end,pd[0],pd[1]);caDraw()}
-    else if(draw){var p=img(V,pts[e.pointerId]);draw[2]=p[0];draw[3]=p[1];caDraw(draw)}
+    else if(draw){var p=img(V,pts[e.pointerId]);draw[2]=p[0];draw[3]=p[1];if(tap0)tap0.moved=Math.max(tap0.moved,Math.hypot(pts[e.pointerId][0]-tap0.x,pts[e.pointerId][1]-tap0.y));if(!tap0||tap0.moved>=8)caDraw(draw)}
     else if(pan){V.ox=pan.ox+pts[e.pointerId][0]-pan.p[0];V.oy=pan.oy+pts[e.pointerId][1]-pan.p[1];caDraw()}});
   var up=function(e){var V=caView();if(!pts[e.pointerId])return;delete pts[e.pointerId];
+    // a tap (no real movement): find the measurement near the tapped point; lesion length takes two taps
+    if(draw&&V&&CA.tool&&tap0&&tap0.moved<8){var tx=draw[0],ty=draw[1],tk=CA.tool;
+      if(tk==="len"){if(!CA.lenStart||CA.lenStart.v!==CA.view){CA.lenStart={v:CA.view,x:tx,y:ty};draw=null;tap0=null;caRender();$("caHint").textContent="Now tap the end of the diseased segment.";return}
+        V.m.len=caMeasure(V,"len",CA.lenStart.x,CA.lenStart.y,tx,ty);CA.lenStart=null;caNext()}
+      else{$("caHint").textContent="Measuring…";var tm=caTapMeasure(V,tk,tx,ty);if(tm&&tm.wide){draw=null;tap0=null;caRender();$("caHint").textContent="That looks like the vessel, not the catheter. If the catheter sits inside dense contrast, drag a line across it from one outer edge to the other.";return}if(tm){V.m[tk]=tm;if(tk==="ica"&&V.m.mld&&!V.m.mld.manual)caRefit(V.m.mld,V.m.ica);caNext()}
+        else{draw=null;tap0=null;caRender();$("caHint").textContent="Nothing to measure was found there. Tap closer to the middle of the vessel, or drag a line across it.";return}}
+      draw=null;tap0=null;caRender();return}
+    tap0=null;
     if(draw&&V&&CA.tool){var dl=Math.hypot(draw[2]-draw[0],draw[3]-draw[1])*V.s;if(dl>=8){V.m[CA.tool]=caMeasure(V,CA.tool,draw[0],draw[1],draw[2],draw[3],{ref:V.m.ica});if(CA.tool==="ica"&&V.m.mld)caRefit(V.m.mld,V.m.ica);caNext()}}
     if(drag&&V&&V.m.ica&&drag.k==="ica"&&V.m.mld&&!V.m.mld.manual)caRefit(V.m.mld,V.m.ica);drag=null;draw=null;if(Object.keys(pts).length<2)pin=null;if(!Object.keys(pts).length)pan=null;caRender()};
   cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
