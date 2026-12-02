@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="3ac9453d70ab">
+<meta name="ns-version" content="4248426011d9">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -382,7 +382,7 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
 .catb.caauto{border-style:dashed;color:var(--accent)}.catb i{width:10px;height:10px;border-radius:50%;flex:none}.catb.on{border-color:var(--accent);background:var(--accent);color:var(--surface)}.catb.done:not(.on){border-color:var(--ok)}.catb:disabled{opacity:.45;cursor:default}
 .cahint{min-height:1.4em;margin:2px 0 8px}.cavp{position:relative;width:100%;height:min(62vh,560px);background:#000;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 #caCv{display:block;width:100%;height:100%;touch-action:none;cursor:url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%2725%27%20height=%2725%27%3E%3Cpath%20d=%27M12.5%201v8M12.5%2016v8M1%2012.5h8M16%2012.5h8%27%20stroke=%27%23000%27%20stroke-opacity=%27.55%27%20stroke-width=%273%27/%3E%3Cpath%20d=%27M12.5%201v8M12.5%2016v8M1%2012.5h8M16%2012.5h8%27%20stroke=%27%23fff%27%20stroke-width=%271%27/%3E%3Ccircle%20cx=%2712.5%27%20cy=%2712.5%27%20r=%271.6%27%20fill=%27%23ff2a2a%27%20stroke=%27%23000%27%20stroke-opacity=%27.5%27%20stroke-width=%27.6%27/%3E%3C/svg%3E") 12 12,crosshair}.caempty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;color:var(--muted);pointer-events:none}
-.castick{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0 2px;margin:0 -2px}.castick .catools{margin:0}.castick .cahint{margin:2px 0 4px}
+.castick{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0 2px;margin:0 -2px}.castick .catools{margin:0}.castick .cahint{margin:2px 0 4px}.cahint:empty{display:none}
 .catop{position:absolute;right:8px;top:8px;display:flex;gap:6px;z-index:1}.caundo{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:rgba(13,17,23,.8);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer;z-index:1}.caundo[hidden]{display:none}.caundo.cawipe{padding:0 12px;color:#ff8a73}#caUndo{padding:0 11px}.caundo .ic{width:18px;height:18px}
 .cazm{position:absolute;right:8px;bottom:8px;display:flex;gap:6px}.cazm button{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:rgba(13,17,23,.8);color:var(--ink);font:inherit;font-size:16px;cursor:pointer}
 .nsc-mild{--nsc:#3fb56b;--nscbg:rgba(63,181,107,.14)}.nsc-mod{--nsc:#e0a526;--nscbg:rgba(224,165,38,.15)}.nsc-sev{--nsc:#f0623f;--nscbg:rgba(240,98,63,.15)}.nsc-occ{--nsc:#c2185b;--nscbg:rgba(194,24,91,.16)}
@@ -5491,6 +5491,7 @@ function caPick(id){CA.cath=id;var d=id&&id!=="fr"?dev(id):null;$("caQ").value=d
   if(id==="fr")setTimeout(function(){try{$("caFr").focus()}catch(e){}},0);else try{$("caQ").blur()}catch(e){}caRender()}
 // ---- Canvas: pan and pinch to zoom; with a tool chosen, one finger (or the mouse) draws the line ----
 function caView(){return CA.v[CA.view]}
+function caZoomMid(V,f){var cv=$("caCv"),W=cv.clientWidth/2,H=cv.clientHeight/2;if(!V||!W)return;var s=V.s*f;V.ox=W-(W-V.ox)*s/V.s;V.oy=H-(H-V.oy)*s/V.s;V.s=s}
 function caFitView(V){var cv=$("caCv"),W=cv.clientWidth,H=cv.clientHeight;if(!V||!W)return;V.s=Math.min(W/V.w,H/V.h);V.ox=(W-V.w*V.s)/2;V.oy=(H-V.h*V.s)/2}
 function caDraw(live){var cv=$("caCv"),V=caView(),dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight,c;if(!cv.getContext)return;c=cv.getContext("2d");if(!c)return;
   if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
@@ -5512,7 +5513,7 @@ function caLoad(file){if(!file)return;var url=(window.URL||window.webkitURL).cre
   img.onload=function(){var k=Math.min(1,2400/Math.max(img.naturalWidth,img.naturalHeight)),w=Math.max(1,Math.round(img.naturalWidth*k)),h=Math.max(1,Math.round(img.naturalHeight*k)),cv=document.createElement("canvas"),c,d,L,i;
     cv.width=w;cv.height=h;c=cv.getContext("2d");c.drawImage(img,0,0,w,h);try{d=c.getImageData(0,0,w,h).data}catch(e){d=null}(window.URL||window.webkitURL).revokeObjectURL(url);if(!d)return;
     L=new Uint8ClampedArray(w*h);for(i=0;i<w*h;i++)L[i]=(d[i*4]*299+d[i*4+1]*587+d[i*4+2]*114)/1000;
-    var old=CA.v[key];CA.v[key]={cv:cv,L:L,w:w,h:h,m:old&&!old.cv&&old.w===w&&old.h===h?old.m:{}};caFitView(CA.v[key]);CA.hist[key]=[];CA.tool=null;if(CA.view===key)caNext();caRender()};
+    var old=CA.v[key];CA.v[key]={cv:cv,L:L,w:w,h:h,m:old&&!old.cv&&old.w===w&&old.h===h?old.m:{}};caFitView(CA.v[key]);caZoomMid(CA.v[key],2);CA.hist[key]=[];CA.tool=null;if(CA.view===key)caNext();caRender()};
   img.onerror=function(){(window.URL||window.webkitURL).revokeObjectURL(url);$("caMsg").textContent="This image could not be opened. Try a JPG or PNG photo or screenshot.";$("caMsg").hidden=false};img.src=url}
 // ---- Tap-guided measuring: tap roughly on the structure; the app finds the exact line nearby ----
 // 1. At the tap, lines at 18 angles: the vessel (or catheter) is narrowest across its axis, which gives its direction.
@@ -5574,7 +5575,7 @@ function caStickTop(){var hd=document.querySelector(".head"),st=$("caStick");if(
 function caRender(){caStickTop();var V=caView(),od=caOd(),T=CATOOLS.filter(function(t){return t.k===CA.tool})[0];
   [].forEach.call(document.querySelectorAll("#caTools .catb"),function(b){var k=b.getAttribute("data-k"),on=k===CA.tool;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");b.classList.toggle("done",!!(V&&V.m[k]));var off=(k==="ica"||k==="mld")&&CA.occ;b.classList.toggle("off",off);b.setAttribute("aria-disabled",off?"true":"false");b.disabled=!(V&&V.cv)||off});
   [].forEach.call(document.querySelectorAll("#caViews .v3b"),function(b){var k=b.getAttribute("data-v"),on=k===CA.view;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");b.classList.toggle("has",!!CA.v[k])});
-  $("caHint").textContent=V&&!V.cv?"Measurements from a saved entry. Upload the same image of the "+(CA.view==="ap"?"AP":"lateral")+" view to see and change the lines.":!V?"":T?T.h:"All measured. Drag the end of a line to adjust it, or choose a measurement and tap again. Pan with one finger and pinch to zoom.";
+  $("caHint").textContent=V&&!V.cv?"Measurements from a saved entry. Upload the same image of the "+(CA.view==="ap"?"AP":"lateral")+" view to see and change the lines.":"";
   $("caZoom").hidden=$("caClr").hidden=!V;$("caUndo").hidden=!(V&&V.cv&&CA.hist[CA.view]&&CA.hist[CA.view].length);$("caWipe").hidden=!(V&&V.cv&&(Object.keys(V.m).length||CA.lenStart));$("caFr").hidden=CA.cath!=="fr";var sl=$("caSel"),od=caOd();sl.hidden=!CA.cath;sl.textContent=CA.cath==="fr"?(od?"Outer diameter "+od.toFixed(2)+" mm ("+$("caFr").value.replace(",",".")+"F ÷ 3) sets the scale.":"Enter the French size of the catheter."):od?"Outer diameter "+od.toFixed(2)+" mm sets the scale.":"";caDraw();caResults()}
 function caResults(){var od=caOd(),a=caRes(CA.v.ap,od),b=caRes(CA.v.lat,od),o=caBoth(a,b),box=$("caOut"),ul,f,i;box.innerHTML="";
   // nothing to show until something has been measured in either view
@@ -5646,20 +5647,29 @@ function caPages(){if(!caAny())return null;var C=RC,W=920,H=1301,P=44,BOT=70,pag
     '<line x1="'+P+'" y1="'+(H-46)+'" x2="'+(W-P)+'" y2="'+(H-46)+'" stroke="'+C.line+'"/><text x="'+P+'" y="'+(H-28)+'" font-size="11" fill="'+C.muted+'">NeuroStack · estimate only · not for clinical decisions · does not replace the manufacturer’s Instructions for Use</text><text x="'+(W-P)+'" y="'+(H-28)+'" font-size="11" fill="'+C.muted+'" text-anchor="end">Page '+(i+1)+' of '+pages.length+'</text><text x="'+P+'" y="'+(H-12)+'" font-size="10" fill="'+C.muted+'">© 2026 NeuroStack. All rights reserved. The code, design and calculations may not be copied, modified or redistributed without permission.</text></svg>'})}
 function caOpen(){if(!CA||!CA.v){setTimeout(caOpen,0);return}
   [CA.v.ap,CA.v.lat].forEach(function(V){if(V&&!V.s)caFitView(V)});caRender()}
-(function(){var cv=$("caCv");if(!cv)return;var pts={},n=0,draw=null,pan=null,pin=null,drag=null,tap0=null,
+(function(){var cv=$("caCv");if(!cv)return;var pts={},n=0,draw=null,pan=null,pin=null,drag=null,tap0=null,scr=null,fling=0,
     xy=function(e){var r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]},img=function(V,p){return [(p[0]-V.ox)/V.s,(p[1]-V.oy)/V.s]};
   cv.addEventListener("pointerdown",function(e){var V=caView();if(!V||!V.cv)return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}pts[e.pointerId]=xy(e);n=Object.keys(pts).length;
     if(n===1){var hd=caHandleAt(V,pts[e.pointerId][0],pts[e.pointerId][1],e.pointerType==="mouse"?12:22);if(hd){caPush();drag=hd;return}
+      cancelAnimationFrame(fling);
+      // On a touch screen one finger scrolls the page; only a quick, still touch counts as a tap. Two fingers move and zoom the image.
+      if(e.pointerType==="touch"){var pt=img(V,pts[e.pointerId]);draw=CA.tool?[pt[0],pt[1],pt[0],pt[1]]:null;tap0={x:pts[e.pointerId][0],y:pts[e.pointerId][1],moved:0,t:Date.now(),touch:true};scr={y:e.clientY,x:e.clientX,on:false,v:0,t:Date.now()};return}
       if(CA.tool){var p=img(V,pts[e.pointerId]);draw=[p[0],p[1],p[0],p[1]];tap0={x:pts[e.pointerId][0],y:pts[e.pointerId][1],moved:0}}else pan={p:pts[e.pointerId],ox:V.ox,oy:V.oy}}
-    else if(n===2){draw=null;pan=null;drag=null;var k=Object.keys(pts),a=pts[k[0]],b=pts[k[1]];pin={d:Math.max(1,Math.hypot(a[0]-b[0],a[1]-b[1])),m:[(a[0]+b[0])/2,(a[1]+b[1])/2],s:V.s,ox:V.ox,oy:V.oy};caDraw()}});
+    else if(n===2){draw=null;pan=null;drag=null;scr=null;tap0=null;var k=Object.keys(pts),a=pts[k[0]],b=pts[k[1]];pin={d:Math.max(1,Math.hypot(a[0]-b[0],a[1]-b[1])),m:[(a[0]+b[0])/2,(a[1]+b[1])/2],s:V.s,ox:V.ox,oy:V.oy};caDraw()}});
   cv.addEventListener("pointermove",function(e){var V=caView();if(!V||!pts[e.pointerId])return;pts[e.pointerId]=xy(e);
     if(pin&&Object.keys(pts).length>=2){var k=Object.keys(pts),a=pts[k[0]],b=pts[k[1]],d=Math.hypot(a[0]-b[0],a[1]-b[1]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2],s=Math.max(0.05,Math.min(40,pin.s*d/pin.d)),ix=(pin.m[0]-pin.ox)/pin.s,iy=(pin.m[1]-pin.oy)/pin.s;
       V.s=s;V.ox=m[0]-ix*s;V.oy=m[1]-iy*s;caDraw()}
     else if(drag){var pd=img(V,pts[e.pointerId]);caHandleSet(V,drag.k,drag.end,pd[0],pd[1]);caDraw()}
+    else if(scr){var dx=e.clientX-scr.x,dy=e.clientY-scr.y,now=Date.now();if(!scr.on&&Math.hypot(e.clientX-tap0.x-cv.getBoundingClientRect().left,e.clientY-tap0.y-cv.getBoundingClientRect().top)>=8){scr.on=true;draw=null}
+      if(scr.on){window.scrollBy(0,-dy);scr.v=-dy/Math.max(1,now-scr.t);scr.t=now;tap0.moved=99}scr.x=e.clientX;scr.y=e.clientY}
     else if(draw){var p=img(V,pts[e.pointerId]);draw[2]=p[0];draw[3]=p[1];if(tap0)tap0.moved=Math.max(tap0.moved,Math.hypot(pts[e.pointerId][0]-tap0.x,pts[e.pointerId][1]-tap0.y));if(!tap0||tap0.moved>=8)caDraw(draw)}
     else if(pan){V.ox=pan.ox+pts[e.pointerId][0]-pan.p[0];V.oy=pan.oy+pts[e.pointerId][1]-pan.p[1];caDraw()}});
   var up=function(e){var V=caView();if(!pts[e.pointerId])return;delete pts[e.pointerId];
     // a tap (no real movement): find the measurement near the tapped point; lesion length takes two taps
+    if(scr){var sc=scr;scr=null;if(sc.on||!tap0||Date.now()-tap0.t>350||e.type==="pointercancel"){draw=null;tap0=null;
+        if(sc.on&&Math.abs(sc.v)>0.2){var v=sc.v*16,go=function(){window.scrollBy(0,v);v*=0.93;if(Math.abs(v)>0.5)fling=requestAnimationFrame(go)};fling=requestAnimationFrame(go)}
+        if(!Object.keys(pts).length){pin=null;pan=null}caDraw();return}
+      if(!CA.tool){tap0=null;draw=null;return}}
     if(draw&&V&&CA.tool&&tap0&&tap0.moved<8){var tx=draw[0],ty=draw[1],tk=CA.tool;
       if(tk==="len"){caPush();if(!CA.lenStart||CA.lenStart.v!==CA.view){CA.lenStart={v:CA.view,x:tx,y:ty};draw=null;tap0=null;caRender();$("caHint").textContent="Now tap the end of the diseased segment.";return}
         V.m.len=caMeasure(V,"len",CA.lenStart.x,CA.lenStart.y,tx,ty);CA.lenStart=null;caNext()}
