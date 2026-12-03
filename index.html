@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="e3e9b0ef3c88">
+<meta name="ns-version" content="9e3a31db3c91">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -5707,8 +5707,9 @@ function caOpen(){if(!CA||!CA.v){setTimeout(caOpen,0);return}
   cv.addEventListener("pointermove",function(e){var V=caView();
     // mouse hovering over a line end: ring it, so it is clear a click will grab that end
     if(V&&V.cv&&e.pointerType==="mouse"&&!pts[e.pointerId]){var mp=xy(e),hv=caHandleAt(V,mp[0],mp[1],12),o=CA.hov,ch=(hv&&hv.k+hv.end)!==(o&&o.k+o.end);CA.hov=hv;
-      clearTimeout(gT);if(hv||!CA.tool){if(CA.ghost){CA.ghost=null;ch=true}if(ch)caDraw();return}
-      var ip=img(V,mp);if(CA.tool==="len"){CA.ghost=CA.lenStart&&CA.lenStart.v===CA.view?{k:"len",v:CA.view,ix:ip[0],iy:ip[1],m:caMeasure(V,"len",CA.lenStart.x,CA.lenStart.y,ip[0],ip[1])}:null;caDraw();return}
+      clearTimeout(gT);if(hv||!CA.tool){if(CA.ghost||CA.aim){CA.ghost=null;CA.aim=null;ch=true}if(ch)caDraw();return}
+      CA.aim={sx:mp[0],sy:mp[1]};ch=true;
+      var ip=img(V,mp);if(CA.tool==="len"){CA.ghost=null;caDraw();return}
       if(ch)caDraw();var tk=CA.tool,vw=CA.view;gT=setTimeout(function(){if(CA.tool!==tk||CA.view!==vw)return;var gm=caTapMeasure(V,tk,ip[0],ip[1]);CA.ghost=gm&&!gm.wide?{k:tk,v:vw,ix:ip[0],iy:ip[1],m:gm}:null;caDraw()},70);return}
     if(!V||!pts[e.pointerId])return;pts[e.pointerId]=xy(e);
     if(pin&&Object.keys(pts).length>=2){var k=Object.keys(pts),a=pts[k[0]],b=pts[k[1]],d=Math.hypot(a[0]-b[0],a[1]-b[1]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2],s=Math.max(0.05,Math.min(40,pin.s*d/pin.d)),ix=(pin.m[0]-pin.ox)/pin.s,iy=(pin.m[1]-pin.oy)/pin.s;
@@ -5718,8 +5719,8 @@ function caOpen(){if(!CA||!CA.v){setTimeout(caOpen,0);return}
       if(!aT)aT=setTimeout(function(){aT=0;if(!aim||!CA.aim)return;var V2=caView(),ip2=img(V2,[CA.aim.sx,CA.aim.sy]),gm=caTapMeasure(V2,tk,ip2[0],ip2[1]);CA.ghost=gm&&!gm.wide?{k:tk,v:CA.view,ix:ip2[0],iy:ip2[1],m:gm}:null;caDraw()},60)}
     else if(scr){var dx=e.clientX-scr.x,dy=e.clientY-scr.y,now=Date.now();if(!scr.on&&Math.hypot(e.clientX-tap0.x-cv.getBoundingClientRect().left,e.clientY-tap0.y-cv.getBoundingClientRect().top)>=8){scr.on=true;draw=null}
       if(scr.on){window.scrollBy(0,-dy);scr.v=-dy/Math.max(1,now-scr.t);scr.t=now;tap0.moved=99}scr.x=e.clientX;scr.y=e.clientY}
-    else if(draw){var p=img(V,pts[e.pointerId]);draw[2]=p[0];draw[3]=p[1];if(hand){CA.aim={sx:pts[e.pointerId][0],sy:pts[e.pointerId][1]};caDraw(draw)}if(tap0)tap0.moved=Math.max(tap0.moved,Math.hypot(pts[e.pointerId][0]-tap0.x,pts[e.pointerId][1]-tap0.y));if(!tap0||tap0.moved>=8)caDraw(draw)}
-    else if(pan){if(tap0){tap0.moved=Math.max(tap0.moved,Math.hypot(pts[e.pointerId][0]-tap0.x,pts[e.pointerId][1]-tap0.y));if(tap0.moved>=4)cv.style.cursor="grabbing"}V.ox=pan.ox+pts[e.pointerId][0]-pan.p[0];V.oy=pan.oy+pts[e.pointerId][1]-pan.p[1];caDraw()}});
+    else if(draw){var p=img(V,pts[e.pointerId]);draw[2]=p[0];draw[3]=p[1];if(hand||e.pointerType==="mouse"){CA.aim={sx:pts[e.pointerId][0],sy:pts[e.pointerId][1]};caDraw(draw)}if(tap0)tap0.moved=Math.max(tap0.moved,Math.hypot(pts[e.pointerId][0]-tap0.x,pts[e.pointerId][1]-tap0.y));if(!tap0||tap0.moved>=8)caDraw(draw)}
+    else if(pan){if(CA.aim&&e.pointerType==="mouse"&&tap0&&tap0.moved>=4)CA.aim=null;if(tap0){tap0.moved=Math.max(tap0.moved,Math.hypot(pts[e.pointerId][0]-tap0.x,pts[e.pointerId][1]-tap0.y));if(tap0.moved>=4)cv.style.cursor="grabbing"}V.ox=pan.ox+pts[e.pointerId][0]-pan.p[0];V.oy=pan.oy+pts[e.pointerId][1]-pan.p[1];caDraw()}});
   var up=function(e){var V=caView();if(!pts[e.pointerId])return;var lp=xy(e),inside=lp[0]>=0&&lp[1]>=0&&lp[0]<=cv.clientWidth&&lp[1]<=cv.clientHeight;delete pts[e.pointerId];clearTimeout(hT);
     if(aim){aim=false;clearTimeout(aT);aT=0;CA.aim=null;var g=CA.ghost;CA.ghost=null;if(inside&&e.type!=="pointercancel"&&g&&g.m&&V&&g.k===CA.tool){caPush();V.m[g.k]=g.m;if(g.k==="ica"&&V.m.mld&&!V.m.mld.manual)caRefit(V.m.mld,V.m.ica);caNext()}caRender();return}
     if(hand){hand=false;CA.aim=null;if(!inside||e.type==="pointercancel"){draw=null;caRender();return}if(CA.tool==="len")CA.lenStart=null}
@@ -5737,7 +5738,7 @@ function caOpen(){if(!CA||!CA.v){setTimeout(caOpen,0);return}
     tap0=null;
     if(draw&&V&&CA.tool){var dl=Math.hypot(draw[2]-draw[0],draw[3]-draw[1])*V.s;if(dl>=8){caPush();V.m[CA.tool]=caMeasure(V,CA.tool,draw[0],draw[1],draw[2],draw[3],{ref:V.m.ica});if(CA.tool==="len")V.m.len.manual=true;if(CA.tool==="ica"&&V.m.mld)caRefit(V.m.mld,V.m.ica);caNext()}}
     if(drag&&V&&V.m.ica&&drag.k==="ica"&&V.m.mld&&!V.m.mld.manual)caRefit(V.m.mld,V.m.ica);drag=null;CA.act=null;draw=null;if(Object.keys(pts).length<2)pin=null;if(!Object.keys(pts).length)pan=null;caRender()};
-  cv.addEventListener("pointerup",up);cv.addEventListener("pointerleave",function(e){clearTimeout(gT);if(e.pointerType==="mouse"&&(CA.hov||CA.ghost)){CA.hov=null;CA.ghost=null;caDraw()}});cv.addEventListener("pointercancel",up);
+  cv.addEventListener("pointerup",up);cv.addEventListener("pointerleave",function(e){clearTimeout(gT);if(e.pointerType==="mouse"&&(CA.hov||CA.ghost||CA.aim)){CA.hov=null;CA.ghost=null;CA.aim=null;caDraw()}});cv.addEventListener("pointercancel",up);
   // the mouse wheel / trackpad scrolls the page; zoom only with the + and − buttons (or two fingers on a touch screen)
   var zoom=function(f){var V=caView();if(!V)return;var W=cv.clientWidth/2,H=cv.clientHeight/2,s=Math.max(0.05,Math.min(40,V.s*f));V.ox=W-(W-V.ox)*s/V.s;V.oy=H-(H-V.oy)*s/V.s;V.s=s;caDraw()};
   $("caZin").onclick=function(){zoom(1.4)};$("caZout").onclick=function(){zoom(1/1.4)};$("caZfit").onclick=function(){caFitView(caView());caDraw()};
