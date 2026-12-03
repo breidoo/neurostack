@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="820263164916">
+<meta name="ns-version" content="3c4770dcc0e4">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -472,7 +472,7 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
 <p class="dnote" id="actMsg" role="status" hidden></p>
 <p class="dnote" id="vSaveMsg" role="status" hidden></p>
 
-<div id="sizTabs" class="siztabs" role="group" aria-label="Sizing tool" hidden><button id="webBtn" class="v3b" type="button" aria-pressed="false">WEB</button><button id="coilBtn" class="v3b" type="button" aria-pressed="false">Coils</button><button id="carBtn" class="v3b" type="button" aria-pressed="false">Carotid</button></div>
+<div id="sizTabs" class="siztabs" role="group" aria-label="Sizing tool" hidden><button id="carBtn" class="v3b" type="button" aria-pressed="false">Carotid</button><button id="webBtn" class="v3b" type="button" aria-pressed="false">WEB</button><button id="coilBtn" class="v3b" type="button" aria-pressed="false">Coils</button></div>
 <section id="webPage" class="wbpage" aria-label="WEB sizing" hidden>
   <div class="wbhead"><h1 class="wbtitle">WEB sizing</h1></div>
   <div class="wbgrid">
@@ -5137,7 +5137,7 @@ function mdBind(){
   var ask=function(on){$("mdAsk").hidden=!on;if(on)$("mdAskNo").focus();else $("mdClear").focus()};
   $("mdClear").onclick=function(){ask(true)};$("mdAskNo").onclick=function(){ask(false)};$("mdAskYes").onclick=function(){ask(false);mdClearAll()};
   $("mdAsk").addEventListener("click",function(e){if(e.target===$("mdAsk"))ask(false)});$("mdAsk").addEventListener("keydown",function(e){if(e.key==="Escape"){e.stopPropagation();ask(false)}});
-  $("medBtn").onclick=function(){pageOpen("#meds")};$("carBtn").onclick=function(){pageOpen("#carotid")};$("sizBtn").onclick=function(){var h2="#web";try{h2=window.localStorage.getItem("neurostack.sizing.v1")||"#web"}catch(e){}if(!PAGES[h2])h2="#web";pageOpen(h2)};$("litBtn").onclick=function(){pageOpen("#literature")}}
+  $("medBtn").onclick=function(){pageOpen("#meds")};$("carBtn").onclick=function(){pageOpen("#carotid")};$("sizBtn").onclick=function(){var h2="#carotid";try{h2=window.localStorage.getItem("neurostack.sizing.v1")||"#carotid"}catch(e){}if(!PAGES[h2])h2="#carotid";pageOpen(h2)};$("litBtn").onclick=function(){pageOpen("#literature")}}
 // Phones: a slim bar at the top repeats the timer while the case card is scrolled out of view.
 // The floating timer bar at the top is no longer used: on phones the countdown sits in the Meds tab of the bottom bar instead.
 function mdPinSync(){var pin=$("mdPin");if(pin)pin.hidden=true;var hd=document.querySelector(".head");if(hd)hd.style.marginBottom=""}
