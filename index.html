@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="15fdfd07379c">
+<meta name="ns-version" content="e07f6eaeb405">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -259,6 +259,7 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
 .head .hsaved{min-width:48px;justify-content:center;padding:0 12px}.head .hsaved #savedLab,.head .hconv span{display:none}.head .hconv+.hsaved{margin-left:-4px}
 @media print{.hbtns{display:none}}
 .mdkg{margin:10px 0 4px}.mdkg .fin.mdneed,.fin.need{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
+.mdres{margin:10px 0 6px}.mdrl{display:grid;grid-template-columns:minmax(120px,0.9fr) 1.1fr;gap:2px 12px;padding:6px 0;border-bottom:1px solid var(--line)}.mdrl:last-of-type{border-bottom:0}.mdrk{color:var(--muted);font-size:13.5px}.mdrv{font-weight:700;font-size:17px;color:var(--ink)}.mdrs{grid-column:2;color:var(--muted);font-size:12.5px}.mdnotes{margin:6px 0 14px;padding-left:18px;color:var(--muted);font-size:13px}.mdnotes li{margin:0 0 4px}.mdgprow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0}.mdgprow .fin{width:110px}.mdgpn{margin:0}.mdswr{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;margin:8px 0}.mdswr .mdlab{min-width:110px}.mdchk{margin:10px 0}.mdsw{margin:0;font-size:15px;line-height:1.45;color:var(--ink)}.mdconc{margin:6px 0 0}.mdgltab{border-collapse:collapse;width:100%;max-width:560px;font-size:13.5px;margin:4px 0 8px}.mdgltab th,.mdgltab td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}.mdgltab th{color:var(--muted);font-weight:600}.mdgltab tr.on td{background:rgba(127,176,232,.16);font-weight:700}.mdglh{font-size:14px;margin:14px 0 4px}#medPage .mdkg[hidden]{display:none}
 .mdtabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}.mdtabs .v3b{padding:0 14px;min-height:44px}
 .mdseg{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}
 .mdb{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
@@ -604,7 +605,7 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
 </section>
 <section id="medPage" class="wbpage" aria-label="Medications" hidden>
   <div class="wbhead"><h1 class="wbtitle">Medications</h1></div>
-  <div class="mdtabs" role="group" aria-label="Topic"><button class="v3b on" data-tab="hep" type="button" aria-pressed="true">Heparin</button><button class="v3b" data-tab="ap" type="button" aria-pressed="false">Antiplatelets</button></div>
+  <div class="mdtabs" role="group" aria-label="Topic"><button class="v3b on" data-tab="hep" type="button" aria-pressed="true">Heparin</button><button class="v3b" data-tab="ap" type="button" aria-pressed="false">Antiplatelets</button><button class="v3b" data-tab="gp" type="button" aria-pressed="false">GP IIb/IIIa</button><button class="v3b" data-tab="p2" type="button" aria-pressed="false">P2Y12 plan</button><button class="v3b" data-tab="gl" type="button" aria-pressed="false">Glue mixing</button></div>
   <div class="pdform mdkg"><label class="pdl vh" for="mdKg">Patient weight (kg)</label><input id="mdKg" aria-required="true" class="fin mdn" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="3" placeholder="Patient weight (kg)"></div><p id="mdKgMax" class="mdkgmax" role="status" hidden>The maximum weight is 300 kg.</p>
 
   <div id="md_hep" class="mdpanel">
@@ -642,6 +643,36 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
     <p class="dnote">Doses, onset and half-life as tabulated by Ma et al., Semin Neurol 2023, with loading doses from their stenting regimens and weight-based IV doses from the product labels.</p>
     <div id="mdAp" class="mdcards"></div>
   </div>
+  <div id="md_gp" class="mdpanel" hidden>
+    <h2 class="wbsec">GP IIb/IIIa inhibitor dosing</h2>
+    <p class="dnote">Label doses worked out for the weight above. Use in neurointervention is off-label, and many centres use lower doses, for example without the bolus. Follow your local protocol.</p>
+    <div class="mdseg" role="group" aria-label="Drug"><button type="button" class="mdb on" data-gd="tir">Tirofiban</button><button type="button" class="mdb" data-gd="ept">Eptifibatide</button></div>
+    <div id="mdGpTir"><div class="mdseg" role="group" aria-label="Product label"><button type="button" class="mdb on" data-gl="eu">EU label (SmPC)</button><button type="button" class="mdb" data-gl="us">US label</button></div>
+      <div id="mdGpReg" class="mdseg" role="group" aria-label="Regimen"><button type="button" class="mdb on" data-gr="bol">25 µg/kg bolus</button><button type="button" class="mdb" data-gr="ld">0.4 µg/kg/min loading</button></div></div>
+    <div class="mdgprow"><label class="mdlab" for="mdCrcl">Creatinine clearance</label><input id="mdCrcl" class="fin mdn" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="3" placeholder="mL/min"><span class="dnote mdgpn">Cockcroft–Gault; leave empty if normal</span></div>
+    <div id="mdGpOut"></div>
+  </div>
+  <div id="md_p2" class="mdpanel" hidden>
+    <h2 class="wbsec">P2Y12 inhibitor: loading and maintenance</h2>
+    <div class="mdseg" role="group" aria-label="P2Y12 inhibitor"><button type="button" class="mdb on" data-pd="clo">Clopidogrel</button><button type="button" class="mdb" data-pd="pra">Prasugrel</button><button type="button" class="mdb" data-pd="tic">Ticagrelor</button></div>
+    <label class="cachk mdchk"><input id="mdAge75" type="checkbox"> 75 years or older</label>
+    <div id="mdP2Out"></div>
+    <h2 class="wbsec">Platelet function test (VerifyNow PRU)</h2>
+    <div class="mdgprow"><label class="mdlab" for="mdPru">PRU result</label><input id="mdPru" class="fin mdn" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="3" placeholder="PRU"></div>
+    <div id="mdPruOut"></div>
+    <h2 class="wbsec">Switching between P2Y12 inhibitors</h2>
+    <div class="mdswr"><span class="mdlab">From</span><div class="mdseg" role="group" aria-label="Switch from"><button type="button" class="mdb on" data-sf="clo">Clopidogrel</button><button type="button" class="mdb" data-sf="pra">Prasugrel</button><button type="button" class="mdb" data-sf="tic">Ticagrelor</button></div></div>
+    <div class="mdswr"><span class="mdlab">To</span><div class="mdseg" role="group" aria-label="Switch to"><button type="button" class="mdb" data-st="clo">Clopidogrel</button><button type="button" class="mdb" data-st="pra">Prasugrel</button><button type="button" class="mdb on" data-st="tic">Ticagrelor</button></div></div>
+    <div class="mdswr"><span class="mdlab">Time since the event or procedure</span><div class="mdseg" role="group" aria-label="Phase"><button type="button" class="mdb on" data-sp="e">Up to 30 days</button><button type="button" class="mdb" data-sp="l">More than 30 days</button></div></div>
+    <div id="mdSwOut"></div>
+  </div>
+  <div id="md_gl" class="mdpanel" hidden>
+    <h2 class="wbsec">n-BCA glue and Lipiodol mixing</h2>
+    <p class="dnote">Works out the Lipiodol volume and the glue concentration for a chosen ratio, and shows how fast mixtures of similar strength set in a published bench test.</p>
+    <div class="mdgprow"><label class="mdlab" for="mdGlN">n-BCA</label><input id="mdGlN" class="fin mdn" type="text" inputmode="decimal" autocomplete="off" maxlength="5" placeholder="mL" value="0.5"><span class="dnote mdgpn">mL</span></div>
+    <div class="mdswr"><span class="mdlab">Ratio n-BCA : Lipiodol</span><div class="mdseg" role="group" aria-label="Ratio"><button type="button" class="mdb" data-gq="1">1 : 1</button><button type="button" class="mdb" data-gq="2">1 : 2</button><button type="button" class="mdb on" data-gq="3">1 : 3</button><button type="button" class="mdb" data-gq="4">1 : 4</button><button type="button" class="mdb" data-gq="5">1 : 5</button><button type="button" class="mdb" data-gq="6">1 : 6</button><input id="mdGlQ" class="fin mdn mduk" type="text" inputmode="decimal" autocomplete="off" maxlength="4" aria-label="Other ratio: parts of Lipiodol per part of n-BCA" placeholder="Other 1 : x"></div></div>
+    <div id="mdGlOut"></div>
+  </div>
 
   <details class="wbsrc"><summary>Sources</summary><ul>
     <li>Ma A, Detaram HD, Steinfort B, et al. Antiplatelet therapy in neurointervention. Semin Neurol 2023;43(3):466–479. doi:10.1055/s-0043-1771383. Drug table (doses, route, onset, half-life) and loading doses for acute stenting.</li>
@@ -658,6 +689,14 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
     <li>Clopidogrel, prasugrel and ticagrelor prescribing information: stop 5, 7 and 5 days before elective surgery. Prasugrel: 60 mg loading dose, then 10 mg daily; consider 5 mg daily below 60 kg (DailyMed, 2025).</li>
     <li>Tirofiban (Aggrastat) US prescribing information: 25 µg/kg within 5 min, then 0.15 µg/kg/min; 0.075 µg/kg/min if creatinine clearance ≤ 60 mL/min.</li>
     <li>Eptifibatide (Integrilin) prescribing information: 180 µg/kg bolus (maximum 22.6 mg), then 2 µg/kg/min (maximum 15 mg/h); 1 µg/kg/min if creatinine clearance below 50 mL/min (maximum 7.5 mg/h).</li>
+    <li>Tirofiban (Aggrastat 50 µg/mL) EU summary of product characteristics, sections 4.2–4.3 and Table 1 (emc, updated 31 Oct 2024): 25 µg/kg over 3 min then 0.15 µg/kg/min for 12–24 h (up to 48 h), or 0.4 µg/kg/min for 30 min then 0.1 µg/kg/min; dose halved if creatinine clearance below 30 mL/min. Contraindicated after stroke within 30 days, any haemorrhagic stroke, and known intracranial disease such as aneurysm, AVM or tumour.</li>
+    <li>Eptifibatide (Integrilin) US prescribing information (Merck, 2021), sections 2–3 and Table 1: bolus vial 2 mg/mL, infusion vials 0.75 mg/mL and 2 mg/mL; second 180 µg/kg bolus 10 min after the first for PCI; dosing chart capped at the &gt;121 kg band (22.6 mg bolus, 15 mg/h). Contraindicated in dialysis; EU label also contraindicates creatinine clearance below 30 mL/min.</li>
+    <li>Clopidogrel (Plavix) EU summary of product characteristics: 300 mg loading dose (600 mg may be considered under 75 years when PCI is intended), then 75 mg daily; 300 mg loading dose for moderate- to high-risk TIA or minor stroke.</li>
+    <li>Prasugrel EU summary of product characteristics: 60 mg loading dose, then 10 mg daily; 5 mg daily below 60 kg; generally not recommended from 75 years (5 mg daily if used); contraindicated after stroke or TIA.</li>
+    <li>Ticagrelor (Brilique) EU summary of product characteristics: 180 mg loading dose, then 90 mg twice daily; contraindicated after intracranial haemorrhage.</li>
+    <li>Angiolillo DJ, Rollini F, Storey RF, et al. International expert consensus on switching platelet P2Y12 receptor-inhibiting therapies. Circulation 2017;136:1955–1975 (Figure 5). Mostly consensus-based, from cardiology.</li>
+    <li>Delgado Almandoz JE et al. J Neurointerv Surg 2013;5(Suppl 3):iii3–iii10 and AJNR 2014;35:128–135: PRU below 60 or above 240 predicted thromboembolic and haemorrhagic complications after Pipeline treatment. Ajadi E et al. J Neurointerv Surg 2019;11:1123 (meta-analysis): hyporesponse cut-offs ranged from above 200 to above 240, hyper-response from below 60 to below 70.</li>
+    <li>Hayashi N, Takeuchi Y, Miura H, et al. Is the cessation of blood flow faster than the polymerization of an n-butyl cyanoacrylate–Lipiodol mixture? An in vitro phantom study. Cardiovasc Intervent Radiol 2020;43:630–635. Loffroy R et al., letter, Cardiovasc Intervent Radiol 2020 (in vivo setting differs from in vitro).</li>
     <li>Heparin: Yang P et al., Front Neurol 2019;10:299 (50–100 IU/kg then 1000 IU hourly); Kim et al., Acta Neurochir 2023, doi:10.1007/s00701-023-05869-z (mean 78 IU/kg, target ACT 250 s); FRED pivotal study protocol, NCT01801007 (ACT 250–300 s, checked every 60 min, below 220 s with GP IIb/IIIa inhibitors).</li>
   </ul></details>
   <details class="wbdisc"><summary>Disclaimer</summary><p>Dosing reference only. Check every dose against your local protocol and the product label before giving it. For information only, for use by qualified clinicians. Doses are transcribed from the publications and product information listed under Sources and have not been independently verified. Products, strengths and approved doses differ between countries. Always check the product label and your local protocol, and use clinical judgement. NeuroStack does not record patient data; the timer and log stay on this device.</p></details>
@@ -5003,7 +5042,7 @@ function mdUpdate(){setTimeout(mdAlign,0);
   $("mdBolus").hidden=b==null;MD.bolus=b;mdPlayRender();
   if(b!=null){$("mdBolus").innerHTML="";$("mdBolus").appendChild(el("div","pdbig","Bolus "+b.toLocaleString("en-GB")+" U IV"));$("mdBolus").appendChild(el("div","pdsub",uk+" U/kg × "+mdF(kg,1)+" kg = "+mdF(kg*uk,0)+" U, rounded down to the nearest 100 U."+(uk<50||uk>100?" This is outside the 50–100 U/kg range used in the published protocols.":"")));$("mdBolus").classList.toggle("none",uk<50||uk>100)}
   [].forEach.call(document.querySelectorAll("#md_hep [data-ev]"),function(x){var on=+x.getAttribute("data-ev")===MD.ev;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false")});
-  mdLogRender();mdTick();mdProtRender();mdApRefresh();mdRevRefresh();mdSave()}
+  mdLogRender();mdTick();mdProtRender();mdApRefresh();mdRevRefresh();if($("mdGpOut")){mdGpRender();mdP2Render()}mdSave()}
 function mdHep(){return MD.log.filter(function(x){return x.k==="h"})}
 function mdLastHep(){var h=mdHep();return h.length?h.reduce(function(a,x){return x.t>a.t?x:a}):null}
 function mdFirstHep(){var h=mdHep();return h.length?h.reduce(function(a,x){return x.t<a.t?x:a}):null}
@@ -5090,7 +5129,71 @@ function mdApBuild(){var box=$("mdAp");box.innerHTML="";MDAP.forEach(function(a,
   c.appendChild(b);c.appendChild(rb);box.appendChild(c)})}
 function mdApRefresh(){var w=MD.kg;[].forEach.call(document.querySelectorAll("#mdAp .mdcalc"),function(x){var a=MDAP[+x.getAttribute("data-ap")];x.textContent=w>0?"For "+mdF(w,1)+" kg: "+a[x.getAttribute("data-f")](w):"Enter the weight above to work this out."})}
 function mdRevRefresh(){[].forEach.call(document.querySelectorAll("#medPage .mdrev"),mdRevCalc)}
-function mdTab(t){[].forEach.call(document.querySelectorAll(".mdtabs .v3b"),function(b){var on=b.getAttribute("data-tab")===t;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");$("md_"+b.getAttribute("data-tab")).hidden=!on});if(typeof mdPinSync==="function")mdPinSync()}
+function mdTab(t){[].forEach.call(document.querySelectorAll(".mdtabs .v3b"),function(b){var on=b.getAttribute("data-tab")===t;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");$("md_"+b.getAttribute("data-tab")).hidden=!on});var kgw=document.querySelector("#medPage .mdkg");if(kgw)kgw.hidden=t==="gl";if(typeof mdPinSync==="function")mdPinSync()}
+// ---- GP IIb/IIIa dosing, P2Y12 planning and glue mixing (Meds tabs) ----------------------------------------------
+var MG={gd:"tir",gl:"eu",gr:"bol",pd:"clo",sf:"clo",st:"tic",sp:"e",gq:3};
+function mdV(id){var e=$(id);if(!e)return null;var v=parseFloat(String(e.value||"").replace(",","."));return isFinite(v)&&v>=0?v:null}
+function mdBox(cls){return el("div","wbrec pdres mdres"+(cls?" "+cls:""))}
+function mdLine(box,lab,val,sub){var r=el("div","mdrl");r.appendChild(el("span","mdrk",lab));var v=el("span","mdrv",val);r.appendChild(v);if(sub)r.appendChild(el("span","mdrs",sub));box.appendChild(r)}
+function mdSeg(attr,val){[].forEach.call(document.querySelectorAll("#medPage [data-"+attr+"]"),function(b){var on=b.getAttribute("data-"+attr)===String(val);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false")})}
+function mdGpRender(){var out=$("mdGpOut");if(!out)return;out.innerHTML="";var w=MD.kg,cr=mdV("mdCrcl"),tir=MG.gd==="tir";
+  mdSeg("gd",MG.gd);mdSeg("gl",MG.gl);mdSeg("gr",MG.gr);$("mdGpTir").hidden=!tir;$("mdGpReg").hidden=MG.gl!=="eu";
+  if(!(w>0)){out.appendChild(el("p","dnote","Enter the patient weight above to work out the doses."));return}
+  var b=mdBox(),n=[];
+  if(tir){var C=50,eu=MG.gl==="eu";
+    if(eu){var sev=cr!=null&&cr<30,f=sev?0.5:1;
+      if(MG.gr==="bol"){var bo=25*w*f;mdLine(b,"Bolus over 3 min",mdF(bo/1000,2)+" mg = "+mdF(bo/C,1)+" mL",mdF(25*f,1)+" µg/kg"+(sev?" (halved)":""));
+        mdLine(b,"Then infusion",mdF(0.15*f*w*60/C,1)+" mL/h",mdF(0.15*f,3)+" µg/kg/min = "+mdF(0.15*f*w,1)+" µg/min, for 12–24 h (up to 48 h)")}
+      else{mdLine(b,"Loading infusion, 30 min",mdF(0.4*f*w*60/C,1)+" mL/h",mdF(0.4*f,2)+" µg/kg/min"+(sev?" (halved)":""));
+        mdLine(b,"Then maintenance",mdF(0.1*f*w*60/C,1)+" mL/h",mdF(0.1*f,3)+" µg/kg/min = "+mdF(0.1*f*w,1)+" µg/min")}
+      n.push(sev?"Creatinine clearance below 30 mL/min: the EU label halves the dose.":"The EU label halves the dose if creatinine clearance is below 30 mL/min.")}
+    else{var red=cr!=null&&cr<=60,ri=red?0.075:0.15;mdLine(b,"Bolus within 5 min",mdF(25*w/1000,2)+" mg = "+mdF(25*w/C,1)+" mL","25 µg/kg (not reduced for kidney function)");
+      mdLine(b,"Then infusion",mdF(ri*w*60/C,1)+" mL/h",ri+" µg/kg/min = "+mdF(ri*w,1)+" µg/min, up to 18 h");
+      n.push(red?"Creatinine clearance 60 mL/min or less: the US label halves the infusion (bolus unchanged).":"The US label halves the infusion if creatinine clearance is 60 mL/min or less.")}
+    b.appendChild(el("p","dnote mdconc","Volumes for the ready-mixed 50 µg/mL solution."));
+    n.push("Label contraindications include stroke within 30 days, any haemorrhagic stroke and known intracranial disease such as aneurysm, AVM or tumour, so neurovascular use is outside the label.")}
+  else{var r2=cr!=null&&cr<50?1:2,bm=Math.min(180*w/1000,22.6),im=Math.min(r2*w*60/1000,r2===2?15:7.5);
+    mdLine(b,"Bolus",mdF(bm,1)+" mg = "+mdF(bm/2,1)+" mL","180 µg/kg from the 2 mg/mL vial"+(180*w/1000>22.6?" (label maximum 22.6 mg)":""));
+    mdLine(b,"Second bolus (PCI, 10 min later)",mdF(bm,1)+" mg = "+mdF(bm/2,1)+" mL","US label, for PCI");
+    mdLine(b,"Then infusion",mdF(im/0.75,1)+" mL/h of 0.75 mg/mL",r2+" µg/kg/min = "+mdF(im,1)+" mg/h"+(r2*w*60/1000>(r2===2?15:7.5)?" (label maximum)":"")+"; "+mdF(im/2,1)+" mL/h of 2 mg/mL");
+    n.push(r2===1?"Creatinine clearance below 50 mL/min: infusion reduced to 1 µg/kg/min (bolus unchanged).":"The infusion is reduced to 1 µg/kg/min if creatinine clearance is below 50 mL/min.");
+    if(cr!=null&&cr<30)n.push("Creatinine clearance below 30 mL/min: contraindicated in the EU label. The US label contraindicates dialysis.");
+    n.push("Label contraindications include stroke within 30 days and any haemorrhagic stroke, so neurovascular use is outside the label.")}
+  out.appendChild(b);var ul=el("ul","mdnotes");n.forEach(function(t){ul.appendChild(el("li",null,t))});out.appendChild(ul)}
+var MDP2={clo:{n:"Clopidogrel",ld:"300 mg",lds:"600 mg may be considered under 75 years when PCI is intended (EU label)",md:"75 mg once daily",c:"Slow onset with 300 mg; a poor response is common (genetic CYP2C19 variants)."},
+  pra:{n:"Prasugrel",ld:"60 mg",md:"10 mg once daily",c:"Contraindicated after any stroke or TIA (label)."},
+  tic:{n:"Ticagrelor",ld:"180 mg",md:"90 mg twice daily",c:"Contraindicated after intracranial haemorrhage (label)."}};
+function mdP2Render(){var out=$("mdP2Out");if(!out)return;out.innerHTML="";mdSeg("pd",MG.pd);var d=MDP2[MG.pd],w=MD.kg,old=$("mdAge75").checked,b=mdBox(),md=d.md,nt=[];
+  if(MG.pd==="pra"){if(old){md="5 mg once daily";nt.push("From 75 years prasugrel is generally not recommended (label); if it is used, the maintenance dose is 5 mg.")}else if(w>0&&w<60){md="5 mg once daily";nt.push("Below 60 kg the label maintenance dose is 5 mg.")}else nt.push("5 mg once daily below 60 kg or from 75 years (label).")}
+  mdLine(b,"Loading dose",d.ld,d.lds||"");mdLine(b,"Maintenance",md,"");out.appendChild(b);nt.push(d.c);var ul=el("ul","mdnotes");nt.forEach(function(t){ul.appendChild(el("li",null,t))});out.appendChild(ul);mdPruRender();mdSwRender()}
+function mdPruRender(){var out=$("mdPruOut");if(!out)return;out.innerHTML="";var v=mdV("mdPru");if(v==null){out.appendChild(el("p","dnote","Enter a VerifyNow PRU result to see where it falls."));return}
+  var k=v<60?"hyper":v>240?"hypo":"ok",b=mdBox("nsc "+(k==="ok"?"nsc-mild":k==="hypo"?"nsc-sev":"nsc-mod"));
+  b.appendChild(el("div","wbbig",k==="ok"?"PRU "+v+": within 60–240":k==="hypo"?"PRU "+v+": weak response (above 240)":"PRU "+v+": very strong response (below 60)"));
+  b.appendChild(el("p","",k==="ok"?"The range with the fewest complications after Pipeline treatment in the Delgado Almandoz series."+(v>200?" Some studies already call values above 200–208 a weak response.":""):k==="hypo"?"Associated with more thromboembolic complications after flow diversion.":"Associated with more haemorrhagic complications after flow diversion."));
+  out.appendChild(b);out.appendChild(el("p","dnote","Thresholds come from flow-diverter series and differ between studies (weak response from above 200 to above 240, very strong from below 60 to below 70). There is no agreed target."))}
+var MDSW={"clo>pra":{e:"Prasugrel 60 mg loading dose now, whenever the last clopidogrel was taken; then 10 mg once daily.",l:"Prasugrel 10 mg once daily, starting 24 h after the last clopidogrel dose. No loading dose."},
+  "clo>tic":{e:"Ticagrelor 180 mg loading dose now, whenever the last clopidogrel was taken; then 90 mg twice daily.",l:"Ticagrelor 90 mg twice daily, starting about 24 h after the last clopidogrel dose. No loading dose."},
+  "pra>clo":{e:"Clopidogrel 600 mg loading dose 24 h after the last prasugrel dose, then 75 mg once daily. If switching because of bleeding: 75 mg once daily instead. The consensus group did not fully agree on this switch.",l:"Clopidogrel 75 mg once daily, starting 24 h after the last prasugrel dose. No loading dose."},
+  "tic>clo":{e:"Clopidogrel 600 mg loading dose about 24 h after the last ticagrelor dose, then 75 mg once daily. If switching because of bleeding: 75 mg once daily instead.",l:"Clopidogrel 600 mg loading dose 24 h after the last ticagrelor dose, then 75 mg once daily. If switching because of bleeding: 75 mg once daily instead."},
+  "pra>tic":{e:"Ticagrelor 90 mg twice daily from the next scheduled dose (about 24 h after the last prasugrel). In an acute coronary syndrome a 180 mg loading dose 24 h after the last prasugrel may be considered.",l:"Ticagrelor 90 mg twice daily from the next scheduled dose (about 24 h after the last prasugrel). No loading dose."},
+  "tic>pra":{e:"Prasugrel 60 mg loading dose, preferably 24 h after the last ticagrelor dose; do not start with 10 mg (drug interaction). Then 10 mg once daily.",l:"Prasugrel 60 mg loading dose, 24 h after the last ticagrelor dose; do not start with 10 mg (drug interaction). Then 10 mg once daily."}};
+function mdSwRender(){var out=$("mdSwOut");if(!out)return;out.innerHTML="";mdSeg("sf",MG.sf);mdSeg("st",MG.st);mdSeg("sp",MG.sp);
+  if(MG.sf===MG.st){out.appendChild(el("p","dnote","Choose two different drugs."));return}var t=MDSW[MG.sf+">"+MG.st][MG.sp],b=mdBox();b.appendChild(el("p","mdsw",t));out.appendChild(b);
+  var nt=["From the 2017 international consensus (cardiology); mostly based on platelet-function studies rather than outcomes."];if(MG.st==="pra")nt.unshift(MDP2.pra.c);if(MG.st==="tic")nt.unshift(MDP2.tic.c);
+  var ul=el("ul","mdnotes");nt.forEach(function(x){ul.appendChild(el("li",null,x))});out.appendChild(ul)}
+// Hayashi et al. 2020: static polymerisation time (glue drop on a dish) and flow-stop time (pulsatile 2 mm tube model)
+var MDGL=[[100,"pure n-BCA",0.12,0.28],[66,"2 : 1",3.72,0.78],[50,"1 : 1",12.30,1.43],[40,"1 : 1.5",27.41,3.75],[33,"1 : 2",57.68,4.50],[20,"1 : 4",63.67,9.29]];
+function mdGlRender(){var out=$("mdGlOut");if(!out)return;out.innerHTML="";var cq=mdV("mdGlQ"),q=cq!=null?cq:MG.gq;mdSeg("gq",cq!=null?"":MG.gq);var n=mdV("mdGlN"),b=mdBox(),pc=100/(1+q);
+  if(n!=null&&n>0){mdLine(b,"Lipiodol",mdF(n*q,2)+" mL","for "+mdF(n,2)+" mL n-BCA");mdLine(b,"Total mixture",mdF(n*(1+q),2)+" mL","")}else b.appendChild(el("p","dnote","Enter the n-BCA volume to work out the Lipiodol volume."));
+  mdLine(b,"Glue concentration",mdF(pc,0)+"% n-BCA","ratio 1 : "+mdF(q,2));out.appendChild(b);
+  var near=MDGL.reduce(function(a,x){return Math.abs(x[0]-pc)<Math.abs(a[0]-pc)?x:a}),tb=el("table","mdgltab"),hr=el("tr");["n-BCA","Ratio","Sets on a dish","Stops flow in a tube"].forEach(function(h){hr.appendChild(el("th",null,h))});tb.appendChild(hr);
+  MDGL.forEach(function(x){var tr=el("tr",x===near?"on":null);[x[0]+"%",x[1],mdF(x[2],1)+" s",mdF(x[3],1)+" s"].forEach(function(v){tr.appendChild(el("td",null,v))});tb.appendChild(tr)});
+  out.appendChild(el("h3","mdglh","Published bench test (Hayashi et al. 2020)"));out.appendChild(tb);
+  out.appendChild(el("p","dnote",(pc<20?"This mixture is more dilute than any tested (the weakest was 20%). ":"The closest tested mixture is highlighted. ")+"Bench data from a glue drop on a dish and a 2 mm tube with pulsatile flow; in the body glue can behave quite differently: flow speed, dextrose flushing, catheter position and the glue brand (n-BCA such as Histoacryl or Trufill; Glubran 2 differs) all change the behaviour."))}
+function mdBind3(){var set=function(k,a){[].forEach.call(document.querySelectorAll("#medPage [data-"+a+"]"),function(b){b.onclick=function(){MG[k]=b.getAttribute("data-"+a);if(k==="gq"){MG.gq=+MG.gq;$("mdGlQ").value=""}mdGpRender();mdP2Render();mdGlRender()}})};
+  set("gd","gd");set("gl","gl");set("gr","gr");set("pd","pd");set("sf","sf");set("st","st");set("sp","sp");set("gq","gq");
+  ["mdCrcl"].forEach(function(id){$(id).addEventListener("input",mdGpRender)});$("mdPru").addEventListener("input",mdPruRender);$("mdAge75").addEventListener("change",mdP2Render);
+  ["mdGlN","mdGlQ"].forEach(function(id){$(id).addEventListener("input",mdGlRender)});mdGpRender();mdP2Render();mdGlRender()}
 function mdOpen(){mdUpdate()}
 // Required fields get a red outline while they are empty.
 function reqSync(){[].forEach.call(document.querySelectorAll('input[aria-required="true"]'),function(i){i.classList.toggle("need",!i.value.trim())})}
@@ -5313,7 +5416,7 @@ $("savedBtn").onclick=function(e){e.stopPropagation();sideSet($("side").hidden)}
   if(zipOk())savedAllZip(a,pk).then(function(f){if(!$("shareDlg").hidden)shareOpen(f)},function(){})};
 $("webBtn").onclick=function(){pageOpen("#web")};$("coilBtn").onclick=function(){pageOpen("#coils")};[["wbSave","Save",wbSaveNow],["cpSave","Save",cpSaveNow],["caSave","Save",caSaveNow]].forEach(function(b){$(b[0]).innerHTML=$("saveBtn").querySelector("svg").outerHTML+"<span>"+b[1]+"</span>";$(b[0]).onclick=b[2]});
 v3Bind("wb");v3Bind("cp");window.addEventListener("resize",function(){if(V3.on){if(!$("webPage").hidden)v3Draw("wb");if(!$("coilPage").hidden)v3Draw("cp")}});
-$("predBtn").onclick=function(){pageOpen("#predict")};mdBind();pdResetBind();pdTipBind();metaBind();[].forEach.call(document.querySelectorAll(".pdtabs .v3b"),function(b){b.onclick=function(){pdTab(b.getAttribute("data-tab"))}});
+$("predBtn").onclick=function(){pageOpen("#predict")};mdBind();mdBind3();pdResetBind();pdTipBind();metaBind();[].forEach.call(document.querySelectorAll(".pdtabs .v3b"),function(b){b.onclick=function(){pdTab(b.getAttribute("data-tab"))}});
 [].forEach.call(document.querySelectorAll("#predPage .pdi"),function(i){var f=function(){if(i.classList.contains("pdn"))numMark(i);pdUpdate()};i.oninput=f;i.onchange=f});
 $("wbClear").onclick=wbClearAll;$("cpClear").onclick=cpClearAll;$("caClear").onclick=caClearAll;$("caPdf").onclick=function(){var pg=caPages();if(!pg){$("caSaveMsg").textContent="Measure something first.";return}savePdf(pg,"neurostack-carotid.pdf",function(t){$("caSaveMsg").textContent=t||""})};
 $("wbPdf").onclick=function(){savePdf(sizingPages("wb"),"neurostack-web-sizing.pdf",function(t){$("wbSaveMsg").textContent=t||""})};$("cpPdf").onclick=function(){savePdf(sizingPages("cp"),"neurostack-coil-sizing.pdf",function(t){$("cpSaveMsg").textContent=t||""})};
