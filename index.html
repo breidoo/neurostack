@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="84dbffbdde8f">
+<meta name="ns-version" content="762061404cf1">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -4787,10 +4787,15 @@ function v3CoilScene(){var m=cpMeas();if(!m)return null;var a=m.w1/2,b=m.w2/2,H=
   // Loops lie against the wall: each loop is pushed out from the centre of the sac until one side touches the wall, and where a loop
   // would pass through the wall it follows the wall instead. The first coil always touches; later coils also fill the middle.
   var c0=[0,H*0.5,0];
-  cpCoils.forEach(function(c,i){var r=c.d/2,loops=Math.max(1,Math.min(9,Math.round(c.l*10/(Math.PI*c.d)/2.2))),col=cpBig(c,m)?V3COL.flag:cpRgb(i),k,j;
+  // Coil mass: a see-through fill inside the sac that gets denser with the packing density (platinum grey)
+  var pd=dn.length?dn[dn.length-1]:0;if(pd>0){var fr=[],fa=Math.min(0.55,pd/100*0.9),yy,jj;for(yy=0;yy<=14;yy++){var y=H*(0.03+0.94*yy/14),f=v3Prof(y/H,0.6)*0.9,ring=[];for(jj=0;jj<20;jj++){var an2=jj/20*2*Math.PI;ring.push([a*f*Math.cos(an2),y,b*f*Math.sin(an2)])}fr.push(ring)}v3Skin(F,fr,[168,176,190],fa,"fill")}
+  // Number of loops drawn follows the real number of turns (coil length / loop circumference), within an overall limit for speed
+  var turns=cpCoils.map(function(c){return Math.max(1,c.l*10/(Math.PI*c.d))}),tot=turns.reduce(function(x,y){return x+y},0),cap=tot>220?220/tot:1;
+  cpCoils.forEach(function(c,i){var r=c.d/2,loops=Math.max(1,Math.min(40,Math.round(turns[i]*cap))),col=cpBig(c,m)?V3COL.flag:cpRgb(i),k,j;
     for(k=0;k<loops;k++){var t0=Math.acos(rnd()*2-1),p0=rnd()*2*Math.PI,d0=[Math.sin(t0)*Math.cos(p0),Math.cos(t0),Math.sin(t0)*Math.sin(p0)],room=Math.max(0,v3Wall(a,b,H,0.6,c0,d0)*0.96-r)*(i?rnd():1),ce=[c0[0]+d0[0]*room,c0[1]+d0[1]*room,c0[2]+d0[2]*room],
         th=rnd()*Math.PI,ph=rnd()*2*Math.PI,n=[Math.sin(th)*Math.cos(ph),Math.cos(th),Math.sin(th)*Math.sin(ph)],u=Math.abs(n[1])<0.9?[n[2],0,-n[0]]:[0,n[2],-n[1]],ul=Math.sqrt(u[0]*u[0]+u[1]*u[1]+u[2]*u[2]),w,p=[];u=[u[0]/ul,u[1]/ul,u[2]/ul];w=[n[1]*u[2]-n[2]*u[1],n[2]*u[0]-n[0]*u[2],n[0]*u[1]-n[1]*u[0]];
-      for(j=0;j<=24;j++){var an=j/24*2*Math.PI,dr=[u[0]*Math.cos(an)+w[0]*Math.sin(an),u[1]*Math.cos(an)+w[1]*Math.sin(an),u[2]*Math.cos(an)+w[2]*Math.sin(an)],wd=v3Wall(a,b,H,0.6,ce,dr)*0.96,rr=r>=0.8*wd?wd:r;   /* a loop nearly as large as the sac is drawn following the wall, as a framing coil does */p.push([ce[0]+dr[0]*rr,ce[1]+dr[1]*rr,ce[2]+dr[2]*rr])}for(j=1;j<p.length;j++)Ln.push([p[j-1],p[j],col,2.6,1])}});
+      var rj=r*(0.85+0.3*rnd()),wa=r*0.14*rnd(),wp=rnd()*6.3,el=0.85+0.3*rnd();
+      for(j=0;j<=24;j++){var an=j/24*2*Math.PI,dr=[u[0]*Math.cos(an)+w[0]*Math.sin(an),u[1]*Math.cos(an)+w[1]*Math.sin(an),u[2]*Math.cos(an)+w[2]*Math.sin(an)],wd=v3Wall(a,b,H,0.6,ce,dr)*0.96,rr=r>=0.8*wd?wd:Math.min(wd,rj*(1+(el-1)*Math.cos(2*an)));   /* a loop nearly as large as the sac is drawn following the wall, as a framing coil does */var wo=wa*Math.sin(2*an+wp);p.push([ce[0]+dr[0]*rr+n[0]*wo,ce[1]+dr[1]*rr+n[1]*wo,ce[2]+dr[2]*rr+n[2]*wo])}for(j=1;j<p.length;j++)Ln.push([p[j-1],p[j],col,loops>12?1.8:2.3,1])}});
   return {F:F,L:Ln,a:a,b:b,H:H,label:cpCoils.length+" coil"+(cpCoils.length===1?"":"s")+", packing "+(dn.length?dn[dn.length-1]:0).toFixed(1)+"%"}}
 function v3Rot(p){var cy=Math.cos(V3.yaw),sy=Math.sin(V3.yaw),cp=Math.cos(V3.pitch),sp=Math.sin(V3.pitch),x=p[0]*cy+p[2]*sy,z=-p[0]*sy+p[2]*cy;return [x,p[1]*cp-z*sp,p[1]*sp+z*cp]}
 function v3Draw(kind){var cv=$(kind+"Cv"),svg=$(kind+"Svg");[].forEach.call(document.querySelectorAll('.v3bar[data-for="'+kind+'"] .v3b'),function(b){b.classList.toggle("on",(b.getAttribute("data-v")==="3d")===V3.on);b.setAttribute("aria-pressed",(b.getAttribute("data-v")==="3d")===V3.on?"true":"false")});
