@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="09ab05ac2c14">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="ns-version" content="e3e9b0ef3c88">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -24,7 +24,7 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f161d;--surface:#18222c;--ink:#e6edf3;--muted:#93a3b2;--line:#2c3a47;--ok:#4fd1bc;--okbg:#12342f;--warn:#f0b955;--warnbg:#3a2c0e;--bad:#ff8a73;--badbg:#3d1c16;--accent:#7fb0e8;--bar:#3b5a7a;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0f161d;--surface:#18222c;--ink:#e6edf3;--muted:#93a3b2;--line:#2c3a47;--ok:#4fd1bc;--okbg:#12342f;--warn:#f0b955;--warnbg:#3a2c0e;--bad:#ff8a73;--badbg:#3d1c16;--accent:#7fb0e8;--bar:#3b5a7a;color-scheme:dark}
 *{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);touch-action:manipulation}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 "IBM Plex Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums}
 main{max-width:680px;margin:0 auto;padding:16px 16px 24px;display:flex;flex-direction:column;min-height:100vh;min-height:100svh;box-sizing:border-box}main>*{flex:none}.bottom{margin-top:auto;padding-top:48px}
 h1{font-size:22px;font-weight:600;margin:4px 0 0;letter-spacing:-.01em}
@@ -5502,7 +5502,7 @@ function caDraw(live){var cv=$("caCv"),V=caView(),dpr=window.devicePixelRatio||1
   c.imageSmoothingEnabled=V.s<2;c.drawImage(V.cv,V.ox,V.oy,V.w*V.s,V.h*V.s);
   var P=function(x,y){return [V.ox+x*V.s,V.oy+y*V.s]},od=caOd(),r=caRes(V,od);
   var gh=CA.ghost&&CA.ghost.v===CA.view&&CA.ghost.m?CA.ghost:null,MM=V.m;if(gh){MM={};Object.keys(V.m).forEach(function(k){MM[k]=V.m[k]});MM[gh.k]=gh.m;r=caRes({m:MM,w:V.w,h:V.h},od)}
-  var placed=[],loupe=null;CATOOLS.forEach(function(T){var m=MM[T.k];if(!m)return;var GA=gh&&gh.k===T.k?0.6:1;c.globalAlpha=GA;var a=P(m.x0,m.y0),b=P(m.x1,m.y1),ax=a[0]+(b[0]-a[0])*m.a,ay=a[1]+(b[1]-a[1])*m.a,bx=a[0]+(b[0]-a[0])*m.b,by=a[1]+(b[1]-a[1])*m.b,
+  var placed=[],loupe=null;CATOOLS.forEach(function(T){var m=MM[T.k];if(!m||caHid(T.k))return;var GA=gh&&gh.k===T.k?0.6:1;c.globalAlpha=GA;var a=P(m.x0,m.y0),b=P(m.x1,m.y1),ax=a[0]+(b[0]-a[0])*m.a,ay=a[1]+(b[1]-a[1])*m.a,bx=a[0]+(b[0]-a[0])*m.b,by=a[1]+(b[1]-a[1])*m.b,
       dx=b[0]-a[0],dy=b[1]-a[1],l=Math.sqrt(dx*dx+dy*dy)||1,nx=-dy/l*9,ny=dx/l*9;
     c.lineCap="round";c.setLineDash([4,4]);c.strokeStyle=T.c;c.globalAlpha=.6*GA;c.lineWidth=2;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();c.setLineDash([]);c.globalAlpha=GA;
     var act=CA.act&&CA.act.k===T.k;if(act){nx*=1.6;ny*=1.6}
@@ -5581,7 +5581,7 @@ function caTapMeasure(V,key,x,y){var sc=V.s||1,R=Math.max(8,20/sc),best=null,i,h
   if(key==="cat"){var vm=V.m.cca||V.m.ica;if(vm&&vm.px&&pick.px>0.6*vm.px)return {wide:true};pick.tap=true;return pick}
   var fm=caMeasure(V,key,pick.x0,pick.y0,pick.x1,pick.y1,{ref:V.m.ica});if(!fm.ok)fm=pick;fm.tap=true;return fm}
 // Dragging an end of a drawn line moves just that end; the line is then taken exactly as placed (no snapping).
-function caHandleAt(V,sx,sy,tol){var best=null,bd=tol;CATOOLS.forEach(function(T){var m=V.m[T.k];if(!m)return;[["a",m.a],["b",m.b]].forEach(function(h){var x=V.ox+(m.x0+(m.x1-m.x0)*h[1])*V.s,y=V.oy+(m.y0+(m.y1-m.y0)*h[1])*V.s,d=Math.hypot(x-sx,y-sy);if(d<bd){bd=d;best={k:T.k,end:h[0]}}})});return best}
+function caHandleAt(V,sx,sy,tol){var best=null,bd=tol;CATOOLS.forEach(function(T){var m=V.m[T.k];if(!m||caHid(T.k))return;[["a",m.a],["b",m.b]].forEach(function(h){var x=V.ox+(m.x0+(m.x1-m.x0)*h[1])*V.s,y=V.oy+(m.y0+(m.y1-m.y0)*h[1])*V.s,d=Math.hypot(x-sx,y-sy);if(d<bd){bd=d;best={k:T.k,end:h[0]}}})});return best}
 function caHandleSet(V,k,end,ix,iy){var m=V.m[k];if(!m)return;var ax=m.x0+(m.x1-m.x0)*m.a,ay=m.y0+(m.y1-m.y0)*m.a,bx=m.x0+(m.x1-m.x0)*m.b,by=m.y0+(m.y1-m.y0)*m.b;
   if(end==="a"){ax=ix;ay=iy}else{bx=ix;by=iy}var len=Math.hypot(bx-ax,by-ay);V.m[k]={x0:ax,y0:ay,x1:bx,y1:by,len:len,a:0,b:1,px:len,ok:true,manual:true}}
 // Undo: each view keeps the lines as they were before each change (tap, drawn line, moved end, second tap of a length)
@@ -5607,6 +5607,9 @@ function caInfoHtml(){var t=caIsTouch(),L=t?[
   "<b>Undo</b> takes back the last change; <b>Clear</b> removes all measurements in this view."];
   return "<h4>"+(t?"Touch controls":"Mouse controls")+"</h4><ul><li>"+L.join("</li><li>")+"</li></ul>"}
 function caInfoToggle(){var pop=$("caInfoPop"),b=$("caInfo"),open=pop.hidden;if(open)pop.innerHTML=caInfoHtml();pop.hidden=!open;b.setAttribute("aria-expanded",open?"true":"false")}
+(function(){var stop=function(e){e.preventDefault()};["gesturestart","gesturechange","gestureend"].forEach(function(t){document.addEventListener(t,stop,{passive:false})});
+  document.addEventListener("touchmove",function(e){if(e.touches&&e.touches.length>1&&!(e.target&&e.target.closest&&e.target.closest("canvas")))e.preventDefault()},{passive:false})})();
+function caHid(k){return !!CA.occ&&(k==="ica"||k==="mld")}
 function caTool(k){if((k==="ica"||k==="mld")&&CA.occ)return;CA.ghost=null;CA.tool=CA.tool===k?null:k;CA.lenStart=null;caRender()}
 // After a width or length is drawn, the next tool not yet used in this view is chosen.
 function caNext(){var V=caView();if(!V)return;for(var i=0;i<CATOOLS.length;i++)if(!V.m[CATOOLS[i].k]&&!(CA.occ&&(CATOOLS[i].k==="ica"||CATOOLS[i].k==="mld"))){CA.tool=CATOOLS[i].k;return}CA.tool=null}
@@ -5660,7 +5663,7 @@ function caRestore(o){$("caFr").value=o.fr||"";CA.cath=o.cath||null;var cd=CA.ca
 function caClearAll(){CA.v.ap=null;CA.v.lat=null;CA.tool=null;CA.lenStart=null;CA.occ=false;$("caOcc").checked=false;CA.cross=true;CA.hist={ap:[],lat:[]};$("caFr").value="";caPick(null);try{$("caQ").blur()}catch(e){}$("caSaveMsg").textContent="";$("caMsg").hidden=true;caRender()}
 // One view as a JPEG with the measurement lines, for the PDF (longest side 900 px)
 function caSnap(V){if(!V||!V.cv)return null;var k=Math.min(1,900/Math.max(V.w,V.h)),w=Math.round(V.w*k),h=Math.round(V.h*k),cv=document.createElement("canvas"),c,od=caOd(),r=caRes(V,od);cv.width=w;cv.height=h;c=cv.getContext("2d");if(!c)return null;c.drawImage(V.cv,0,0,w,h);
-  CATOOLS.forEach(function(T){var m=V.m[T.k];if(!m)return;var ax=(m.x0+(m.x1-m.x0)*m.a)*k,ay=(m.y0+(m.y1-m.y0)*m.a)*k,bx=(m.x0+(m.x1-m.x0)*m.b)*k,by=(m.y0+(m.y1-m.y0)*m.b)*k,l=Math.hypot(bx-ax,by-ay)||1,nx=-(by-ay)/l*7,ny=(bx-ax)/l*7;
+  CATOOLS.forEach(function(T){var m=V.m[T.k];if(!m||caHid(T.k))return;var ax=(m.x0+(m.x1-m.x0)*m.a)*k,ay=(m.y0+(m.y1-m.y0)*m.a)*k,bx=(m.x0+(m.x1-m.x0)*m.b)*k,by=(m.y0+(m.y1-m.y0)*m.b)*k,l=Math.hypot(bx-ax,by-ay)||1,nx=-(by-ay)/l*7,ny=(bx-ax)/l*7;
     c.strokeStyle=T.c;c.lineWidth=3;c.lineCap="round";c.beginPath();c.moveTo(ax,ay);c.lineTo(bx,by);c.moveTo(ax-nx,ay-ny);c.lineTo(ax+nx,ay+ny);c.moveTo(bx-nx,by-ny);c.lineTo(bx+nx,by+ny);c.stroke();
     var v=T.k==="cat"?(od?od.toFixed(2)+" mm":Math.round(m.px)+" px"):r[T.k]!=null?r[T.k].toFixed(1)+" mm":Math.round(m.px)+" px",t=T.t+" "+v;c.font="600 15px system-ui,sans-serif";var tw=c.measureText(t).width,tx=Math.max(4,Math.min(w-tw-8,bx+10)),ty=Math.max(18,Math.min(h-6,by));
     c.fillStyle="rgba(0,0,0,.7)";c.fillRect(tx-4,ty-16,tw+8,22);c.fillStyle=T.c;c.fillText(t,tx,ty)});
