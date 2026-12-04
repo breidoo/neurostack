@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="7092835fc29b">
+<meta name="ns-version" content="bd718abe21dc">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -5642,7 +5642,7 @@ function atBind(){var cv=$("atCv");if(!cv)return;var xy=function(e){var r=cv.get
   cv.addEventListener("pointerdown",function(e){if(e.isPrimary!==false||e.pointerType==="mouse")AT.pts={};AT.pts[e.pointerId]=xy(e);try{cv.setPointerCapture(e.pointerId)}catch(x){}var ids=Object.keys(AT.pts);if(ids.length===1){AT.drag=xy(e);AT.moved=0;AT.tap=xy(e)}else if(ids.length===2){var a=AT.pts[ids[0]],b=AT.pts[ids[1]];AT.pin={d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,z:AT.zoom,m:[(a[0]+b[0])/2,(a[1]+b[1])/2]};AT.drag=null;AT.tap=null}e.preventDefault()});
   cv.addEventListener("pointermove",function(e){if(!AT.pts[e.pointerId]){if(e.pointerType==="mouse"){var h=atMkHit(xy(e)[0],xy(e)[1]);cv.style.cursor=h?"pointer":"";if(h!==AT.hov){AT.hov=h;atDraw()}}return}AT.pts[e.pointerId]=xy(e);var ids=Object.keys(AT.pts);
     if(ids.length===2&&AT.pin){var a=AT.pts[ids[0]],b=AT.pts[ids[1]],m=[(a[0]+b[0])/2,(a[1]+b[1])/2];AT.zoom=Math.max(0.4,Math.min(6,AT.pin.z*Math.hypot(a[0]-b[0],a[1]-b[1])/AT.pin.d));atDraw();if(AT.proj&&AT.pin.m){AT.fx=(AT.fx||0)-(m[0]-AT.pin.m[0])/AT.proj.k;AT.fy=(AT.fy||0)+(m[1]-AT.pin.m[1])/AT.proj.k;atDraw()}AT.pin.m=m;return}
-    if(AT.drag){var p=xy(e),dx=p[0]-AT.drag[0],dy=p[1]-AT.drag[1];AT.moved+=Math.abs(dx)+Math.abs(dy);if(AT.moved>4&&AT.pan&&AT.proj){AT.fx=(AT.fx||0)-dx/AT.proj.k;AT.fy=(AT.fy||0)+dy/AT.proj.k;atDraw()}else if(AT.moved>4){AT.yaw+=dx*0.01;AT.pitch=Math.max(-1.57,Math.min(1.57,AT.pitch+dy*0.01));atDraw()}AT.drag=p}});
+    if(AT.drag){var p=xy(e),dx=p[0]-AT.drag[0],dy=p[1]-AT.drag[1];AT.moved+=Math.abs(dx)+Math.abs(dy);if(AT.moved>4&&AT.pan&&AT.proj){AT.fx=(AT.fx||0)-dx/AT.proj.k;AT.fy=(AT.fy||0)+dy/AT.proj.k;atDraw()}else if(AT.moved>4){var rs=Math.max(0.01,9/(cv.clientWidth||900));AT.yaw+=dx*rs;AT.pitch=Math.max(-1.57,Math.min(1.57,AT.pitch+dy*rs));atDraw()}AT.drag=p}});
   var up=function(e){if(!AT.pts[e.pointerId])return;delete AT.pts[e.pointerId];if(!Object.keys(AT.pts).length){if(AT.tap&&AT.moved<=4&&e.type==="pointerup")(function(m){if(m){AT.sel=m;AT.vs=null;atRender()}else atPick(atHit(AT.tap[0],AT.tap[1]))})(atMkHit(AT.tap[0],AT.tap[1]));AT.drag=null;AT.pin=null;AT.tap=null}};
   cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);cv.addEventListener("lostpointercapture",up);cv.addEventListener("pointerleave",function(e){if(e.pointerType==="mouse"&&AT.hov){AT.hov=null;cv.style.cursor="";atDraw()}});
   cv.addEventListener("keydown",function(e){var m={ArrowLeft:[-0.1,0],ArrowRight:[0.1,0],ArrowUp:[0,-0.1],ArrowDown:[0,0.1]}[e.key];if(m){e.preventDefault();AT.yaw+=m[0];AT.pitch=Math.max(-1.57,Math.min(1.57,AT.pitch+m[1]));atDraw()}});
