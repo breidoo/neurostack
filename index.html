@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="788adb6b868d">
+<meta name="ns-version" content="14b054b6d8ce">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -260,7 +260,7 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
 @media print{.hbtns{display:none}}
 .mdkg{margin:10px 0 4px}.mdkg .fin.mdneed,.fin.need{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
 .hmpage .wbhead{margin-bottom:6px}.hmgroup{margin:16px 0 0}.hmgroup h2{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
-#hmTiles{margin-top:14px}.hmgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}@media(min-width:560px){.hmgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#hmTiles{margin-top:14px}@media(max-width:860px){body.hmhome .hbtns{display:none!important}body.hmhome main,body.hmhome{padding-bottom:max(16px,env(safe-area-inset-bottom))!important}}.hmgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}@media(min-width:560px){.hmgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .hmtile{aspect-ratio:1/1;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:6px;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;min-width:0}
 .hmtile:active{transform:scale(.97)}.hmtile .ic{width:34px;height:34px;color:var(--accent,#7fb0e8)}.hmtile b{display:block;font-size:16.5px;line-height:1.2;margin-bottom:3px}.hmtile div span{display:block}.hmtile span{font-size:12.5px;line-height:1.35;color:var(--muted)}
 .hmcont{display:flex;flex-direction:column;gap:8px;margin:8px 0 0}.hmcont:empty{display:none}.hmgo{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border-radius:14px;border:1px solid #4fd1bc;background:rgba(79,209,188,.12);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
@@ -5340,7 +5340,7 @@ function pageShow(hash){var id=PAGES[hash]||null,k;if(id)dlgClose();for(k in PAG
   // the WEB / Coils / Carotid buttons sit under the page title, like the topic buttons on the other pages
   if(siz){var pg2=$(id),hd2=pg2.querySelector(".wbhead");if(hd2&&hd2.nextSibling!==$("sizTabs"))pg2.insertBefore($("sizTabs"),hd2.nextSibling)}
   ["webBtn","coilBtn","carBtn"].forEach(function(b){$(b).setAttribute("aria-pressed",$(b).classList.contains("on")?"true":"false")});
-  if(siz)try{window.localStorage.setItem("neurostack.sizing.v1",hash)}catch(e){}$("predBtn").classList.toggle("on",id==="predPage");$("medBtn").classList.toggle("on",id==="medPage");$("litBtn").classList.toggle("on",id==="litPage");if(id==="litPage")litOpen();if(id==="medPage")mdOpen();if(id==="predPage")pdUpdate();if(id==="webPage")wbUpdate();if(id==="coilPage")cpUpdate();if(id==="carPage")caOpen();if(id==="homePage")hmCont();if(id)window.scrollTo(0,0);if(typeof mdPinSync==="function")mdPinSync()}
+  if(siz)try{window.localStorage.setItem("neurostack.sizing.v1",hash)}catch(e){}$("predBtn").classList.toggle("on",id==="predPage");$("medBtn").classList.toggle("on",id==="medPage");$("litBtn").classList.toggle("on",id==="litPage");if(id==="litPage")litOpen();if(id==="medPage")mdOpen();if(id==="predPage")pdUpdate();if(id==="webPage")wbUpdate();if(id==="coilPage")cpUpdate();if(id==="carPage")caOpen();if(id==="homePage")hmCont();document.body.classList.toggle("hmhome",id==="homePage");if(id)window.scrollTo(0,0);if(typeof mdPinSync==="function")mdPinSync()}
 function pageOpen(hash){pageShow(hash);try{if(window.location.hash!==hash)window.history.pushState(null,"",hash)}catch(e){}}
 function pageClose(){pageShow("");try{if(PAGES[window.location.hash])window.history.pushState(null,"",window.location.pathname+window.location.search)}catch(e){}}
 function shareOpen(frag){
