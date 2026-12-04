@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="14b054b6d8ce">
+<meta name="ns-version" content="45ea602b2260">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -159,7 +159,7 @@ select.lsel,select.fin{-webkit-appearance:none;appearance:none;padding-right:38p
 body.wbmode main>*:not(.pgon):not(.head):not(.side):not(.shade):not(.dlg){display:none!important}.hbtn.on{background:var(--accent);border-color:var(--accent);color:var(--bg)}.head h1{cursor:pointer}html{scrollbar-gutter:stable}body.wbmode .pgon{width:100%;max-width:900px;margin-left:auto;margin-right:auto;box-sizing:border-box}.wbhead{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:10px}.wbtitle{margin:0;font-size:22px}
 .wbtw{overflow-x:auto;border:1px solid var(--line);border-radius:8px}.wbtab{border-collapse:collapse;width:100%;font-size:12px;text-align:center}.wbtab th{font-weight:600;color:var(--muted);padding:6px 4px;white-space:nowrap;background:var(--bg)}.wbtab th.on{color:var(--ink);background:var(--okbg)}.wbtab td{padding:2px;border-top:1px solid var(--line);min-width:46px}.wbtab th:first-child{position:sticky;left:0;text-align:left;padding-left:8px;z-index:1}.wbtab tr:first-child th:first-child{white-space:normal;width:64px;line-height:1.25}
 .wbcell{display:block;width:100%;min-height:40px;padding:2px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);font:600 12.5px/1.2 inherit;cursor:pointer}.wbcell small{display:block;font-weight:400;color:var(--muted);font-size:10.5px}.wbcell.rec{background:var(--ok);border-color:var(--ok);color:var(--bg)}.wbcell.rec small{color:var(--bg)}.wbcell.alt{border-color:var(--ok);color:var(--ok)}.wbcell.sel{outline:3px solid var(--hi,var(--accent));outline-offset:1px}
-.wbmc{font-size:15px;margin:16px 0 0}.wbmc b{color:var(--ok)}.wbgrid{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px 10px;align-items:center;margin:10px 0}.wbgrid .wbh{font-size:12.5px;color:var(--muted);font-weight:600}.wbgrid label{font-size:14px}.wbgrid .fin{min-height:44px;padding:8px 10px}.wbcalc{font-size:13.5px;color:var(--muted);margin:8px 0}.wbcalc b{color:var(--ink)}
+.wbmc{font-size:15px;margin:16px 0 0}.wbmc b{color:var(--ok)}.wbgrid{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px 10px;align-items:center;margin:10px 0}.wbgrid .wbh{font-size:12.5px;color:var(--muted);font-weight:600}.wbgrid label{font-size:14px}.wbgrid .fin{min-height:44px;padding:8px 10px}.wbgrid .cpwire{grid-column:2 / span 2}.wbgrid .cpgh{margin:0;font-size:12.5px}.wbcalc{font-size:13.5px;color:var(--muted);margin:8px 0}.wbcalc b{color:var(--ink)}
 .wbrec{border:1px solid var(--ok);background:var(--okbg);color:var(--ok);border-radius:10px;padding:12px;margin:10px 0}.wbrec.none{border-color:var(--warn);background:var(--warnbg);color:var(--warn)}.wbrec .wbbig{font:700 22px/1.2 "Space Grotesk","IBM Plex Sans",system-ui,sans-serif}.wbrec p{margin:6px 0 0;font-size:13.5px;color:var(--ink)}
 .wbtwo{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:680px){.wbtwo{grid-template-columns:420px 1fr}}.wbsvg{display:block;width:100%;max-width:440px;margin:0 auto;background:var(--bg);border:1px solid var(--line);border-radius:10px}
 .wbchk{list-style:none;margin:8px 0;padding:0;font-size:13.5px}.wbchk li{padding:6px 0 6px 22px;position:relative;border-bottom:1px solid var(--line)}.wbchk li:before{content:"";position:absolute;left:2px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--ok)}.wbchk li.w:before{background:var(--warn)}.wbchk li.b:before{background:var(--bad)}.wbchk li.b{color:var(--bad)}.wbchk li.n:before{background:var(--muted)}
@@ -526,8 +526,8 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
     <label for="cpW1">Width (mm)</label><input id="cpW1" aria-required="true" class="fin cpin" type="text" inputmode="decimal" autocomplete="off" aria-label="Width, projection 1, mm"><input id="cpW2" aria-required="true" class="fin cpin" type="text" inputmode="decimal" autocomplete="off" aria-label="Width, projection 2, mm">
     <label for="cpH1">Height (mm)</label><input id="cpH1" aria-required="true" class="fin cpin" type="text" inputmode="decimal" autocomplete="off" aria-label="Height, projection 1, mm"><input id="cpH2" aria-required="true" class="fin cpin" type="text" inputmode="decimal" autocomplete="off" aria-label="Height, projection 2, mm">
     <figure class="mhow" aria-label="How to measure in projection 1 and projection 2"></figure>
-    <span></span><label class="wbh wbh2" for="cpTarget">Packing density to plan for (%)</label><label class="wbh wbh2" for="cpWire">Coil wire (primary) diameter</label>
-    <span></span><input id="cpTarget" class="fin cpin" type="text" inputmode="decimal" autocomplete="off" value="24"><select id="cpWire" class="fin"><option value="0.010">0.010″ (0.25 mm)</option><option value="0.011">0.011″ (0.28 mm)</option><option value="0.012">0.012″ (0.30 mm)</option><option value="0.0135">0.0135″ (0.34 mm)</option><option value="0.014">0.014″ (0.36 mm)</option><option value="0.015">0.015″ (0.38 mm)</option></select>
+    <label for="cpTarget">Packing (%)</label><input id="cpTarget" class="fin cpin" type="text" inputmode="decimal" autocomplete="off" value="24" aria-label="Packing density to plan for, %"><span class="dnote cpgh">target density</span>
+    <label for="cpWire">Coil wire</label><select id="cpWire" class="fin cpwire" aria-label="Coil wire (primary) diameter"><option value="0.010">0.010″ (0.25 mm)</option><option value="0.011">0.011″ (0.28 mm)</option><option value="0.012">0.012″ (0.30 mm)</option><option value="0.0135">0.0135″ (0.34 mm)</option><option value="0.014">0.014″ (0.36 mm)</option><option value="0.015">0.015″ (0.38 mm)</option></select>
   </div>
   <p class="dnote wbhow">Measure the same aneurysm in two views at right angles to each other, in mm. Width: the widest part. Height: from the neck to the top of the dome. Leave out blebs, secondary lobes and narrowed domes.</p>
   <p id="cpCalc" class="wbcalc" role="status" hidden></p>
@@ -5211,7 +5211,7 @@ function mdBind3(){var set=function(k,a){[].forEach.call(document.querySelectorA
 // ---- Home screen (phones): tiles for every tool, plus "Continue" for unfinished work ----
 function hmPhone(){try{return window.matchMedia("(max-width:860px)").matches}catch(e){return false}}
 var HMT=[["Devices","Check that catheters, wires and devices fit together","homeBtn",function(){pageClose()}],
-  ["Sizing","Carotid, WEB and coil sizing","sizBtn",function(){var h="#carotid";try{h=window.localStorage.getItem("neurostack.sizing.v1")||h}catch(e){}if(!PAGES[h])h="#carotid";pageOpen(h)}],
+  ["Sizing","Carotid, WEB and coil sizing","sizBtn","#carotid"],
   ["Predict","Aneurysm, AVM, dAVF and stroke scores","predBtn","#predict"],
   ["Meds","Heparin and ACT, antiplatelets, GP IIb/IIIa and glue","medBtn","#meds"],
   ["Literature","Key neurointervention trials in a few lines","litBtn","#literature"]];
@@ -5278,7 +5278,7 @@ function mdBind(){
   var ask=function(on){$("mdAsk").hidden=!on;if(on)$("mdAskNo").focus();else $("mdClear").focus()};
   $("mdClear").onclick=function(){ask(true)};$("mdAskNo").onclick=function(){ask(false)};$("mdAskYes").onclick=function(){ask(false);mdClearAll()};
   $("mdAsk").addEventListener("click",function(e){if(e.target===$("mdAsk"))ask(false)});$("mdAsk").addEventListener("keydown",function(e){if(e.key==="Escape"){e.stopPropagation();ask(false)}});
-  $("medBtn").onclick=function(){pageOpen("#meds")};$("carBtn").onclick=function(){pageOpen("#carotid")};$("sizBtn").onclick=function(){var h2="#carotid";try{h2=window.localStorage.getItem("neurostack.sizing.v1")||"#carotid"}catch(e){}if(!PAGES[h2])h2="#carotid";pageOpen(h2)};$("litBtn").onclick=function(){pageOpen("#literature")}}
+  $("medBtn").onclick=function(){pageOpen("#meds")};$("carBtn").onclick=function(){pageOpen("#carotid")};$("sizBtn").onclick=function(){var h2="#carotid";pageOpen(h2)};$("litBtn").onclick=function(){pageOpen("#literature")}}
 // Phones: a slim bar at the top repeats the timer while the case card is scrolled out of view.
 // The floating timer bar at the top is no longer used: on phones the countdown sits in the Meds tab of the bottom bar instead.
 function mdPinSync(){var pin=$("mdPin");if(pin)pin.hidden=true;var hd=document.querySelector(".head");if(hd)hd.style.marginBottom=""}
