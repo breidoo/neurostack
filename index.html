@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="b66656f84c6b">
+<meta name="ns-version" content="c4f930909a94">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -5590,7 +5590,7 @@ function atSetMode(m){AT.mode=m;ATV=m==="s"?ATV_S:ATV_H;ATA=m==="s"?ATA_S:ATA_H;
   var vl=$("atVeinL");if(vl)vl.hidden=m==="s";atKeyRender();
   atRender()}
 function atKeyRender(){var m=AT.mode,k=$("atKey");if(k)k.innerHTML=m==="s"?'<i style="background:#eb5555"></i>Aorta <i style="background:#bec4ce"></i>Subclavian and iliac arteries <i style="background:#c8aaf0"></i>Segmental arteries <i style="background:#4fd1bc"></i>Vertebral <i style="background:#ff96cd"></i>Spinal cord arteries <i style="background:#7fb0e8"></i>Bronchial <i class="atdot"></i>Anastomotic channel':'<i style="background:#ff7b7b"></i>ICA <i style="background:#7fb0e8"></i>ECA <i style="background:#4fd1bc"></i>Vertebrobasilar <i style="background:#c8aaf0"></i>Subclavian branches <i class="atdot"></i>Anastomotic channel'+(AT.vein?' <i style="background:#8a94ff"></i>Veins':'')}
-function atDraw(){var cv=$("atCv");if(!cv||!cv.getContext)return;var ctx=cv.getContext("2d");if(!ctx)return;var dpr=window.devicePixelRatio||1,W=cv.clientWidth||340,H=AT.fs?(cv.parentNode.clientHeight||window.innerHeight):Math.round(AT.mode==="s"?Math.min(W*1.5,window.innerHeight*0.7):Math.min(W*0.9,window.innerHeight*0.62));
+function atDraw(){var cv=$("atCv");if(!cv||!cv.getContext)return;var ctx=cv.getContext("2d");if(!ctx)return;var dpr=window.devicePixelRatio||1,W=cv.clientWidth||340,H=AT.fs?(cv.parentNode.clientHeight||window.innerHeight):Math.round(Math.min(W*1.5,window.innerHeight*0.7));
   if(cv.height!==Math.round(H*dpr)||cv.width!==Math.round(W*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.height=H+"px"}
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);var k=(AT.mode==="s"?Math.min(H,W*2.4):Math.min(W,H))/270*AT.zoom,sel=atSelOn(),items=[],labs=[],fx=0,fy=AT.mode==="s"?0:(W>H*1.2?-6:0);
   var fk=sel?sel.v.concat(sel.c):AT.vs?[AT.vs]:null;if(fk&&AT.mode==="s"){var fk2=fk.filter(function(key){var Y=ATV[key][4].map(function(q){return q[1]});return Math.max.apply(null,Y)-Math.min.apply(null,Y)<100});if(fk2.length)fk=fk2}if(fk){var n=0,mn=[1e9,1e9],mx=[-1e9,-1e9];fk.forEach(function(key){ATV[key][4].forEach(function(q){var r2=atRot(q);mn=[Math.min(mn[0],r2[0]),Math.min(mn[1],r2[1])];mx=[Math.max(mx[0],r2[0]),Math.max(mx[1],r2[1])];n++})});if(n){fx=(mn[0]+mx[0])/2;fy=(mn[1]+mx[1])/2}}
