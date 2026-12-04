@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="77689a1fdd39">
+<meta name="ns-version" content="788adb6b868d">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -260,7 +260,7 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
 @media print{.hbtns{display:none}}
 .mdkg{margin:10px 0 4px}.mdkg .fin.mdneed,.fin.need{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
 .hmpage .wbhead{margin-bottom:6px}.hmgroup{margin:16px 0 0}.hmgroup h2{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
-.hmgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}@media(min-width:560px){.hmgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#hmTiles{margin-top:14px}.hmgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}@media(min-width:560px){.hmgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .hmtile{aspect-ratio:1/1;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:6px;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;min-width:0}
 .hmtile:active{transform:scale(.97)}.hmtile .ic{width:34px;height:34px;color:var(--accent,#7fb0e8)}.hmtile b{display:block;font-size:16.5px;line-height:1.2;margin-bottom:3px}.hmtile div span{display:block}.hmtile span{font-size:12.5px;line-height:1.35;color:var(--muted)}
 .hmcont{display:flex;flex-direction:column;gap:8px;margin:8px 0 0}.hmcont:empty{display:none}.hmgo{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border-radius:14px;border:1px solid #4fd1bc;background:rgba(79,209,188,.12);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
@@ -5210,15 +5210,15 @@ function mdBind3(){var set=function(k,a){[].forEach.call(document.querySelectorA
   ["mdGlN","mdGlQ"].forEach(function(id){$(id).addEventListener("input",mdGlRender)});mdGpRender();mdP2Render();mdGlRender()}
 // ---- Home screen (phones): tiles for every tool, plus "Continue" for unfinished work ----
 function hmPhone(){try{return window.matchMedia("(max-width:860px)").matches}catch(e){return false}}
-var HMT=[["Devices",[["Device compatibility","Check that catheters, wires and devices fit together","homeBtn",function(){pageClose()}]]],
-  ["Sizing",[["Carotid","Grade a stenosis from a photo and size the stent","sizBtn","#carotid"],["WEB","Pick the WEB size for an aneurysm","sizBtn","#web"],["Coils","Plan coil sizes and packing density","sizBtn","#coils"]]],
-  ["Predict",[["Scores","Aneurysm, AVM, dAVF and stroke scores","predBtn","#predict"]]],
-  ["Meds",[["Heparin & ACT","Bolus, ACT timer and reversal","medBtn","hep"],["Antiplatelets","Doses, onset and reversal","medBtn","ap"],["GP IIb/IIIa","Weight-based bolus and infusion","medBtn","gp"],["P2Y12 plan","Loading doses, PRU and switching","medBtn","p2"],["Glue mixing","n-BCA and Lipiodol ratios","medBtn","gl"]]],
-  ["Literature",[["Trials","Key neurointervention trials in a few lines","litBtn","#literature"]]]];
+var HMT=[["Devices","Check that catheters, wires and devices fit together","homeBtn",function(){pageClose()}],
+  ["Sizing","Carotid, WEB and coil sizing","sizBtn",function(){var h="#carotid";try{h=window.localStorage.getItem("neurostack.sizing.v1")||h}catch(e){}if(!PAGES[h])h="#carotid";pageOpen(h)}],
+  ["Predict","Aneurysm, AVM, dAVF and stroke scores","predBtn","#predict"],
+  ["Meds","Heparin and ACT, antiplatelets, GP IIb/IIIa and glue","medBtn","#meds"],
+  ["Literature","Key neurointervention trials in a few lines","litBtn","#literature"]];
 function hmIcon(id){var s=$(id)&&$(id).querySelector("svg");return s?s.cloneNode(true):el("span")}
 function hmGo(t){if(typeof t==="function")t();else if(t.charAt(0)==="#")pageOpen(t);else{pageOpen("#meds");mdTab(t)}}
-function hmBuild(){var box=$("hmTiles");box.innerHTML="";HMT.forEach(function(g){var sec=el("section","hmgroup");sec.appendChild(el("h2",null,g[0]));var gr=el("div","hmgrid");
-  g[1].forEach(function(t){var b=el("button","hmtile");b.type="button";b.appendChild(hmIcon(t[2]));var tx=el("div");tx.appendChild(el("b",null,t[0]));tx.appendChild(el("span",null,t[1]));b.appendChild(tx);b.onclick=function(){hmGo(t[3])};gr.appendChild(b)});sec.appendChild(gr);box.appendChild(sec)})}
+function hmBuild(){var box=$("hmTiles");box.innerHTML="";var gr=el("div","hmgrid");
+  HMT.forEach(function(t){var b=el("button","hmtile");b.type="button";b.appendChild(hmIcon(t[2]));var tx=el("div");tx.appendChild(el("b",null,t[0]));tx.appendChild(el("span",null,t[1]));b.appendChild(tx);b.onclick=function(){hmGo(t[3])};gr.appendChild(b)});box.appendChild(gr)}
 function hmCarState(){if(typeof CA==="undefined"||CA.saved)return null;var vw=null;["lat","ap"].forEach(function(k){if(!vw&&CA.v[k]&&CA.v[k].cv)vw=k});if(!vw)return null;
   if(CA.v[CA.view]&&CA.v[CA.view].cv)vw=CA.view;var V=CA.v[vw],ks=CATOOLS.map(function(t){return t.k}).filter(function(k){return !caHid(k)}),n=ks.filter(function(k){return V.m[k]}).length;return {vw:vw,n:n,of:ks.length}}
 function hmCont(){var box=$("hmCont");if(!box)return;var l=typeof mdLeft==="function"?mdLeft():null,c=hmCarState(),key=(l!=null?"h"+(l<=0?"d":""):"")+(c?"c"+c.vw+c.n:"");
