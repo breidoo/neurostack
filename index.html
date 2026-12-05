@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="0e869f9873b5">
+<meta name="ns-version" content="d6cbf1235780">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -247,7 +247,7 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
 .shnat{display:inline-flex;align-items:center;gap:7px}.shnat .ic{color:var(--accent)}
 .shrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.shrow>*{justify-content:center;padding:0 6px;min-height:46px;font-size:14.5px;white-space:nowrap;margin:0;width:auto}.shrow .ic{width:17px;height:17px}.shrow [hidden]{display:none}
 /* The header stays at the top while scrolling, so "Saved stacks" is always there and its panel always opens just under it. */
-.head{position:sticky;top:0;z-index:45;background:var(--bg);padding-top:8px;padding-bottom:8px;margin-top:-8px;transition:top .22s ease}body.navhide .head{top:-200px}@supports(padding-top:env(safe-area-inset-top)){.head{padding-top:calc(8px + env(safe-area-inset-top,0px));margin-top:calc(-8px - env(safe-area-inset-top,0px))}body main{padding-top:calc(16px + env(safe-area-inset-top,0px))}}@supports(background:color-mix(in srgb,red 50%,transparent)){.head{background:color-mix(in srgb,var(--bg) 94%,transparent)}}
+.head{position:sticky;top:0;z-index:45;background:var(--bg);padding-top:8px;padding-bottom:8px;margin-top:-8px;transition:top .22s ease}body.navhide .head{top:-200px}body.navgone .head{position:relative}@supports(padding-top:env(safe-area-inset-top)){.head{padding-top:calc(8px + env(safe-area-inset-top,0px));margin-top:calc(-8px - env(safe-area-inset-top,0px))}body main{padding-top:calc(16px + env(safe-area-inset-top,0px))}}@supports(background:color-mix(in srgb,red 50%,transparent)){.head{background:color-mix(in srgb,var(--bg) 94%,transparent)}}
 /* The header's background reaches past its edges, so outlines of boxes scrolling underneath never show beside it. */
 .head:before{content:"";position:absolute;top:0;bottom:0;left:-16px;right:-16px;background:var(--bg);z-index:-1;pointer-events:none}
 .rqcnt{text-align:right;margin:4px 0 0}.rqcap{margin-top:8px}.rqcap:empty{display:none}.rqpriv{margin:6px 0 0}
@@ -4257,6 +4257,8 @@ function goToBox(sel){var q=document.querySelector(sel);if(!q)return;var h=docum
   tmr.forEach(clearTimeout);var vv=window.visualViewport,done=false,ctr=function(){if(done||document.activeElement!==q)return;done=true;if(vv)vv.removeEventListener("resize",onv);var vh=vv?vv.height:window.innerHeight,r=q.getBoundingClientRect(),y=window.pageYOffset+r.top-(vh-r.height)/2;try{window.scrollTo({top:Math.max(0,y),behavior:"smooth"})}catch(x){window.scrollTo(0,Math.max(0,y))}},
     onv=function(){tmr.forEach(clearTimeout);tmr=[setTimeout(ctr,120)]};
   if(vv)vv.addEventListener("resize",onv);tmr=[setTimeout(ctr,600)]})})();
+// Once the top bar has slid away it stops being sticky, so Safari no longer paints its colour around the Dynamic Island and the page can scroll there.
+(function(){var t=null,b=document.body;if(!window.MutationObserver||!b)return;new MutationObserver(function(){var h=b.classList.contains("navhide");if(h&&!b.classList.contains("navgone")){clearTimeout(t);t=setTimeout(function(){if(b.classList.contains("navhide"))b.classList.add("navgone")},260)}else if(!h&&b.classList.contains("navgone")){clearTimeout(t);b.classList.remove("navgone")}}).observe(b,{attributes:true,attributeFilter:["class"]})})();
 function startAdd(u){
   target=u;adding=adding===u?null:u;replacing=null;render();
   if(adding!=null){var q=document.querySelector(".ain input");if(q)try{q.focus({preventScroll:true})}catch(e){q.focus()}
