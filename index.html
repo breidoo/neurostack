@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="a01b9d73b1aa">
+<meta name="ns-version" content="69f870053018">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -250,7 +250,7 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
 .head{position:sticky;top:0;z-index:45;background:var(--bg);padding-top:8px;padding-bottom:8px;margin-top:-8px}
 /* The header's background reaches past its edges, so outlines of boxes scrolling underneath never show beside it. */
 .head:before{content:"";position:absolute;top:0;bottom:0;left:-16px;right:-16px;background:var(--bg);z-index:-1;pointer-events:none}
-.rqcnt{text-align:right;margin:4px 0 0}.rqcap{margin-top:14px;min-height:78px}.rqpriv{margin:6px 0 0}
+.rqcnt{text-align:right;margin:4px 0 0}.rqcap{margin-top:8px}.rqcap:empty{display:none}.rqpriv{margin:6px 0 0}
 #convDlg{left:auto;right:12px;transform:none;top:64px;width:min(360px,calc(100vw - 24px));max-height:calc(100vh - 90px);max-height:calc(100svh - 90px);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
 .convin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.convin .fin{width:100%;box-sizing:border-box}.convout{margin:14px 0 6px;display:grid;gap:6px}.convrow{display:flex;justify-content:space-between;align-items:baseline;padding:10px 12px;border:1px solid var(--line);border-radius:10px}.convrow b{font-size:20px;font-variant-numeric:tabular-nums}.convl{color:var(--muted)}.convsrc{opacity:.6}
 .head .hconv{margin-left:8px}.head .hconv+.hsaved{margin-left:0}
@@ -809,11 +809,11 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
   <form id="reqForm" novalidate>
     <label class="fl" for="rqName">Your name</label><input id="rqName" class="fin" type="text" autocomplete="name" maxlength="100">
     <div id="rqSetupWrap" hidden><span class="fl" id="rqSetupLab">Setup</span><pre id="rqSetup" class="rqsetup" tabindex="0" aria-labelledby="rqSetupLab"></pre></div>
-    <label class="fl" for="rqDev" id="rqDevLab">Device(s) you would like added</label><textarea id="rqDev" class="fin" rows="3" maxlength="600" placeholder="Manufacturer, device name and size"></textarea><p class="dnote rqcnt" id="rqCnt" aria-live="polite">0 / 600</p>
+    <label class="fl" for="rqDev" id="rqDevLab">Device(s) you would like added</label><textarea id="rqDev" class="fin" rows="5" maxlength="600" placeholder="Manufacturer, device name and size"></textarea><p class="dnote rqcnt" id="rqCnt" aria-live="polite">0 / 600</p>
     <label class="fl" for="rqMail">Your email address</label><input id="rqMail" class="fin" type="email" autocomplete="email" maxlength="100"><p class="dnote rqpriv">Your name and email address are used only to reply to your request.</p>
     <div class="hp" aria-hidden="true"><label for="rqWeb">Leave this field empty</label><input id="rqWeb" type="text" tabindex="-1" autocomplete="off"></div>
     <div class="h-captcha rqcap" data-captcha="true"></div>
-    <div class="row" style="margin-top:12px"><button id="rqSend" class="btnlink" type="submit">Submit</button></div>
+    <div class="row" style="margin-top:8px"><button id="rqSend" class="btnlink" type="submit">Submit</button></div>
     <p class="fitmsg" id="rqMsg" role="status" hidden></p>
   </form>
 </div>
