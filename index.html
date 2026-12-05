@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="16297a9adc69">
+<meta name="ns-version" content="6bb2a14600b7">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -5830,7 +5830,7 @@ var TSLV=[[-56,"Medulla and cerebellar tonsils"],[-44,"Lower pons and middle cer
 // spinal cord levels: [name, half-width mm, half-depth mm, anterior horn size, posterior horn size]
 var TSCL=[["C3",6.2,4.0,0.9,0.85],["C6 (cervical enlargement)",6.8,4.3,1.25,0.9],["T4",4.4,3.6,0.55,0.6],["T9",4.3,3.7,0.6,0.62],["L1 (lumbar enlargement)",4.6,4.2,1.2,1.0],["Conus (S2–S4)",3.1,3.0,1.15,1.0]];
 function tsDec(s){var b=atob(s),n=b.length,u=new Uint8Array(TSD.w*TSD.h*TSD.n),o=0;for(var i=0;i<n;i+=2){var v=b.charCodeAt(i),c=b.charCodeAt(i+1);u.fill?u.fill(v,o,o+c):(function(){for(var k=0;k<c;k++)u[o+k]=v})();o+=c}return u}
-function tsZ0(){var ph=false;try{ph=window.matchMedia("(max-width:860px)").matches}catch(x){}return TS.mode==="s"||ph?1:1.25}
+function tsZ0(){var ph=false;try{ph=window.matchMedia("(max-width:860px)").matches}catch(x){}return 1}
 function tsInit(){if(TS.ready)return;TS.zoom=tsZ0();TS.A=tsDec(TSD.a);TS.B=tsDec(TSD.b);TS.N=TSD.w*TSD.h;
   // area of each arterial label / venous group per slice (for "jump to the best slice")
   TS.areaA=[];TS.areaV=[];for(var z=0;z<TSD.n;z++){var aa={},vv={},o=z*TS.N;for(var i=0;i<TS.N;i++){var a=TS.A[o+i];if(a){var ba=a%2?a:a-1;aa[ba]=(aa[ba]||0)+1}var v=TS.B[o+i]&15;if(v)vv[v]=(vv[v]||0)+1}TS.areaA.push(aa);TS.areaV.push(vv)}
@@ -5988,7 +5988,7 @@ function atSetMode(m){AT.mode=m;nsUiSave("am",m);ATV=m==="s"?ATV_S:ATV_H;ATA=m==
 function atKeyRender(){var m=AT.mode,k=$("atKey");if(k)k.innerHTML=m==="s"?'<i style="background:#eb5555"></i>Aorta <i style="background:#bec4ce"></i>Subclavian and iliac arteries <i style="background:#c8aaf0"></i>Segmental arteries <i style="background:#4fd1bc"></i>Vertebral <i style="background:#ff96cd"></i>Spinal cord arteries <i style="background:#7fb0e8"></i>Bronchial <i class="atdot"></i>Anastomotic channel':'<i style="background:#ff7b7b"></i>ICA <i style="background:#7fb0e8"></i>ECA <i style="background:#4fd1bc"></i>Vertebrobasilar <i style="background:#c8aaf0"></i>Subclavian branches <i class="atdot"></i>Anastomotic channel'+(AT.vein?' <i style="background:#8a94ff"></i>Veins':'')}
 function atDraw(){var cv=$("atCv");if(!cv||!cv.getContext)return;var ctx=cv.getContext("2d");if(!ctx)return;var dpr=window.devicePixelRatio||1,W=cv.clientWidth||340,H=AT.fs?(cv.parentNode.clientHeight||window.innerHeight):Math.round(atTwoCol()?Math.min((cv.parentNode.clientWidth||W)*1.3,window.innerHeight-150):Math.min((cv.parentNode.clientWidth||W)*1.6,window.innerHeight*0.74));
   if(cv.height!==Math.round(H*dpr)||cv.width!==Math.round(W*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.height=H+"px"}
-  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);AT.roll=AT.mode==="s"&&AT.fs&&W>H*1.15;var k=(AT.mode==="s"?(AT.roll?Math.min(W,H*2.4):Math.min(H,W*2.4)):Math.min(W,H))/270*AT.zoom,sel=atSelOn(),items=[],labs=[],fx=0,fy=AT.mode==="s"?0:(W>H*1.2?-6:0);
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);AT.roll=false;var k=(AT.mode==="s"?(AT.roll?Math.min(W,H*2.4):Math.min(H,W*2.4)):Math.min(W,H))/270*AT.zoom,sel=atSelOn(),items=[],labs=[],fx=0,fy=AT.mode==="s"?0:(W>H*1.2?-6:0);
   var fk=sel?sel.v.concat(sel.c):AT.vs?[AT.vs]:null;if(fk&&AT.mode==="s"){var fk2=fk.filter(function(key){var Y=ATV[key][4].map(function(q){return q[1]});return Math.max.apply(null,Y)-Math.min.apply(null,Y)<100});if(fk2.length)fk=fk2}if(fk){var n=0,mn=[1e9,1e9],mx=[-1e9,-1e9];fk.forEach(function(key){ATV[key][4].forEach(function(q){var r2=atRot(q);mn=[Math.min(mn[0],r2[0]),Math.min(mn[1],r2[1])];mx=[Math.max(mx[0],r2[0]),Math.max(mx[1],r2[1])];n++})});if(n){fx=(mn[0]+mx[0])/2;fy=(mn[1]+mx[1])/2}}
   AT.fx=AT.fx==null?fx:AT.fx;AT.fy=AT.fy==null?fy:AT.fy;fx=AT.fx;fy=AT.fy;AT.tfx=fx;
   var X=function(q){return W/2+(q[0]-fx)*k},Y=function(q){return H/2-(q[1]-fy)*k};AT.proj={W:W,H:H,k:k,fx:fx,fy:fy};
