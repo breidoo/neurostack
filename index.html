@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="b1bd96b61387">
+<meta name="ns-version" content="8786aa14fd00">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -3928,8 +3928,8 @@ function ptDevices(){
 function ptUpdate(){
   // The estimate is always shown for a setup. The height starts at 170 cm, and 170 cm is also used while the field is empty.
   var raw=$("ph").value.trim(),h=raw===""?PTREF:parseFloat(raw),ok=h>=120&&h<=220,w=$("ptWrap");
-  $("phHint").hidden=ok;w.hidden=!tree;$("ptGrid").hidden=!ok;if(!ok){$("ptMsg").hidden=true;$("ptNote").textContent=""}
-  if(!ok||!tree)return;   // the panel belongs to the setup: nothing is shown for an empty stack
+  $("phHint").hidden=ok;w.hidden=false;$("ptGrid").hidden=!ok;if(!ok){$("ptMsg").hidden=true;$("ptNote").textContent=""}
+  if(!ok)return;
   var site=ptSite(),P=PT[site],cum=ptCum(site,h),devs=ptDevices(),o=[],f1=function(v){return (Math.round(v*10)/10).toFixed(1).replace(/\.0$/,"")};
   // patient outline (front view; the patient's right side is on the left of the picture)
   // patient outline (front view; the patient's right side is on the left of the picture)
@@ -3989,7 +3989,7 @@ function ptUpdate(){
 }
 function render(){csUpdate();ptUpdate();
   $("saveBtn").disabled=!tree;
-  var used=!!tree;$("setupWrap").hidden=!used;$("actRow").hidden=!used;   // nothing to show until a device has been added
+  var used=!!tree;$("setupWrap").hidden=false;$("actRow").hidden=!used;   // nothing to show until a device has been added
   var st=$("stack");st.innerHTML="";var s={ok:true,warn:false},count=0;
   if(!tree)st.appendChild(el("div","empty","Search above and add the outermost device first, for example a guide catheter."));
   else{
@@ -4004,7 +4004,8 @@ function render(){csUpdate();ptUpdate();
   if(adding!=null&&!(tree&&find(tree,adding)))adding=null;
   $("tgt").textContent=!tree?"":(pd&&pd.idm!=null?"Adding inside: "+pd.name+(t.kids.length?" (alongside "+t.kids.length+" already inside)":""):"Choose a catheter with “Add inside” to place devices in it.");
   $("tgt").hidden=!$("tgt").textContent;
-  var bw=$("scaleWrap"),bars=$("bars"),lst=$("legend");bars.innerHTML="";lst.innerHTML="";$("viewWrap").hidden=!tree;
+  var bw=$("scaleWrap"),bars=$("bars"),lst=$("legend");bars.innerHTML="";lst.innerHTML="";$("viewWrap").hidden=false;
+  if(!tree){bw.hidden=false;bars.appendChild(el("div","empty","Add a device to see the lengths to scale."))}
   if(tree){
     bw.hidden=false;var flat=[],bn=0;
     // h = where the device's hub sits on a common axis (cm). A device inside a catheter starts behind that catheter's hub and connector.
@@ -4068,7 +4069,7 @@ function render(){csUpdate();ptUpdate();
     var lm=$("lenMsg");lm.hidden=pairs<1&&!lenBadAny;
     lm.className="fitmsg "+(csBad||lenBadAny?"bad":"ok");
     lm.textContent=(lenBadAny?"Too short. A device drawn in red does not reach far enough beyond the tip of the catheter it is in."+(csBad?" The devices also do not fit inside one another: see the cross-section.":""):csBad?"The lengths are OK, but the devices do not fit inside one another: see the cross-section.":"All lengths are OK: every device exits the tip of the catheter it is in.")+(unk?" Not checked for "+unk+" device"+(unk>1?"s":"")+" without a length in the dataset.":"");
-  }else{bw.hidden=true;$("connKey").hidden=true}
+  }else{bw.hidden=false;$("connKey").hidden=true;$("lenMsg").hidden=true}
   vEditRender();
 }
 
@@ -4175,8 +4176,8 @@ function tipMove(e){
 var csBad=false;   // true when a device is too large for the catheter it is in
 function csUpdate(){
   var w=$("csWrap");
-  if(!tree){w.hidden=true;return}
   w.hidden=false;
+  if(!tree){$("cs").innerHTML='<circle cx="170" cy="170" r="140" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2" stroke-dasharray="6 6"/><text x="170" y="166" text-anchor="middle" fill="currentColor" fill-opacity=".55" font-size="14">Add a device to see</text><text x="170" y="186" text-anchor="middle" fill="currentColor" fill-opacity=".55" font-size="14">the cross-section</text>';$("csMsg").hidden=true;csLeg=[];return}
   var out=[],leg=[],s=140/(dod(nd(tree))/2),ix={i:0};
   draw(tree,170,170,s,out,ix,leg);
   var cm=$("csMsg");cm.hidden=leg.length<2;cm.className="fitmsg "+(ix.bad?"bad":"ok");csBad=!!ix.bad;
