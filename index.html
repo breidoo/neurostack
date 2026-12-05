@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="4d203c5f1d4b">
+<meta name="ns-version" content="4665dc1c00f6">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -5935,11 +5935,11 @@ function tsBind(){var cv=$("tsCv");if(!cv)return;var xy=function(e){var r=cv.get
     if(TS.hold){clearTimeout(TS.hold.tm);TS.hold=null}cancelAnimationFrame(TS.fling||0);cv.parentNode.classList.remove("athold");if(e.pointerType==="mouse"){TS.act=true;cv.parentNode.classList.add("tsact")}
     if(ids.length===1){TS.drag=xy(e);TS.acc=0;TS.moved=0;TS.tap=xy(e);var p=xy(e),L=TS.loc;TS.onLoc=TS.mode==="b"&&L&&p[0]>=L[0]&&p[0]<=L[0]+L[2]&&p[1]>=L[1]&&p[1]<=L[1]+L[3];if(e.pointerType==="touch"&&!TS.fs){var H={st:"wait",x0:e.clientX,y0:e.clientY,ly:e.clientY,lt:Date.now(),vy:0};H.tm=setTimeout(function(){if(TS.hold===H&&H.st==="wait"){H.st="act";cv.parentNode.classList.add("athold");try{if(navigator.vibrate)navigator.vibrate(8)}catch(x){}}},300);TS.hold=H}}else if(ids.length===2){var a=TS.pts[ids[0]],b=TS.pts[ids[1]];TS.pin={d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,z:TS.zoom,m:[(a[0]+b[0])/2,(a[1]+b[1])/2],ox:TS.ox,oy:TS.oy};TS.drag=null;TS.tap=null}e.preventDefault()});
   cv.addEventListener("pointermove",function(e){if(!TS.pts[e.pointerId])return;TS.pts[e.pointerId]=xy(e);var ids=Object.keys(TS.pts);
-    if(ids.length===2&&TS.pin){var a=TS.pts[ids[0]],b=TS.pts[ids[1]],m=[(a[0]+b[0])/2,(a[1]+b[1])/2];TS.zoom=Math.max(1,Math.min(6,TS.pin.z*Math.hypot(a[0]-b[0],a[1]-b[1])/TS.pin.d));TS.ox=TS.pin.ox+(m[0]-TS.pin.m[0]);TS.oy=TS.pin.oy+(m[1]-TS.pin.m[1]);if(TS.zoom===1){TS.ox=0;TS.oy=0}tsDraw();return}
+    if(ids.length===2&&TS.pin){var a=TS.pts[ids[0]],b=TS.pts[ids[1]],m=[(a[0]+b[0])/2,(a[1]+b[1])/2];TS.zoom=Math.max(1,Math.min(6,TS.pin.z*Math.hypot(a[0]-b[0],a[1]-b[1])/TS.pin.d));TS.ox=TS.pin.ox+(m[0]-TS.pin.m[0]);TS.oy=TS.pin.oy+(m[1]-TS.pin.m[1]);tsDraw();return}
     if(!TS.drag)return;var p=xy(e),dx=p[0]-TS.drag[0],dy=p[1]-TS.drag[1];TS.moved+=Math.abs(dx)+Math.abs(dy);TS.drag=p;
     var H=TS.hold;if(H&&H.st!=="act"){if(H.st==="wait"&&Math.hypot(e.clientX-H.x0,e.clientY-H.y0)>8){H.st="scroll";clearTimeout(H.tm)}if(H.st==="scroll"){var dyS=H.ly-e.clientY,now=Date.now(),dt=Math.max(1,now-H.lt);window.scrollBy(0,dyS);H.vy=0.8*(dyS/dt)+0.2*H.vy;H.ly=e.clientY;H.lt=now}return}
     if(TS.onLoc){tsLocSet(p);return}
-    if(TS.pan&&TS.zoom>1){TS.ox+=dx;TS.oy+=dy;tsDraw();return}
+    if(TS.pan){TS.ox+=dx;TS.oy+=dy;tsDraw();return}
     TS.acc+=dy;var st=TS.mode==="s"?28:7;while(Math.abs(TS.acc)>=st){var d=TS.acc>0?1:-1;TS.acc-=d*st;tsStep(TS.mode==="s"?d:-d)}});
   var up=function(e){if(!TS.pts[e.pointerId])return;TS.act=false;cv.parentNode.classList.remove("tsact");delete TS.pts[e.pointerId];if(!Object.keys(TS.pts).length){var H=TS.hold;if(H){clearTimeout(H.tm);TS.hold=null;cv.parentNode.classList.remove("athold");if(H.st==="scroll"){TS.tap=null;if(Math.abs(H.vy)>0.05&&Date.now()-H.lt<80){var v=H.vy*16,step=function(){v*=0.95;if(Math.abs(v)<0.5)return;window.scrollBy(0,v);TS.fling=requestAnimationFrame(step)};TS.fling=requestAnimationFrame(step)}}}if(TS.tap&&TS.moved<=5&&e.type==="pointerup"){if(TS.onLoc){tsLocSet(TS.tap)}else{var hit=tsHit(TS.tap[0],TS.tap[1]);if(hit&&TS.sel&&TS.sel.k===hit.k&&TS.sel.id===hit.id)TS.sel=null;else TS.sel=hit;tsRender()}}TS.drag=null;TS.pin=null;TS.tap=null;TS.onLoc=false}};
   cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);cv.addEventListener("lostpointercapture",up);
@@ -5949,8 +5949,9 @@ function tsBind(){var cv=$("tsCv");if(!cv)return;var xy=function(e){var r=cv.get
   $("tsZ").oninput=function(){if(TS.mode==="s")TS.lvl=+this.value;else tsSetPos(+this.value);tsDraw()};$("tsUp").onclick=function(){tsStep(1)};$("tsDn").onclick=function(){tsStep(-1)};
   [].forEach.call(document.querySelectorAll("[data-tm]"),function(b){b.onclick=function(){var m=b.getAttribute("data-tm");if(TS.mode!==m){TS.mode=m;TS.sel=null;TS.zoom=tsZ0();TS.ox=0;TS.oy=0;tsRender()}}});
   [].forEach.call(document.querySelectorAll("[data-tv]"),function(b){b.onclick=function(){TS.view=b.getAttribute("data-tv");TS.zoom=tsZ0();TS.ox=0;TS.oy=0;if(TS.sel)tsJump();tsRender()}});
-  $("tvZin").onclick=function(){TS.zoom=Math.min(6,TS.zoom*1.3);tsDraw()};$("tvZout").onclick=function(){TS.zoom=Math.max(1,TS.zoom/1.3);if(TS.zoom===1){TS.ox=0;TS.oy=0}tsDraw()};
-  $("tvMode").onclick=function(){TS.pan=!TS.pan;this.classList.toggle("on",TS.pan);this.setAttribute("aria-pressed",TS.pan?"true":"false");this.setAttribute("aria-label",TS.pan?"Drag scrolls slices":"Drag moves the zoomed image")};
+  $("tvZin").onclick=function(){TS.zoom=Math.min(6,TS.zoom*1.3);tsDraw()};$("tvZout").onclick=function(){TS.zoom=Math.max(1,TS.zoom/1.3);tsDraw()};
+  var MVI=$("tvMode").innerHTML,SCI='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  $("tvMode").onclick=function(){TS.pan=!TS.pan;this.classList.toggle("on",TS.pan);this.innerHTML=TS.pan?SCI:MVI;this.setAttribute("aria-pressed",TS.pan?"true":"false");this.setAttribute("aria-label",TS.pan?"Back to scrolling through slices":"Move the image");this.title=TS.pan?"Back to scrolling":"Move"};
   $("tvFs").onclick=function(){tsFs(!TS.fs)};document.addEventListener("keydown",function(e){if(e.key==="Escape"&&TS.fs)tsFs(false)});document.addEventListener("fullscreenchange",function(){if(!document.fullscreenElement&&TS.fs)tsFs(false)});
   $("tvBack").onclick=function(){TS.sel=null;tsRender()};
   $("tvLab").onchange=function(){TS.lab=this.checked;tsDraw()};$("tvSimple").onchange=function(){TS.simple=this.checked;TS.sel=null;tsRender()};
