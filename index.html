@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="52e7ee108c7d">
+<meta name="ns-version" content="c990618d31e2">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -4253,14 +4253,16 @@ function goToBox(sel){var q=document.querySelector(sel);if(!q)return;var h=docum
   if(!q.matches('textarea,input:not([type]),input[type=text],input[type=search],input[type=number],input[type=email],input[type=tel],input[type=url],input[type=password]'))return;
   var ph=false;try{ph=window.matchMedia("(max-width:860px)").matches}catch(x){}if(!ph)return;
   if(q.closest('.dlg,.gsdlg,[role=dialog],.atfs'))return;
-  tmr.forEach(clearTimeout);var ctr=function(){if(document.activeElement!==q)return;var vv=window.visualViewport,vh=vv?vv.height:window.innerHeight,r=q.getBoundingClientRect(),y=window.pageYOffset+r.top-(vh-r.height)/2;try{window.scrollTo({top:Math.max(0,y),behavior:"smooth"})}catch(x){window.scrollTo(0,Math.max(0,y))}};
-  tmr=[setTimeout(ctr,30),setTimeout(ctr,450)]})})();
+  // one move only: wait until the keyboard has opened (the visible viewport stops shrinking), then centre once
+  tmr.forEach(clearTimeout);var vv=window.visualViewport,done=false,ctr=function(){if(done||document.activeElement!==q)return;done=true;if(vv)vv.removeEventListener("resize",onv);var vh=vv?vv.height:window.innerHeight,r=q.getBoundingClientRect(),y=window.pageYOffset+r.top-(vh-r.height)/2;try{window.scrollTo({top:Math.max(0,y),behavior:"smooth"})}catch(x){window.scrollTo(0,Math.max(0,y))}},
+    onv=function(){tmr.forEach(clearTimeout);tmr=[setTimeout(ctr,120)]};
+  if(vv)vv.addEventListener("resize",onv);tmr=[setTimeout(ctr,600)]})})();
 function startAdd(u){
   target=u;adding=adding===u?null:u;replacing=null;render();
   if(adding!=null){var q=document.querySelector(".ain input");if(q)try{q.focus({preventScroll:true})}catch(e){q.focus()}
     // on phones, bring the new search box to the middle of the visible screen (again once the keyboard has opened)
     var ph=false;try{ph=window.matchMedia("(max-width:860px)").matches}catch(e){}
-    if(q&&ph){var ctr=function(){var b=document.querySelector(".ain input");if(!b)return;var vv=window.visualViewport,vh=vv?vv.height:window.innerHeight,r=b.getBoundingClientRect(),y=window.pageYOffset+r.top-(vh-r.height)/2;try{window.scrollTo({top:Math.max(0,y),behavior:"smooth"})}catch(e){window.scrollTo(0,Math.max(0,y))}};setTimeout(ctr,30);setTimeout(ctr,450)}}
+}
 }
 function cancelAdd(){if(adding!=null){adding=null;render()}}
 function addList(box,u,q){
