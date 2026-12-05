@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="4665dc1c00f6">
+<meta name="ns-version" content="b79872d5e921">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -5625,6 +5625,23 @@ function gsIndex(){var I=[],P=function(t,s,k,go){var g={Meds:"md",Predict:"pd",A
   [["art",TVAR,TVA],["ven",TVVE,TVV]].forEach(function(z){z[1].forEach(function(v){if(!v[6].length)return;I.push({g:"an",t:v[1],s:"Anatomy · "+(z[0]==="art"?"Arterial territories":"Venous drainage"),k:(v[1]+" "+v[2]+" "+v[8]).toLowerCase(),w:2,go:function(){pageOpen("#anatomy");atTabSet(z[0]);TS.mode="b";TS.sel={k:"v",id:v[0]};tsJump();tsRender();setTimeout(tsToView,60)}})});
     Object.keys(z[2]).forEach(function(k){if(+k>=(z[0]==="art"?31:14))return;var nm=z[0]==="art"?z[2][k][0]:z[2][k],inf=(z[0]==="art"?TVAI:TVVI)[k]||{};I.push({g:"an",t:nm,s:"Anatomy · "+(z[0]==="art"?"Arterial territory":"Venous drainage territory"),k:(nm+" "+(inf.s||"")).toLowerCase(),w:2,go:function(){pageOpen("#anatomy");atTabSet(z[0]);TS.mode="b";TS.sel={k:"r",id:+k};tsJump();tsRender();setTimeout(tsToView,60)}})})});
   LITD.forEach(function(sec){sec.t.forEach(function(t){I.push({g:"tr",t:t.n+" ("+t.y+")",s:"Trial · "+sec.s,k:(t.n+" "+t.y+" "+sec.s+" "+t.q).toLowerCase(),w:1,go:function(){pageOpen("#literature");var q=$("litQ");if(q){q.value=t.n;q.dispatchEvent(new Event("input",{bubbles:true}))}}})})});
+  // spinal cord territories and vessels, and the main (simple) territory groups: built from the viewer data, so new data appears automatically
+  [["art",TVSA,TVSAR,TSSAN],["ven",TVSV,TVSVE,TSSVN]].forEach(function(z){var lab=z[0]==="art"?"Arterial territories":"Venous drainage";
+    Object.keys(z[1]).forEach(function(k){var nm=z[1][k][0];I.push({g:"an",t:nm+" (spinal cord)",s:"Anatomy · "+lab,k:(nm+" spinal cord "+(((z[0]==="art"?TVSAI:TVSVI)[k]||{}).s||"")).toLowerCase(),w:2,go:function(){pageOpen("#anatomy");atTabSet(z[0]);TS.mode="s";TS.sel={k:"r",id:+k};tsRender();setTimeout(tsToView,60)}})});
+    z[2].forEach(function(v){I.push({g:"an",t:v[1]+" (spinal cord)",s:"Anatomy · "+lab,k:(v[1]+" spinal cord "+(v[2]||"")+" "+(v[8]||"")).toLowerCase(),w:2,go:function(){pageOpen("#anatomy");atTabSet(z[0]);TS.mode="s";TS.sel={k:"v",id:v[0]};tsRender();setTimeout(tsToView,60)}})});
+    Object.keys(z[3]).forEach(function(k){var G=z[3][k];I.push({g:"an",t:G[2],s:"Anatomy · "+lab+" · main territories",k:(G[0]+" "+G[2]+" "+G[3]+" main territories big three simple").toLowerCase(),w:2,go:function(){pageOpen("#anatomy");atTabSet(z[0]);TS.mode="b";TS.simple=true;var sb=$("tvSimple");if(sb)sb.checked=true;TS.sel={k:"r",id:+k};tsJump();tsRender();setTimeout(tsToView,60)}})})});
+  // automatic: every page, every tab / segmented button and every option on every page is searchable, so new tabs and controls need no manual index entry
+  var BASE=I.slice(),seen={},GG={"#meds":"md","#predict":"pd","#anatomy":"an","#literature":"tr"};I.forEach(function(x){seen[x.t.toLowerCase()]=1});
+  var tabOf=function(A,pg){if(A.id==="tvW")return pg.querySelector('[data-at="art"]');if(A.id==="atDanW")return pg.querySelector('[data-at="dan"]');var suf=A.id.indexOf("_")>0?A.id.slice(A.id.indexOf("_")+1):A.id,b=null;
+    [].some.call(pg.querySelectorAll("button"),function(x){return [].some.call(x.attributes,function(at){if(at.name.indexOf("data-")===0&&(at.value===suf||at.value===A.id)){b=x;return true}})});return b};
+  var sub=function(el,pg){var n=el.parentNode,out="";while(n&&n!==pg){if(n.id){var tb=tabOf(n,pg);if(tb&&tb!==el){out=n.id==="tvW"?"Arterial territories / Venous drainage":tb.textContent.trim();break}}n=n.parentNode}return out};
+  var reveal=function(el,pg){var anc=[],n=el.parentNode;while(n&&n!==pg){if(n.hidden&&n.id)anc.unshift(n);n=n.parentNode}
+    anc.forEach(function(A){if(!A.hidden)return;if(A.id==="tvW"){atTabSet(TS.tab||"art");return}if(A.id==="atDanW"){atTabSet("dan");return}var b=tabOf(A,pg);if(b)b.click()})};
+  Object.keys(PAGES).forEach(function(h){if(h==="#home")return;var pg=$(PAGES[h]);if(!pg)return;var hd=pg.querySelector("h1,h2"),pt=(hd?hd.textContent:h.slice(1)).trim(),gg=GG[h]||"pg";
+    if(!seen[pt.toLowerCase()]){seen[pt.toLowerCase()]=1;I.push({g:gg,t:pt,s:"Section",k:pt.toLowerCase(),w:2,go:function(){pageOpen(h)}})}
+    [].forEach.call(pg.querySelectorAll("[role=group] button,button[data-tab],button[data-at],label.cachk"),function(b){var lab=b.tagName==="LABEL",t=((!lab&&b.getAttribute("aria-label"))||b.textContent||"").replace(/\s+/g," ").trim();if(t.length>60||!/[a-z]{3,}/i.test(t)||/^\d/.test(t))return;var tl=t.toLowerCase();if(BASE.some(function(x){var xt=x.t.toLowerCase();return xt===tl||xt.indexOf(tl+" ")===0}))return;
+      var grp=b.closest("[role=group]"),sb=sub(b,pg),ctx=[sb,grp&&grp.getAttribute("aria-label")||""].filter(Boolean).join(" · "),key=(t+"|"+pt+"|"+sb).toLowerCase();if(seen[key])return;seen[key]=1;
+      I.push({g:gg,t:t,s:pt+(ctx?" · "+ctx:""),k:(t+" "+pt+" "+ctx+" "+(b.title||"")).toLowerCase(),w:1,go:function(){pageOpen(h);setTimeout(function(){reveal(b,pg);if(lab){try{b.scrollIntoView({block:"center",behavior:"smooth"})}catch(x){}}else{b.click();try{(b.closest(".atview")||b).scrollIntoView({block:"center",behavior:"smooth"})}catch(x){}}},40)}})})});
   DB.forEach(function(d){I.push({g:"dv",t:d.name,s:"Device · "+(d.type||""),k:(d.name+" "+(d.type||"")).toLowerCase(),w:0,dev:1,go:function(){pageClose();var q=$("q");if(q)q.value="";$("results").hidden=true;add(d.id);window.scrollTo(0,0)}})});
   return I}
 function gsFind(q){q=q.trim().toLowerCase();if(!q)return [];var W=q.split(/\s+/),out=[],dev=0;GS.idx=GS.idx||gsIndex();
