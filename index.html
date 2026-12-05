@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="adb9a9cd4c4c">
+<meta name="ns-version" content="52e7ee108c7d">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -247,7 +247,7 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
 .shnat{display:inline-flex;align-items:center;gap:7px}.shnat .ic{color:var(--accent)}
 .shrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.shrow>*{justify-content:center;padding:0 6px;min-height:46px;font-size:14.5px;white-space:nowrap;margin:0;width:auto}.shrow .ic{width:17px;height:17px}.shrow [hidden]{display:none}
 /* The header stays at the top while scrolling, so "Saved stacks" is always there and its panel always opens just under it. */
-.head{position:sticky;top:0;z-index:45;background:var(--bg);padding-top:8px;padding-bottom:8px;margin-top:-8px;transition:top .22s ease}body.navhide .head{top:-160px}
+.head{position:sticky;top:0;z-index:45;background:var(--bg);padding-top:8px;padding-bottom:8px;margin-top:-8px;transition:top .22s ease}body.navhide .head{top:-200px}@supports(padding-top:env(safe-area-inset-top)){.head{padding-top:calc(8px + env(safe-area-inset-top,0px));margin-top:calc(-8px - env(safe-area-inset-top,0px))}body main{padding-top:calc(16px + env(safe-area-inset-top,0px))}}@supports(background:color-mix(in srgb,red 50%,transparent)){.head{background:color-mix(in srgb,var(--bg) 94%,transparent)}}
 /* The header's background reaches past its edges, so outlines of boxes scrolling underneath never show beside it. */
 .head:before{content:"";position:absolute;top:0;bottom:0;left:-16px;right:-16px;background:var(--bg);z-index:-1;pointer-events:none}
 .rqcnt{text-align:right;margin:4px 0 0}.rqcap{margin-top:8px}.rqcap:empty{display:none}.rqpriv{margin:6px 0 0}
