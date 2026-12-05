@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="dcf2767e296e">
+<meta name="ns-version" content="3c7fdeadf3a7">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -819,7 +819,7 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
 </div>
 
 <div class="bottom">
-<details class="wbsrc devsrc" id="devSrc"><summary>Sources</summary><p>Tip position estimate: estimate only, not a patient measurement. Average adult distances scaled in proportion to height; individual anatomy differs by several centimetres, and elongated or tortuous vessels make the route longer. Each catheter is assumed to be advanced until its hub meets the skin, or the hub or connector of the device outside it. Distances beyond the skull base are not estimated. The distal vertebral artery is taken to be about as far from the puncture as the distal internal carotid artery; the figures themselves come from carotid measurements.</p><ul><li><a href="https://jnis.bmj.com/content/8/5/536.full" target="_blank" rel="noopener">Carotid lengths on CT angiography</a></li><li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7414869/" target="_blank" rel="noopener">Femoral artery to aorta distances</a></li><li><a href="https://www.jkns.or.kr/journal/view.php?doi=10.3340%2Fjkns.2015.58.6.499" target="_blank" rel="noopener">Radial artery to subclavian distances</a></li></ul></details>
+<details class="wbsrc devsrc" id="devSrc"><summary>Sources</summary><p>Device database: one record per device size or length. Outer and inner diameters, lengths, the stated minimum catheter or maximum guidewire size, hub lengths and DMSO compatibility were transcribed from manufacturer documents (instructions for use, catalogues, brochures and product pages) and, where these were not available, from FDA 510(k) summaries and FDA GUDID records. Each device card links to its source and notes any assumption, for example where sources disagreed or only a total length or an introducer size is published. The records have not been checked against the current instructions for use and may contain errors; always confirm with the manufacturer's IFU.</p><p>Tip position estimate: estimate only, not a patient measurement. Average adult distances scaled in proportion to height; individual anatomy differs by several centimetres, and elongated or tortuous vessels make the route longer. Each catheter is assumed to be advanced until its hub meets the skin, or the hub or connector of the device outside it. Distances beyond the skull base are not estimated. The distal vertebral artery is taken to be about as far from the puncture as the distal internal carotid artery; the figures themselves come from carotid measurements.</p><ul><li><a href="https://jnis.bmj.com/content/8/5/536.full" target="_blank" rel="noopener">Carotid lengths on CT angiography</a></li><li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7414869/" target="_blank" rel="noopener">Femoral artery to aorta distances</a></li><li><a href="https://www.jkns.or.kr/journal/view.php?doi=10.3340%2Fjkns.2015.58.6.499" target="_blank" rel="noopener">Radial artery to subclavian distances</a></li></ul></details>
 <details class="demo disc"><summary>Disclaimer</summary>
 <p><b>Not for clinical decisions.</b> This tool provides estimation and simulation only. It is not medical advice, and you use it at your own risk. Real-world device compatibility depends on factors outside the scope of this tool. Always check the manufacturer’s Instructions for Use and follow your local policies.</p>
 <p>All devices are unverified drafts: real products whose dimensions were transcribed from manufacturer documents and have not been checked against the IFU. They may contain errors.</p>
@@ -3985,7 +3985,7 @@ function ptUpdate(){
   }
   var nt=$("ptNote");nt.innerHTML="";
   var ntv=(site==="rad"?"Radial route: right radial artery to the right carotid or right vertebral artery; the left carotid is about 8 cm further. ":"")+(ptElong()?"The allowance for elongated or tortuous vessels adds about "+(site==="rad"?"3":"6")+" cm at a height of 170 cm; it is a rough figure, not a measurement. ":"");nt.textContent=ntv+"Estimate only; see Sources at the bottom of the page.";
-  var dsp=$("devSrc")&&$("devSrc").querySelector("p");nt.setAttribute("data-full",ntv+(dsp?dsp.textContent.replace(/^Tip position estimate: estimate only/,"Estimate only"):"")+" Sources: carotid lengths on CT angiography, femoral artery to aorta distances, radial artery to subclavian distances.");
+  var dsp=$("devSrc")&&[].filter.call($("devSrc").querySelectorAll("p"),function(q){return /^Tip position estimate/.test(q.textContent)})[0];nt.setAttribute("data-full",ntv+(dsp?dsp.textContent.replace(/^Tip position estimate: estimate only/,"Estimate only"):"")+" Sources: carotid lengths on CT angiography, femoral artery to aorta distances, radial artery to subclavian distances.");
 }
 function render(){csUpdate();ptUpdate();
   $("saveBtn").disabled=!tree;
