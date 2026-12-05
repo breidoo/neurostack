@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="1f7bf3c8411b">
+<meta name="ns-version" content="e4d83fea36d5">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -5680,7 +5680,7 @@ function gsBind(){$("srchBtn").onclick=function(){gsShow(!GS.on)};$("gsDlg").add
   var ly=window.pageYOffset||0,acc=0;window.addEventListener("scroll",function(){var y=window.pageYOffset||0,d=y-ly;ly=y;var ph=window.matchMedia?window.matchMedia("(max-width:860px)").matches:false;
     if(y<60||document.body.classList.contains("hmhome")||document.body.classList.contains("atfsopen")){document.body.classList.remove("navhide");acc=0;return}
     if(window.innerHeight+y>=document.documentElement.scrollHeight-4){document.body.classList.remove("navhide");acc=0;return}
-    if((d>0&&acc<0)||(d<0&&acc>0))acc=0;acc+=d;if(acc>28)document.body.classList.add("navhide");else if(acc<-14)document.body.classList.remove("navhide")},{passive:true})}
+    if((d>0&&acc<0)||(d<0&&acc>0))acc=0;acc+=d;document.body.classList.remove("navhide")  /* bars stay fixed: no hiding on scroll */},{passive:true})}
 
 
 // ---- Territory viewer data (MNI mm: x = patient right +, y = anterior +, z = superior +). Left-side vessels; "b" = mirrored to the right ----
