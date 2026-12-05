@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="2a1904626cd8">
+<meta name="ns-version" content="055f7b996e09">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -5943,7 +5943,7 @@ function tsBind(){var cv=$("tsCv");if(!cv)return;var xy=function(e){var r=cv.get
   var up=function(e){if(!TS.pts[e.pointerId])return;TS.act=false;cv.parentNode.classList.remove("tsact");delete TS.pts[e.pointerId];if(!Object.keys(TS.pts).length){var H=TS.hold;if(H){clearTimeout(H.tm);TS.hold=null;cv.parentNode.classList.remove("athold");if(H.st==="scroll"){TS.tap=null;if(Math.abs(H.vy)>0.05&&Date.now()-H.lt<80){var v=H.vy*16,step=function(){v*=0.95;if(Math.abs(v)<0.5)return;window.scrollBy(0,v);TS.fling=requestAnimationFrame(step)};TS.fling=requestAnimationFrame(step)}}}if(TS.tap&&TS.moved<=5&&e.type==="pointerup"){if(TS.onLoc){tsLocSet(TS.tap)}else{var hit=tsHit(TS.tap[0],TS.tap[1]);if(hit&&TS.sel&&TS.sel.k===hit.k&&TS.sel.id===hit.id)TS.sel=null;else TS.sel=hit;tsRender()}}TS.drag=null;TS.pin=null;TS.tap=null;TS.onLoc=false}};
   cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);cv.addEventListener("lostpointercapture",up);
   document.addEventListener("pointerdown",function(e){if(TS.act&&e.target!==cv&&!(e.target.closest&&e.target.closest(".tvview"))){TS.act=false;cv.parentNode.classList.remove("tsact")}});
-  cv.addEventListener("wheel",function(){TS.hint=Date.now();tsDraw();setTimeout(tsDraw,1700)},{passive:true});
+  cv.addEventListener("wheel",function(){if(TS.hinted||(typeof NSUI!=="undefined"&&NSUI.th))return;TS.hinted=true;try{nsUiSave("th",1)}catch(x){}TS.hint=Date.now();tsDraw();setTimeout(tsDraw,1700)},{passive:true});
   cv.addEventListener("keydown",function(e){if(e.key==="ArrowUp"||e.key==="ArrowRight"){e.preventDefault();tsStep(1)}else if(e.key==="ArrowDown"||e.key==="ArrowLeft"){e.preventDefault();tsStep(-1)}});
   $("tsZ").oninput=function(){if(TS.mode==="s")TS.lvl=+this.value;else tsSetPos(+this.value);tsDraw()};$("tsUp").onclick=function(){tsStep(1)};$("tsDn").onclick=function(){tsStep(-1)};
   [].forEach.call(document.querySelectorAll("[data-tm]"),function(b){b.onclick=function(){var m=b.getAttribute("data-tm");if(TS.mode!==m){TS.mode=m;TS.sel=null;TS.zoom=1;TS.ox=0;TS.oy=0;tsRender()}}});
