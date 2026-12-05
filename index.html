@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="d6cbf1235780">
+<meta name="ns-version" content="e7955b96f117">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -420,7 +420,7 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
 </head>
 <body>
 <div id="nsUpd" class="a2hs nsupd" role="alertdialog" aria-labelledby="nsUpdH" aria-describedby="nsUpdT" hidden><div class="a2hsb"><b id="nsUpdH">New version available</b><p id="nsUpdT">Refreshing clears anything you have entered but not saved. Saved stacks and the heparin timer are kept.</p><div class="a2hsr"><button id="nsUpdGo" type="button">Refresh</button><button id="nsUpdNo" class="ghost" type="button">Later</button></div></div></div>
-<div id="a2hs" class="a2hs" role="dialog" aria-label="Add NeuroStack to your home screen" hidden><img alt="" class="a2hsic"><div class="a2hsb"><b>Add NeuroStack to your home screen</b><p id="a2hsT"></p><div class="a2hsr"><button id="a2hsGo" type="button" hidden>Install</button><button id="a2hsNo" class="ghost" type="button">Not now</button></div></div></div>
+<div id="a2hs" class="a2hs" role="dialog" aria-label="Add NeuroStack to your home screen" hidden><img alt="" class="a2hsic"><div class="a2hsb"><b>For the best experience, add NeuroStack to your home screen</b><p id="a2hsT"></p><div class="a2hsr"><button id="a2hsGo" type="button" hidden>Install</button><button id="a2hsNo" class="ghost" type="button">Not now</button></div></div></div>
 <div id="mdPin" class="mdpin" role="button" tabindex="0" aria-label="Go to the heparin page and the ACT timer" hidden></div>
 <main>
 <div class="head">
@@ -6085,9 +6085,9 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();a2h
 window.addEventListener("appinstalled",function(){try{localStorage.setItem("neurostack.a2hs.v1","installed")}catch(e){}$("a2hs").hidden=true});
 function a2hsFill(){var ic=document.querySelector('link[rel="apple-touch-icon"]');if(ic)$("a2hs").querySelector("img").src=ic.href;var ua=navigator.userAgent||"",ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),go=$("a2hsGo");
   var SH='<svg class="shic" viewBox="0 0 24 24" aria-label="Share"><path d="M12 3v12M8 7l4-4 4 4M6 11H5v10h14V11h-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  if(a2hsEv){$("a2hsT").textContent="It opens full screen like an app and works offline.";go.hidden=false}
-  else if(ios){$("a2hsT").innerHTML="It opens full screen like an app and works offline. Tap Share "+SH+" in the browser bar, then <b>Add to Home Screen</b>.";go.hidden=true}
-  else{$("a2hsT").innerHTML="It opens full screen like an app and works offline. Open the browser menu (⋮), then <b>Add to Home screen</b> or <b>Install app</b>.";go.hidden=true}
+  if(a2hsEv){$("a2hsT").textContent="It opens full screen like an app and also works offline.";go.hidden=false}
+  else if(ios){$("a2hsT").innerHTML="It opens full screen like an app and also works offline. Tap Share "+SH+" in the browser bar, then <b>Add to Home Screen</b>.";go.hidden=true}
+  else{$("a2hsT").innerHTML="It opens full screen like an app and also works offline. Open the browser menu (⋮), then <b>Add to Home screen</b> or <b>Install app</b>.";go.hidden=true}
   $("a2hsNo").textContent=go.hidden?"Got it":"Not now"}
 function a2hsCheck(){try{var mm=function(q){return window.matchMedia&&window.matchMedia(q).matches};
   if(mm("(display-mode: standalone)")||navigator.standalone)return;if(!(mm("(max-width:640px)")&&mm("(pointer:coarse)")))return;
