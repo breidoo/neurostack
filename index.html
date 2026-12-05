@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="c3e7e7d07acb">
+<meta name="ns-version" content="9f42b1f38c9e">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -247,7 +247,7 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
 .shnat{display:inline-flex;align-items:center;gap:7px}.shnat .ic{color:var(--accent)}
 .shrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.shrow>*{justify-content:center;padding:0 6px;min-height:46px;font-size:14.5px;white-space:nowrap;margin:0;width:auto}.shrow .ic{width:17px;height:17px}.shrow [hidden]{display:none}
 /* The header stays at the top while scrolling, so "Saved stacks" is always there and its panel always opens just under it. */
-.head{position:sticky;top:0;z-index:45;background:var(--bg);padding-top:8px;padding-bottom:8px;margin-top:-8px}
+.head{position:sticky;top:0;z-index:45;background:var(--bg);padding-top:8px;padding-bottom:8px;margin-top:-8px;transition:top .22s ease}body.navhide .head{top:-160px}
 /* The header's background reaches past its edges, so outlines of boxes scrolling underneath never show beside it. */
 .head:before{content:"";position:absolute;top:0;bottom:0;left:-16px;right:-16px;background:var(--bg);z-index:-1;pointer-events:none}
 .rqcnt{text-align:right;margin:4px 0 0}.rqcap{margin-top:8px}.rqcap:empty{display:none}.rqpriv{margin:6px 0 0}
@@ -5663,7 +5663,7 @@ function gsBind(){$("srchBtn").onclick=function(){gsShow(!GS.on)};$("gsDlg").add
   document.addEventListener("keydown",function(e){var t=e.target,typing=t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.isContentEditable);if((e.ctrlKey||e.metaKey)&&(e.key==="k"||e.key==="K")){e.preventDefault();gsShow(!GS.on)}else if(e.key==="/"&&!typing&&!GS.on){e.preventDefault();gsShow(true)}else if(e.key==="Escape"&&GS.on){gsShow(false)}});
   // phones: slide the bottom bar away while scrolling down, back on scrolling up
   var ly=window.pageYOffset||0,acc=0;window.addEventListener("scroll",function(){var y=window.pageYOffset||0,d=y-ly;ly=y;var ph=window.matchMedia?window.matchMedia("(max-width:860px)").matches:false;
-    if(!ph||y<60||document.body.classList.contains("hmhome")){document.body.classList.remove("navhide");acc=0;return}
+    if(y<60||document.body.classList.contains("hmhome")||document.body.classList.contains("atfsopen")){document.body.classList.remove("navhide");acc=0;return}
     if(window.innerHeight+y>=document.documentElement.scrollHeight-4){document.body.classList.remove("navhide");acc=0;return}
     if((d>0&&acc<0)||(d<0&&acc>0))acc=0;acc+=d;if(acc>28)document.body.classList.add("navhide");else if(acc<-14)document.body.classList.remove("navhide")},{passive:true})}
 
