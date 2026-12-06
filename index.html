@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="9df92f6374a6">
+<meta name="ns-version" content="1755213f7485">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -6014,7 +6014,7 @@ function atTwoCol(){return window.innerWidth>=1000}
 function atToView(){if(AT.fs)return;var v=document.querySelector("#anatPage .atview");if(!v)return;var vr=v.getBoundingClientRect(),hb=document.querySelector(".head");if(vr.top>=(hb?hb.getBoundingClientRect().bottom:0)-1&&vr.bottom<=window.innerHeight+1)return;var hd=document.querySelector(".head"),off=8;if(hd){var hr=hd.getBoundingClientRect(),cs=window.getComputedStyle(hd);if(cs.position==="sticky"||cs.position==="fixed")off+=Math.max(0,hr.bottom)}var y=(window.pageYOffset||document.documentElement.scrollTop||0)+v.getBoundingClientRect().top-off;try{window.scrollTo({top:Math.max(0,y),behavior:"smooth"})}catch(e){window.scrollTo(0,Math.max(0,y))}}
 function atCap(){var c=$("atCap");if(!c)return;var a=atSelOn();c.hidden=!a;c.innerHTML="";if(a){c.appendChild(el("b",null,a.n));c.appendChild(el("span",null,a.r))}if(typeof capFit==="function")capFit(c)}
 // Head & neck / spinal cord switch
-function atSetMode(m){AT.mode=m;nsUiSave("am",m);ATV=m==="s"?ATV_S:ATV_H;ATA=m==="s"?ATA_S:ATA_H;ATL=m==="s"?ATL_S:ATL_H;AT.sel=null;AT.vs=null;AT.prev=null;AT.flt=null;AT.emb=null;AT.hov=null;var d=ATDEF[m];AT.yaw=d.yaw;AT.pitch=d.pitch;AT.zoom=d.zoom;
+function atSetMode(m){AT.mode=m;nsUiSave("am",m);ATV=m==="s"?ATV_S:ATV_H;ATA=m==="s"?ATA_S:ATA_H;ATL=m==="s"?ATL_S:ATL_H;AT.sel=null;AT.vs=null;AT.prev=null;AT.flt=null;AT.emb=null;AT.hov=null;var d=ATDEF[m];AT.yaw=d.yaw;AT.pitch=d.pitch;AT.zoom=d.zoom;AT.fx=null;AT.fy=null;
   [].forEach.call(document.querySelectorAll("[data-am]"),function(b){var on=b.getAttribute("data-am")===m;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false")});
   var vl=$("atVeinL");if(vl)vl.hidden=m==="s";atKeyRender();
   atRender()}
@@ -6062,7 +6062,7 @@ function atInfo(){var box=$("atInfo");box.innerHTML="";var a=atSelOn();
   box.appendChild(el("p","dnote","Three regions along the skull base carry most of them: the orbit, the petrous–cavernous region and the upper neck. They often do not show on routine angiograms and open up when flow changes (a wedged catheter, embolization, or a high-flow lesion). Tap a yellow dot in the model or choose one below."))}
 function atList(){var box=$("atList");box.innerHTML="";["o","c","v","f","s"].forEach(function(g){var A=ATA.filter(function(a){return a.g===g&&atFltOk(a)});if(!A.length)return;var sec=el("div","atgrp");sec.appendChild(el("h3",null,ATG[g]));var r=el("div","atchips");
   A.forEach(function(a){var b=el("button","v3b"+(AT.sel===a.id?" on":""),a.n);b.type="button";b.setAttribute("aria-pressed",AT.sel===a.id?"true":"false");b.onclick=function(){AT.sel=AT.sel===a.id?null:a.id;AT.vs=null;atRender();atToView()};r.appendChild(b)});sec.appendChild(r);box.appendChild(sec)})}
-function atRender(){var on=AT.sel||AT.vs;if(on&&!AT.prev)AT.prev={yaw:AT.yaw,pitch:AT.pitch,zoom:AT.zoom,fx:AT.fx,fy:AT.fy};if(!on)AT.prev=null;AT.fx=null;AT.fy=null;if((AT.sel||AT.vs)&&AT.zoom<2.2)AT.zoom=2.2;atDraw();atInfo();atList();atFltRender();atEmbRender();$("atBack").hidden=!(AT.sel||AT.vs);atCap()}
+function atRender(){var on=AT.sel||AT.vs;if(on&&!AT.prev)AT.prev={yaw:AT.yaw,pitch:AT.pitch,zoom:AT.zoom,fx:AT.fx,fy:AT.fy};if(!on)AT.prev=null;atDraw();atInfo();atList();atFltRender();atEmbRender();$("atBack").hidden=!(AT.sel||AT.vs);atCap()}
 function atOpen(){if($("tvW")&&!$("tvW").hidden)setTimeout(tvRender,30);setTimeout(atRender,0)}
 function atFs(on){if(on!==AT.fs&&typeof fsKeep==="function")fsKeep(on);setTimeout(function(){var c=$("atCap");if(c&&!c.hidden&&typeof capFit==="function")capFit(c)},120);var v=AT.fsV||document.querySelector("#atDanW .atview");if(!v)return;AT.fsV=v;if(on&&!AT.fsPh){AT.fsPh=document.createComment("atview");v.parentNode.insertBefore(AT.fsPh,v);document.body.appendChild(v)}else if(!on&&AT.fsPh){AT.fsPh.parentNode.insertBefore(v,AT.fsPh);AT.fsPh.parentNode.removeChild(AT.fsPh);AT.fsPh=null}AT.fs=on;v.classList.toggle("atfs",on);document.body.classList.toggle("atfsopen",on);document.documentElement.style.overflow=on?"hidden":"";document.documentElement.style.scrollbarGutter=on?"auto":"";var b=$("atFs");b.setAttribute("aria-pressed",on?"true":"false");b.setAttribute("aria-label",on?"Exit full screen":"Full screen");
   try{if(on&&v.requestFullscreen&&!document.fullscreenElement)v.requestFullscreen().catch(function(){});else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(function(){})}catch(x){}
