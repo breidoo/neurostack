@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="153d16ce914f">
+<meta name="ns-version" content="1055af1b0a62">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -247,7 +247,7 @@ main{padding-bottom:10px}.bottom{padding-top:22px}
 .shnat{display:inline-flex;align-items:center;gap:7px}.shnat .ic{color:var(--accent)}
 .shrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.shrow>*{justify-content:center;padding:0 6px;min-height:46px;font-size:14.5px;white-space:nowrap;margin:0;width:auto}.shrow .ic{width:17px;height:17px}.shrow [hidden]{display:none}
 /* The header stays at the top while scrolling, so "Saved stacks" is always there and its panel always opens just under it. */
-.head{position:sticky;top:0;z-index:45;background:var(--bg);padding-top:8px;padding-bottom:8px;margin-top:-8px;transition:top .22s ease}@supports(padding-top:env(safe-area-inset-top)){.head{padding-top:calc(8px + env(safe-area-inset-top,0px));margin-top:calc(-8px - env(safe-area-inset-top,0px))}body main{padding-top:calc(16px + env(safe-area-inset-top,0px))}}@supports(background:color-mix(in srgb,red 50%,transparent)){.head{background:transparent}.head::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:color-mix(in srgb,var(--surface) 35%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4)}}
+.head{position:sticky;top:0;z-index:45;background:var(--bg);padding-top:4px;padding-bottom:8px;margin-top:-16px;transition:top .22s ease}@supports(padding-top:env(safe-area-inset-top)){.head{padding-top:calc(4px + env(safe-area-inset-top,0px));margin-top:calc(-16px - env(safe-area-inset-top,0px))}body main{padding-top:calc(16px + env(safe-area-inset-top,0px))}}@supports(background:color-mix(in srgb,red 50%,transparent)){.head{background:transparent}.head::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:color-mix(in srgb,var(--surface) 35%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4)}}
 /* The header's background reaches past its edges, so outlines of boxes scrolling underneath never show beside it. */
 .head:before{content:"";position:absolute;top:0;bottom:0;left:-16px;right:-16px;background:var(--bg);z-index:-1;pointer-events:none}
 .rqcnt{text-align:right;margin:4px 0 0}.rqcap{margin-top:8px}.rqcap:empty{display:none}.rqpriv{margin:6px 0 0}
@@ -431,7 +431,7 @@ body .hbtns .hbtn:active{transform:scale(.88)}
 body .hbtns .hbtn.on{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.08)}
 }
 .hbtn,.btn,.seg{transition-property:background,color,border-color,transform,box-shadow}
-.head::before{top:calc(-80px - env(safe-area-inset-top,0px));border-radius:0 0 26px 26px;border:1px solid rgba(255,255,255,.12);border-top:0;box-shadow:inset 0 -1px 0 rgba(255,255,255,.1),0 8px 24px rgba(0,0,0,.25)}@media(min-width:861px){.head::before{left:-14px;right:-14px}}
+.head::before{top:calc(-80px - env(safe-area-inset-top,0px));border-radius:0 0 26px 26px;border:1px solid rgba(255,255,255,.12);border-top:0;box-shadow:inset 0 -1px 0 rgba(255,255,255,.1),0 8px 24px rgba(0,0,0,.25)}@media(min-width:861px){.head::before{left:-14px;right:-14px}body .head{padding-top:calc(10px + env(safe-area-inset-top,0px))}}
 html.lgx .head::before{-webkit-backdrop-filter:url(#nsLiquid) blur(16px) saturate(1.9) brightness(1.04);backdrop-filter:url(#nsLiquid) blur(16px) saturate(1.9) brightness(1.04)}
 @media(max-width:860px){html.lgx body .hbtns{backdrop-filter:url(#nsLiquid) blur(16px) saturate(1.9) brightness(1.04)}}
 </style>
