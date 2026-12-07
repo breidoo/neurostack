@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="5263c70289b8">
+<meta name="ns-version" content="bf2f8bce5524">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -458,6 +458,24 @@ html.lgx .head::before{-webkit-backdrop-filter:url(#nsLiquid) blur(16px) saturat
 #side .sbtns{flex:0 0 auto;flex-direction:column;align-items:stretch;gap:6px;flex-wrap:nowrap}
 #side .sbtns button{min-height:34px;padding:4px 12px;font-size:13px;border-radius:10px}
 #side .sren{width:100%;text-align:right}
+
+/* Variant anatomy tab */
+#varW .littop{margin-top:4px}
+.varsec{--lc:#8b7cff}
+.varit h3{padding-right:0}
+.varp{display:inline-block;margin:2px 0 8px;padding:4px 10px;border-radius:10px;font-size:13px;font-weight:600;color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+.varit .litr b{color:var(--ink)}
+.vsrc{font-size:12px;color:var(--muted);margin-top:14px}.vsrc summary{cursor:pointer;min-height:32px;font-size:13px}.varsrc{padding-left:18px;font-size:13px;line-height:1.5}
+.varsrc li{margin-bottom:6px;overflow-wrap:anywhere}
+.varsec[hidden],.varit[hidden]{display:none}
+
+.varfig{margin:2px 0 10px}
+.vsv{width:100%;max-width:420px;height:auto;display:block;background:color-mix(in srgb,var(--bg) 65%,transparent);border:1px solid var(--line);border-radius:12px}
+.vsv path,.vsv circle,.vsv ellipse{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.vsv .n{stroke:#8d97ab}.vsv .v{stroke:#ff9f43}.vsv .x{stroke:#8d97ab;stroke-dasharray:3 3;opacity:.75}.vsv .xv{stroke:#ff9f43;stroke-dasharray:3 3}
+.vsv .s{stroke:#66708a;stroke-dasharray:2 3}.vsv .sf{fill:color-mix(in srgb,#66708a 28%,transparent);stroke:#66708a;stroke-width:1}.vsv .vf{fill:#ff9f43;stroke:none}
+.vsv text{fill:var(--muted);font:600 8.5px system-ui,-apple-system,sans-serif}.vsv text.tv{fill:#ff9f43}
+b.vleg{color:#ff9f43}
 </style>
 </head>
 <body>
@@ -781,7 +799,7 @@ html.lgx .head::before{-webkit-backdrop-filter:url(#nsLiquid) blur(16px) saturat
 
 <section id="anatPage" class="wbpage" aria-label="Anatomy" hidden>
   <div class="wbhead"><h1 class="wbtitle">Neurovascular anatomy</h1></div>
-  <div class="siztabs littabs attabs" role="group" aria-label="Anatomy topic"><button class="v3b on" data-at="dan" type="button" aria-pressed="true">Dangerous anastomoses</button><button class="v3b" data-at="art" type="button" aria-pressed="false">Arterial territories</button><button class="v3b" data-at="ven" type="button" aria-pressed="false">Venous drainage</button></div>
+  <div class="siztabs littabs attabs" role="group" aria-label="Anatomy topic"><button class="v3b on" data-at="dan" type="button" aria-pressed="true">Dangerous anastomoses</button><button class="v3b" data-at="art" type="button" aria-pressed="false">Arterial territories</button><button class="v3b" data-at="ven" type="button" aria-pressed="false">Venous drainage</button><button class="v3b" data-at="var" type="button" aria-pressed="false">Variant anatomy</button></div>
   <div id="atDanW">
   <p class="dnote">Drag to rotate (on a phone: touch and hold for a moment, then drag), pinch or use + and − to zoom, move with two fingers, and tap a yellow dot to open that anastomosis (or tap a vessel). You can also choose one from the list below.</p>
   <div class="atgrid"><div class="atleft">
@@ -812,6 +830,13 @@ html.lgx .head::before{-webkit-backdrop-filter:url(#nsLiquid) blur(16px) saturat
     <div id="tvInfo" class="atinfo" aria-live="polite"></div>
   <div id="tvList"></div>
   </div></div>
+  </div>
+<div id="varW" hidden>
+  <p class="dnote">Neurovascular variants that matter during angiography and intervention, grouped by region. Each entry gives how common it is, what it looks like and why it matters for the procedure. Figures come from the numbered sources; where no source is given, the frequency is described in words only. In the drawings, <b class="vleg">orange</b> is the variant, grey the usual anatomy and dashed vessels are small or absent; they are schematic and not to scale.</p>
+  <div class="littop"><div class="litsearch"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="varQ" class="fin" type="search" placeholder="Search variants" autocomplete="off" aria-label="Search variants"><button type="button" class="qx" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div></div>
+  <p id="varCount" class="dnote" role="status"></p>
+  <div id="varList"></div>
+  <details class="vsrc"><summary>Variant sources</summary><ol id="varSrc" class="varsrc"></ol><p class="dnote">Summaries are written for NeuroStack; no text from the sources is reproduced. Prevalence depends on the population, the imaging method and the definition used, so figures are approximate.</p></details>
   </div>
 <details class="wbsrc"><summary>Sources</summary><ul>
     <li>Geibprasert S, Pongpech S, Armstrong D, Krings T. Dangerous extracranial–intracranial anastomoses and supply to the cranial nerves: vessels the neurointerventionalist needs to know. AJNR Am J Neuroradiol 2009;30(8):1459–1468. doi:10.3174/ajnr.A1500. The three regions, the anastomotic routes and the cranial nerve supply.</li>
@@ -5691,6 +5716,8 @@ function gsIndex(){var I=[],P=function(t,s,k,go){var g={Meds:"md",Predict:"pd",A
   [[ATA_H,"h"],[ATA_S,"s"]].forEach(function(z){z[0].forEach(function(a){I.push({g:"an",t:a.n,s:"Anatomy · "+(ATG[a.g]||""),k:(a.n+" "+a.a+" "+a.b+" "+a.via+" "+(a.cn||"")).toLowerCase(),w:2,go:function(){pageOpen("#anatomy");if(AT.mode!==z[1])atSetMode(z[1]);AT.sel=a.id;AT.vs=null;atRender();setTimeout(atToView,60)}})})});
   [["art",TVAR,TVA],["ven",TVVE,TVV]].forEach(function(z){z[1].forEach(function(v){if(!v[6].length)return;I.push({g:"an",t:v[1],s:"Anatomy · "+(z[0]==="art"?"Arterial territories":"Venous drainage"),k:(v[1]+" "+v[2]+" "+v[8]).toLowerCase(),w:2,go:function(){pageOpen("#anatomy");atTabSet(z[0]);TS.mode="b";TS.sel={k:"v",id:v[0]};tsJump();tsRender();setTimeout(tsToView,60)}})});
     Object.keys(z[2]).forEach(function(k){if(+k>=(z[0]==="art"?31:14))return;var nm=z[0]==="art"?z[2][k][0]:z[2][k],inf=(z[0]==="art"?TVAI:TVVI)[k]||{};I.push({g:"an",t:nm,s:"Anatomy · "+(z[0]==="art"?"Arterial territory":"Venous drainage territory"),k:(nm+" "+(inf.s||"")).toLowerCase(),w:2,go:function(){pageOpen("#anatomy");atTabSet(z[0]);TS.mode="b";TS.sel={k:"r",id:+k};tsJump();tsRender();setTimeout(tsToView,60)}})})});
+  P("Variant anatomy","Anatomy","variants anomalies normal variants embryology",function(){pageOpen("#anatomy");atTabSet("var")});
+  VARD.forEach(function(sec){sec.v.forEach(function(v){I.push({g:"an",t:v.n,s:"Anatomy · Variant · "+sec.g,k:(v.n+" "+sec.g+" "+(v.k||"")).toLowerCase(),w:2,go:function(){varShow(v.n)}})})});
   LITD.forEach(function(sec){sec.t.forEach(function(t){I.push({g:"tr",t:t.n+" ("+t.y+")",s:"Trial · "+sec.s,k:(t.n+" "+t.y+" "+sec.s+" "+t.q).toLowerCase(),w:1,go:function(){pageOpen("#literature");var q=$("litQ");if(q){q.value=t.n;q.dispatchEvent(new Event("input",{bubbles:true}))}}})})});
   // spinal cord territories and vessels, and the main (simple) territory groups: built from the viewer data, so new data appears automatically
   [["art",TVSA,TVSAR,TSSAN],["ven",TVSV,TVSVE,TSSVN]].forEach(function(z){var lab=z[0]==="art"?"Arterial territories":"Venous drainage";
@@ -6006,7 +6033,7 @@ function vHint(v,kind){vHint.seen=vHint.seen||{};if(!v||!v.offsetWidth||vHint.se
   v.appendChild(d);requestAnimationFrame(function(){d.classList.add("on")});
   // the hint stays until this viewer is used for the first time (this visit), then it is not shown again
   if(!v.vhB){v.vhB=1;var cv=v.querySelector("canvas");if(cv)cv.addEventListener("pointerdown",function(){vHint.seen[v.vhK]=1;[].forEach.call(v.querySelectorAll(".vhint"),function(o){o.classList.remove("on");setTimeout(function(){if(o.parentNode)o.parentNode.removeChild(o)},300)})})}v.vhK=kind}
-function anHint(t){setTimeout(function(){if($("anatPage").hidden)return;[].forEach.call(document.querySelectorAll(".vhint"),function(o){o.parentNode.removeChild(o)});t=t||(!$("atDanW").hidden?"dan":TS.tab);if(t==="dan")vHint(document.querySelector("#atDanW .atview"),"rotate");else vHint(document.querySelector(".tvview"),"scroll")},250)}
+function anHint(t){setTimeout(function(){if($("anatPage").hidden)return;[].forEach.call(document.querySelectorAll(".vhint"),function(o){o.parentNode.removeChild(o)});t=t||(!$("atDanW").hidden?"dan":$("varW")&&!$("varW").hidden?"var":TS.tab);if(t==="var")return;if(t==="dan")vHint(document.querySelector("#atDanW .atview"),"rotate");else vHint(document.querySelector(".tvview"),"scroll")},250)}
 function capTap(c){if(!c||c.capT)return;c.capT=1;c.addEventListener("click",function(e){e.stopPropagation();c.classList.toggle("open")})}
 function capFit(c){capTap(c);c&&c.classList.remove("open");var v=c&&c.parentNode;if(!v)return 0;c.classList.remove("cbot");c.style.left=c.style.right=c.style.top=c.style.width=c.style.maxWidth="";if(c.hidden)return 0;
   var mq=function(q){try{return window.matchMedia(q).matches}catch(x){return false}},fs=v.classList.contains("atfs"),tv=v.classList.contains("tvview"),vr=v.getBoundingClientRect();
@@ -6054,7 +6081,7 @@ function tsBind(){var cv=$("tsCv");if(!cv)return;var xy=function(e){var r=cv.get
   var reFit=function(){if($("tvW")&&!$("tvW").hidden&&!$("anatPage").hidden){tsDraw();tsCap()}if(typeof atDraw==="function"&&$("atDanW")&&!$("atDanW").hidden&&!$("anatPage").hidden){try{atDraw()}catch(x){}}var ac=$("atCap");if(ac&&!ac.hidden)capFit(ac)};window.addEventListener("orientationchange",function(){[80,250,500,900].forEach(function(t){setTimeout(reFit,t)})});if(window.visualViewport)window.visualViewport.addEventListener("resize",function(){setTimeout(reFit,50)});try{if(window.ResizeObserver){var ro=new ResizeObserver(function(){reFit()});ro.observe(document.querySelector(".tvview"));ro.observe(document.querySelector("#atDanW .atview"))}}catch(x){}
   window.addEventListener("resize",function(){setTimeout(reFit,120);if($("tvW")&&!$("tvW").hidden&&!$("anatPage").hidden){tsDraw();tsCap()}var ac=$("atCap");if(ac&&!ac.hidden)capFit(ac)})}
 function atTabSet(t){[].forEach.call(document.querySelectorAll("[data-at]"),function(b){var on=b.getAttribute("data-at")===t;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false")});
-  $("atDanW").hidden=t!=="dan";$("tvW").hidden=t==="dan";nsUiSave("at",t);if(t==="dan"){if(AT.fs)atFs(false);if(TS.fs)tsFs(false);atRender()}else tvTab(t);anHint(t)}
+  $("atDanW").hidden=t!=="dan";$("tvW").hidden=t==="dan"||t==="var";if($("varW"))$("varW").hidden=t!=="var";nsUiSave("at",t);if(t==="dan"||t==="var"){if(AT.fs)atFs(false);if(TS.fs)tsFs(false)}if(t==="dan")atRender();else if(t==="var")varOpen();else tvTab(t);anHint(t)}
 
 function atTwoCol(){return window.innerWidth>=1000}
 function atToView(){if(AT.fs)return;var v=document.querySelector("#anatPage .atview");if(!v)return;var vr=v.getBoundingClientRect(),hb=document.querySelector(".head");if(vr.top>=(hb?hb.getBoundingClientRect().bottom:0)-1&&vr.bottom<=window.innerHeight+1)return;var hd=document.querySelector(".head"),off=8;if(hd){var hr=hd.getBoundingClientRect(),cs=window.getComputedStyle(hd);if(cs.position==="sticky"||cs.position==="fixed")off+=Math.max(0,hr.bottom)}var y=(window.pageYOffset||document.documentElement.scrollTop||0)+v.getBoundingClientRect().top-off;try{window.scrollTo({top:Math.max(0,y),behavior:"smooth"})}catch(e){window.scrollTo(0,Math.max(0,y))}}
@@ -6228,6 +6255,240 @@ function litFilter(){var q=$("litQ").value.trim().toLowerCase(),words=q.split(/\
     n+=k;d.hidden=!k;d.open=q?(k>0&&k<=40):false;d.querySelector(".litn").textContent=q?String(k):String(d.querySelectorAll(".littr").length)});
   [].forEach.call(document.querySelectorAll("#litList .litpart"),function(h){var x=h.nextElementSibling,any=false;while(x&&!x.classList.contains("litpart")){if(!x.hidden)any=true;x=x.nextElementSibling}h.hidden=!any});
   $("litCount").textContent=q?(n?n+" result"+(n>1?"s":""):"No results"):""}
+// Variant anatomy schematics: hand-drawn SVG, not to scale. Orange = the variant, grey = usual anatomy, dashed = small or absent.
+// Command list: [cls,d,width] path (n normal, v variant, x absent/small, xv variant dashed, s structure); ["sf",d] filled structure; ["vf",d] filled variant;
+// ["t",x,y,text,anchor,isVariant] label; ["c",cx,cy,r,cls,w] circle; ["e",cx,cy,rx,ry,cls,w] ellipse; ["g",transform,list] group.
+function vEsc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function vEls(L){var h="";L.forEach(function(c){var k=c[0];
+  if(k==="t")h+='<text x="'+c[1]+'" y="'+c[2]+'" text-anchor="'+(c[4]||"middle")+'"'+(c[5]?' class="tv"':"")+">"+vEsc(c[3])+"</text>";
+  else if(k==="c")h+='<circle class="'+(c[4]||"n")+'" cx="'+c[1]+'" cy="'+c[2]+'" r="'+c[3]+'" stroke-width="'+(c[5]||2)+'"/>';
+  else if(k==="e")h+='<ellipse class="'+(c[5]||"s")+'" cx="'+c[1]+'" cy="'+c[2]+'" rx="'+c[3]+'" ry="'+c[4]+'" stroke-width="'+(c[6]||1.2)+'"/>';
+  else if(k==="g")h+='<g transform="'+c[1]+'">'+vEls(c[2])+"</g>";
+  else if(k==="sf"||k==="vf")h+='<path class="'+k+'" d="'+c[1]+'"/>';
+  else h+='<path class="'+k+'" d="'+c[1]+'" stroke-width="'+(c[2]||3)+'"/>'});return h}
+function vSvg(L,cap){return '<svg class="vsv" viewBox="0 0 240 150" role="img" aria-label="'+vEsc(cap)+' (schematic)">'+vEls(L)+"</svg>"}
+// a template is an ordered map of named parts; m overrides parts (null removes, a list replaces), x adds extra commands
+function vTpl(base,m,x){var L=[],dr=(m&&m.drop)||[];Object.keys(base).forEach(function(k){var v=m&&k in m?m[k]:base[k];if(v)L.push.apply(L,v[0]&&typeof v[0]==="object"?v:[v])});L=L.filter(function(c){return !(c[0]==="t"&&dr.indexOf(c[3])>-1)});return L.concat(x||[])}
+var VT={
+arch:{ao:["n","M58 146 L58 96 C58 52 182 52 182 96 L182 146",11],bct:["n","M88 67 L78 42",6],rsa:["n","M78 42 C60 36 35 36 18 52",5],rcca:["n","M78 42 L72 6",4.5],rva:["n","M44 37 L48 6",3],
+  lcca:["n","M120 63 L122 6",4.5],lsa:["n","M150 66 C160 44 190 36 222 52",5],lva:["n","M180 40 L174 6",3],
+  tl:[["t",30,142,"Asc. aorta"],["t",210,142,"Desc. aorta"],["t",40,16,"RVA","end"],["t",82,22,"RCCA","start"],["t",116,36,"LCCA","end"],["t",182,18,"LVA","start"],["t",22,66,"RSA"],["t",218,66,"LSA"],["t",70,58,"BCT","end"]]},
+neck:function(yb,c){c=c||"n";return [[c,"M130 148 L130 "+yb,5],[c,"M130 "+yb+" C134 "+(yb-6)+" 148 "+(yb-16)+" 150 "+Math.max(yb-34,24)+" L150 14",4],[c,"M130 "+yb+" C124 "+(yb-6)+" 110 "+(yb-16)+" 106 "+Math.max(yb-34,24)+" L100 14",3.5]]},
+skull:{ica:["n","M90 148 L90 100 C90 88 84 84 74 76 C62 68 56 58 64 50 C72 42 84 52 80 40 L84 28",4],ba:["n","M150 100 L150 34",4],var_:["n","M164 148 C160 125 156 108 150 100",3],val:["n","M138 148 C142 125 146 108 150 100",3],
+  pca:["n","M150 34 C140 28 120 26 104 26",3],sca:["n","M150 44 C140 44 130 46 120 50",2],aica:["n","M150 72 C140 74 132 78 126 82",2],pcom:["n","M83 32 C90 28 98 27 104 26",2],
+  tl:[["t",96,140,"ICA","start"],["t",156,40,"BA","start"],["t",168,140,"VA","start"],["t",104,20,"PCA"],["t",116,52,"SCA","end"],["t",122,86,"AICA","end"],["t",30,146,"Lateral view","start"]]},
+cow:{ica:[["c",88,72,4,"n",3],["c",152,72,4,"n",3]],a1r:["n","M88 72 L108 42",3],a1l:["n","M152 72 L132 42",3],acom:["n","M108 42 L132 42",2.5],a2r:["n","M108 42 L104 8",3],a2l:["n","M132 42 L136 8",3],
+  m1r:["n","M88 72 C70 70 45 66 18 60",3.5],m1l:["n","M152 72 C170 70 195 66 222 60",3.5],pcomr:["n","M88 72 L96 112",2],pcoml:["n","M152 72 L144 112",2],p1r:["n","M120 118 L96 112",3],p1l:["n","M120 118 L144 112",3],
+  p2r:["n","M96 112 C80 120 60 130 36 138",3],p2l:["n","M144 112 C160 120 180 130 204 138",3],ba:["n","M120 118 L120 148",4],scar:["n","M120 128 C108 131 94 134 82 140",2],scal:["n","M120 128 C132 131 146 134 158 140",2],
+  tl:[["t",76,84,"ICA","end"],["t",120,36,"AComA"],["t",98,10,"A2","end"],["t",26,54,"MCA","start"],["t",84,100,"PComA","end"],["t",108,126,"P1","end"],["t",42,130,"PCA"],["t",126,146,"BA","start"]]},
+vb:{var_:["n","M92 148 C96 125 104 105 116 96",3.5],val:["n","M148 148 C144 125 136 105 124 96",3.5],ba:["n","M120 96 L120 30",4.5],pcar:["n","M120 30 C100 26 80 26 60 20",3],pcal:["n","M120 30 C140 26 160 26 180 20",3],
+  scar:["n","M120 40 C104 42 88 44 72 42",2],scal:["n","M120 40 C136 42 152 44 168 42",2],aicar:["n","M120 76 C106 80 92 82 80 82",2],aical:["n","M120 76 C134 80 148 82 160 82",2],
+  picar:["n","M101 112 C90 116 78 124 70 132",2],pical:["n","M139 112 C150 116 162 124 170 132",2],
+  tl:[["t",186,22,"PCA","start"],["t",174,44,"SCA","start"],["t",166,86,"AICA","start"],["t",176,134,"PICA","start"],["t",126,64,"BA","start"],["t",152,146,"VA","start"],["t",6,10,"AP view","start"]]},
+sinus:{sss:["n","M120 6 L120 58",5],tor:["c",120,62,5,"n",3],tsr:["n","M115 62 C90 62 60 64 40 72",5],tsl:["n","M125 62 C150 62 180 64 200 72",5],ssr:["n","M40 72 C30 84 32 104 44 116",5],ssl:["n","M200 72 C210 84 208 104 196 116",5],
+  ijr:["n","M44 116 L46 148",5],ijl:["n","M196 116 L194 148",5],
+  tl:[["t",126,14,"SSS","start"],["t",132,76,"torcula","start"],["t",70,56,"TS"],["t",24,96,"SS","end"],["t",52,144,"IJV","start"],["t",236,10,"posterior view","end"]]},
+lat:{brain:["e",120,78,104,62,"s",1.2],sss:["n","M22 70 C30 22 150 4 210 60",4],tor:["c",212,70,4,"n",2.5],ts:["n","M212 70 C192 96 162 104 140 110",4],st:["n","M212 70 C192 66 172 64 154 62",3.5],
+  icv:["n","M152 62 C132 58 112 58 96 62",2],bvr:["n","M152 64 C140 74 122 84 104 90",2],
+  tl:[["t",60,26,"SSS","end"],["t",200,112,"TS","end"],["t",178,58,"straight sinus","middle"],["t",96,56,"ICV","end"],["t",6,146,"lateral view","start"]]}
+};
+function vArch(m,x){return vTpl(VT.arch,m,x)}
+function vCow(m,x){return vTpl(VT.cow,m,x)}
+function vVb(m,x){return vTpl(VT.vb,m,x)}
+function vSkull(m,x){return vTpl(VT.skull,m,x)}
+function vSinus(m,x){return vTpl(VT.sinus,m,x)}
+function vLat(m,x){return vTpl(VT.lat,m,x)}
+var vSkb=[["s","M60 14 L200 14",1],["t",58,12,"skull base","end"]];
+function vNeck(x,yb,cls){return vSkb.concat(VT.neck(yb||74,cls),[["t",138,140,"CCA","start"],["t",156,30,"ICA","start"],["t",96,30,"ECA","end"],["t",6,146,"lateral view","start"]],x||[])}
+// lateral skull for the orbit and middle meningeal artery
+var vOrb={orb:["e",44,56,20,16,"s",1.2],ica:["n","M120 148 L120 100 C120 94 110 90 100 90 C80 90 70 80 78 70 C84 62 96 66 92 58 L96 44",4],oph:["n","M90 60 C80 58 70 56 62 55",2.5],
+  eca:["n","M146 148 L146 112",4],max:["n","M146 112 C130 114 110 118 92 122",3],mma:["n","M126 115 C128 95 132 72 150 44 C160 28 176 20 196 16",2.5],
+  tl:[["t",44,82,"orbit"],["t",126,140,"ICA","start"],["t",152,138,"ECA","start"],["t",86,130,"maxillary","start"],["t",198,26,"MMA","end"],["t",60,46,"ophthalmic","start"]]};
+function vO(m,x){return vTpl(vOrb,m,x)}
+var VIMG={
+"Bovine arch (common origin of the brachiocephalic trunk and left CCA)":vArch({lcca:["v","M86 66 C96 52 114 40 120 6",4.5],drop:["LCCA"]},[["t",120,120,"LCCA from the trunk",0,1]]),
+"Left vertebral artery from the aortic arch":vArch({lva:["x","M180 40 L174 6",2]},[["v","M135 64 L148 6",3],["t",120,120,"LVA from the arch",0,1]]),
+"Aberrant right subclavian artery (arteria lusoria)":vArch({bct:null,rsa:["x","M78 42 C60 36 35 36 18 52",2],rcca:["n","M86 68 L74 6",4.5],rva:null,drop:["BCT"]},[["v","M182 104 C150 112 70 72 42 44 C34 38 26 44 18 52",5],["n","M42 44 L46 6",3],["t",120,126,"ARSA (retro-oesophageal)",0,1]]),
+"Right aortic arch":[["g","translate(240 0) scale(-1 1)",vTpl(VT.arch,{tl:null})],["t",200,142,"Asc. aorta"],["t",30,142,"Desc. aorta"],["t",120,122,"right-sided arch",0,1]],
+"Radial artery anomalies (high bifurcation, radial loop, tortuosity)":[["n","M40 6 L40 70",4],["n","M40 70 L30 138",3],["n","M40 70 L50 138",3],["n","M120 6 L120 140",4],["v","M120 16 C112 30 110 60 110 138",2.5],["n","M200 6 L200 70",4],["n","M200 70 L210 138",3],["v","M200 70 C188 80 184 94 194 96 C204 98 206 84 196 84 C186 86 188 112 190 138",2.5],
+  ["t",40,148,"usual"],["t",120,148,"high origin",0,1],["t",200,148,"radial loop",0,1],["t",28,136,"R","end"],["t",54,136,"U","start"]],
+"High or low carotid bifurcation":[["g","translate(-60 0)",VT.neck(74,"n")],["g","translate(50 0)",VT.neck(34,"v")],["s","M10 14 L230 14",1],["t",60,120,"usual (C3–C4)","end"],["t",172,120,"high (C1–C2)","end",1]],
+"ICA kinks, coils and loops":vNeck([["v","M134 70 C142 56 168 62 162 48 C156 34 132 44 140 32 C146 24 150 20 150 14",4],["t",170,56,"coil / loop","start",1]].concat([["x","M130 74 C134 68 148 58 150 40 L150 14",1]])),
+"ICA agenesis, aplasia or hypoplasia":vSkb.concat([["n","M130 148 L130 74",5],["n","M130 74 C124 68 110 58 106 40 L100 14",3.5],["x","M132 74 C136 68 148 58 150 40 L150 14",2],["t",156,44,"ICA absent","start",1],["t",156,24,"no carotid canal","start",1],["t",138,140,"CCA","start"],["t",96,30,"ECA","end"]]),
+"Aberrant ICA through the middle ear":[["s","M10 60 L230 60",1],["t",12,56,"skull base","start"],["sf","M150 70 L194 70 L194 104 L150 104 Z"],["t",172,116,"middle ear"],["x","M120 148 L120 96 C120 84 110 80 96 78 L84 40",2.5],["v","M120 148 L126 112 C150 104 176 96 168 84 C160 74 112 80 96 78 L84 40",4],["t",112,130,"usual canal","end"],["t",140,140,"aberrant lateral course","start",1],["t",6,146,"frontal view","start"]],
+"Persistent stapedial artery":vO({mma:["n","M128 92 C132 72 150 44 196 16",2.5]},[["x","M126 115 L128 92",2],["v","M112 92 C112 104 120 108 126 100 L128 92",2],["c",118,106,3,"s",1.2],["v","M128 92 C132 72 150 44 196 16",2.5],["t",102,108,"stapedial a.","end",1],["t",140,96,"no foramen spinosum","start",1]]),
+"Ascending pharyngeal artery from the ICA":vNeck([["v","M134 72 C150 66 164 50 168 18",2],["t",172,44,"APA from ICA","start",1]]),
+"Occipital artery from the ICA or as part of a proatlantal artery":vNeck([["x","M124 66 C150 72 180 62 206 50",1.5],["v","M140 60 C160 64 186 56 210 44",2.5],["t",206,78,"OA from ICA","end",1]]),
+"Common trunks of ECA branches (linguofacial, thyrolingual)":vNeck([["v","M114 62 L100 60",3],["v","M100 60 C90 64 82 68 72 72",2],["v","M100 60 C92 52 84 46 74 42",2],["t",66,76,"lingual","end"],["t",66,42,"facial","end"],["t",100,100,"common trunk",0,1]]),
+"Ophthalmic artery from the middle meningeal artery":vO({oph:["x","M90 60 C80 58 70 56 62 55",1.5]},[["v","M132 70 C112 62 88 56 62 54",2.5],["t",236,76,"orbit supplied by MMA","end",1]]),
+"Middle meningeal artery from the ophthalmic artery":vO({mma:["x","M126 115 C128 95 132 72 150 44",1.5]},[["v","M70 55 C96 44 124 46 150 44 C160 28 176 20 196 16",2.5],["t",236,66,"MMA from ophthalmic","end",1]]),
+"Ophthalmic artery from the cavernous ICA (persistent dorsal ophthalmic) or double ophthalmic":vO({oph:["x","M90 60 C80 58 70 56 62 55",1.5]},[["v","M80 78 C72 72 66 64 60 58",2.5],["t",64,98,"from cavernous ICA","middle",1]]),
+"Persistent trigeminal artery":vSkull(null,[["v","M66 66 C90 62 120 60 150 60",3.5],["t",158,62,"trigeminal a.","start",1]]),
+"Persistent hypoglossal artery":vSkull({var_:["x","M164 148 C160 125 156 108 150 100",1.5],val:["x","M138 148 C142 125 146 108 150 100",1.5]},[["v","M90 124 C110 120 132 108 150 100",3.5],["t",170,116,"hypoglossal a.","start",1]]),
+"Proatlantal intersegmental artery (types I and II)":vSkull({val:["x","M138 148 C142 125 146 108 150 100",1.5]},[["v","M90 138 C112 144 140 130 158 120",3],["t",236,126,"proatlantal a.","end",1]]),
+"Persistent otic artery":vSkull(null,[["xv","M86 86 C108 86 130 84 150 84",2],["t",236,92,"otic a. (debated)","end",1]]),
+"Fetal posterior cerebral artery (fetal PCA)":vCow({pcoml:["v","M152 72 L144 112",4],p1l:["x","M120 118 L144 112",1.5]},[["t",160,98,"large PComA","start",1],["t",150,146,"small P1","start",1]]),
+"Hypoplastic or absent posterior communicating artery":vCow({pcoml:["xv","M152 72 L144 112",1.5]},[["t",160,98,"thin PComA","start",1]]),
+"Infundibulum (usually at the PComA origin)":vCow(null,[["vf","M154 76 L148 86 L160 86 Z"],["t",164,90,"infundibulum","start",1]]),
+"Hypoplastic or absent A1 segment":vCow({a1l:["xv","M152 72 L132 42",1.5]},[["t",150,52,"small A1","start",1]]),
+"Anterior communicating artery complex variants":vCow({acom:[["v","M108 40 L132 40",2],["v","M106 48 L134 48",2]]},[["t",120,60,"duplicated AComA",0,1]]),
+"Azygos anterior cerebral artery":vCow({a1r:["n","M88 72 L120 44",3],a1l:["n","M152 72 L120 44",3],acom:null,a2r:["v","M120 44 L120 8",4],a2l:null},[["t",126,24,"single A2","start",1]]),
+"Bihemispheric anterior cerebral artery":vCow({a2r:["x","M108 42 L104 8",1.5],a2l:["v","M132 42 L136 8",4]},[["v","M134 24 C122 18 110 14 100 12",2],["t",142,28,"dominant A2","start",1]]),
+"Median callosal artery (triplicated A2)":vCow(null,[["v","M120 42 L120 8",2],["t",150,22,"median artery","start",1]]),
+"Infraoptic course of the A1":vCow({a1l:["v","M152 72 L132 42",3]},[["sf","M124 58 L144 8 L136 6 L116 56 Z"],["t",150,22,"optic nerve","start"],["t",154,52,"A1 under the nerve","start",1]]),
+"Persistent primitive olfactory artery":vCow({a1l:null,a2l:null},[["s","M144 60 L148 6",1],["v","M152 72 C148 50 146 24 148 10 C142 4 136 8 136 18 L134 40 L132 42",2.5],["t",156,24,"olfactory course","start",1]]),
+"Hyperplastic anterior choroidal artery":vCow({p2l:["x","M144 112 C160 120 180 130 204 138",1.5]},[["v","M154 76 C162 98 178 120 202 136",3],["t",186,104,"large AChA","start",1]]),
+"Accessory middle cerebral artery":vCow(null,[["v","M142 57 C160 52 185 46 218 44",2],["t",236,38,"accessory MCA","end",1]]),
+"Duplicated middle cerebral artery":vCow(null,[["v","M152 78 C170 80 195 82 220 84",2],["t",236,98,"duplicated MCA","end",1]]),
+"MCA fenestration":vCow({m1l:[["n","M152 72 C160 71 165 70 170 69",3.5],["v","M170 69 C178 62 190 62 196 66",2.5],["v","M170 69 C178 76 190 72 196 66",2.5],["n","M196 66 C205 64 214 62 222 60",3.5]]},[["t",196,88,"fenestration",0,1]]),
+"Early bifurcation or trifurcation of the M1":vCow({m1l:[["n","M152 72 L166 71",3.5],["v","M166 71 C182 60 202 50 222 44",3],["v","M166 71 C182 78 202 86 222 92",3]]},[["t",200,106,"early bifurcation",0,1]]),
+"Twig-like (unfused) MCA":vCow({m1l:["x","M152 72 C170 70 195 66 222 60",1.5]},[["v","M154 70 C160 62 166 74 172 66 C178 58 184 72 190 64 C196 58 202 68 210 62",1.2],["v","M154 74 C160 80 168 70 174 78 C180 84 186 72 194 78 C200 82 206 74 214 72",1.2],["t",188,96,"small-vessel network",0,1]]),
+"Vertebral artery dominance and hypoplasia":vVb({var_:["v","M92 148 C96 125 104 105 116 96",1.5],val:["n","M148 148 C144 125 136 105 124 96",4.5]},[["t",80,120,"hypoplastic VA","end",1]]),
+"Vertebral artery ending in PICA":vVb({var_:["v","M92 148 C96 132 100 120 101 112",3],picar:["v","M101 112 C90 116 78 124 70 132",3]},[["x","M101 112 C106 104 110 100 116 96",1.5],["t",64,108,"ends in PICA","end",1]]),
+"Extradural PICA origin (C1 or C2)":vVb({picar:["x","M101 112 C90 116 78 124 70 132",1.5]},[["s","M30 108 L210 108",1],["t",206,104,"dura","end"],["v","M95 134 C82 128 72 118 70 106 C68 98 72 92 78 90",2.5],["t",64,130,"below dura","end",1]]),
+"Persistent first intersegmental artery":[["e",120,56,60,9,"s",1.2],["e",120,100,50,9,"s",1.2],["t",186,58,"C1","start"],["t",176,102,"C2","start"],["x","M50 148 L50 64 C50 40 100 40 120 44 L160 36",2],["v","M50 148 L50 84 C70 80 110 80 160 74",3],["t",120,30,"usual: over the C1 arch"],["t",120,92,"variant: under C1",0,1],["t",236,146,"lateral view","end"]],
+"Vertebral artery fenestration or duplication":vVb({var_:[["n","M92 148 L95 136",3.5],["v","M95 136 C86 126 96 112 104 106",3],["v","M95 136 C108 128 108 114 104 106",2],["n","M104 106 C108 100 112 98 116 96",3.5]]},[["t",80,124,"fenestration","end",1]]),
+"AICA–PICA common trunk or absent PICA":vVb({picar:["x","M101 112 C90 116 78 124 70 132",1.5],aicar:["v","M120 76 C104 82 90 94 82 106 C76 116 72 124 70 132",3]},[["t",76,96,"AICA–PICA trunk","end",1]]),
+"Basilar artery fenestration":vVb({ba:[["v","M120 96 C112 88 112 76 120 70",3],["v","M120 96 C128 88 128 76 120 70",3],["n","M120 70 L120 30",4.5]]},[["t",104,96,"fenestration","end",1]]),
+"Duplicated superior cerebellar artery":vVb(null,[["v","M120 48 C104 52 90 54 76 54",2],["t",70,58,"second SCA","end",1]]),
+"Artery of Percheron":vVb({drop:["AP view"]},[["e",98,10,9,4,"s",1.2],["e",142,10,9,4,"s",1.2],["v","M108 29 C108 20 112 16 120 14",2],["v","M120 14 C112 12 106 11 100 11",1.5],["v","M120 14 C128 12 134 11 140 11",1.5],["t",84,12,"thalami","end"],["t",104,40,"single trunk from P1","end",1]]),
+"Hypoplastic basilar artery":vVb({ba:["v","M120 96 L120 30",1.5],drop:["BA","AP view"]},[["n","M80 26 L76 4",3],["n","M160 26 L164 4",3],["t",72,8,"PComA","end"],["t",126,64,"thin BA","start",1]]),
+"Artery of Adamkiewicz (great anterior radiculomedullary artery)":[["n","M60 6 L60 148",10],["sf","M162 6 L178 6 L178 128 L172 146 L168 146 L162 128 Z"],["n","M170 6 L170 142",1.5],["n","M60 24 L100 24",1.5],["n","M60 44 L100 44",1.5],["n","M60 64 L100 64",1.5],["n","M60 84 L100 84",1.5],["n","M60 124 L100 124",1.5],["v","M60 104 L120 104 C140 104 150 82 162 72 C166 68 170 72 170 80",2.5],["t",40,108,"T10","end"],["t",40,28,"T6","end"],["t",40,128,"L1","end"],["t",70,12,"aorta","start"],["t",158,12,"cord","end"],["t",112,124,"artery of Adamkiewicz","start",1],["t",186,60,"ASA","start"]],
+"Low (lumbosacral) feeder of the conus":[["n","M60 6 L60 120",10],["n","M60 120 L40 148",7],["n","M60 120 L80 148",7],["sf","M162 6 L178 6 L178 100 L172 118 L168 118 L162 100 Z"],["n","M170 6 L170 116",1.5],["n","M60 40 L100 40",1.5],["n","M60 70 L100 70",1.5],["v","M78 138 C110 138 140 138 160 120 C166 114 170 116 170 112",2.5],["t",236,146,"low feeder (below L2 / iliac)","end",1],["t",186,112,"conus","start"],["t",70,12,"aorta","start"]],
+"Cervical spinal cord supply from neck arteries":[["sf","M112 6 L128 6 L128 148 L112 148 Z"],["n","M120 6 L120 148",1.5],["n","M60 148 L60 6",4],["n","M180 148 L180 6",4],["v","M60 50 C80 50 100 56 118 60",2],["v","M180 92 C160 92 140 98 122 102",2],["v","M40 148 C42 132 46 122 54 116 C74 112 100 118 118 122",2],["t",56,10,"VA","end"],["t",184,10,"VA","start"],["t",66,140,"asc. cervical","start",1],["t",132,14,"ASA","start"]],
+"Asymmetric or hypoplastic transverse sinus":vSinus({tsl:["xv","M125 62 C150 62 180 64 200 72",1.5],ssl:["x","M200 72 C210 84 208 104 196 116",2]},[["t",170,54,"small left TS",0,1]]),
+"Arachnoid granulations (including giant granulations)":vSinus(null,[["c",84,63,3,"vf",0],["c",64,66,4,"vf",0],["t",74,82,"granulations",0,1]]),
+"Variant torcula (high-split confluence)":vSinus({sss:["v","M120 6 L120 48 C118 58 110 62 100 62",5],tor:null,tsr:["n","M100 62 C80 62 60 64 40 72",5],tsl:["n","M140 62 C160 62 180 64 200 72",5]},[["v","M126 52 C128 58 132 62 140 62",3.5],["t",134,46,"straight sinus","start",1]]),
+"Occipital sinus":vSinus(null,[["v","M120 66 L120 118 C120 130 110 140 96 144",3],["t",126,110,"occipital sinus","start",1]]),
+"Persistent falcine sinus":vLat({st:["x","M212 70 C192 66 172 64 154 62",1.5]},[["v","M152 60 C150 42 146 28 140 16",3],["t",156,36,"falcine sinus","start",1]]),
+"Dominant superficial veins (Trolard, Labbé, superficial middle cerebral vein)":vLat({st:null,icv:null,bvr:null},[["n","M112 72 C110 52 106 32 102 14",2],["n","M132 74 C142 88 150 100 156 104",2],["v","M64 98 C84 86 104 78 128 72",3.5],["t",100,10,"Trolard","end"],["t",160,92,"Labbé","start"],["t",60,120,"superficial middle cerebral vein","start",1]]),
+"Basal vein of Rosenthal drainage variants":vLat({bvr:["x","M152 64 C140 74 122 84 104 90",1.5]},[["n","M140 110 C120 108 102 104 86 100",3],["v","M104 90 C114 98 124 104 134 108",2.5],["t",80,96,"basal vein","end"],["t",104,124,"to superior petrosal sinus",0,1]]),
+"Developmental venous anomaly (DVA)":[["e",120,80,100,60,"s",1.2],["n","M30 40 C70 12 170 12 210 40",4],["v","M80 70 L116 86",1],["v","M84 100 L116 88",1],["v","M100 112 L118 90",1],["v","M130 112 L122 90",1],["v","M150 100 L124 88",1],["v","M154 74 L124 86",1],["v","M136 62 L122 84",1],["v","M100 62 L118 84",1],["v","M120 86 C122 60 124 40 124 18",3],["t",130,48,"collecting vein","start",1],["t",120,130,"radiating medullary veins (caput medusae)",0,1]],
+"Sinus pericranii":[["s","M10 120 C30 16 210 16 230 120",1.2],["s","M26 120 C44 32 196 32 214 120",1.2],["c",120,46,6,"n",3],["v","M120 40 L120 22",2.5],["e",120,12,22,7,"v",2.5],["t",146,12,"scalp varix","start",1],["t",128,60,"sinus","start"],["t",60,70,"skull","end"]],
+"Enlarged emissary veins and high or dehiscent jugular bulb":vSinus(null,[["v","M34 94 L10 86",3],["v","M44 116 C38 104 46 96 54 106",3],["v","M204 104 L228 104",2.5],["t",12,80,"mastoid emissary","start",1],["t",58,100,"high bulb","start",1],["t",230,96,"condylar","end",1]])
+};
+// Variant anatomy: catalogue of neurovascular variants. Prevalence figures come only from the numbered sources (VARS); where no figure is given the frequency is described in words.
+var VARS=[
+["Popieluszko P, et al. A systematic review and meta-analysis of variations in branching patterns of the adult aortic arch. J Vasc Surg. 2018;68:298-306","https://doi.org/10.1016/j.jvs.2017.06.097"],
+["Murray A, Meguid EA. Anatomical variation in the branching pattern of the aortic arch: a literature review. Ir J Med Sci. 2023;192:1807-17","https://doi.org/10.1007/s11845-022-03196-3"],
+["Tudose RC, et al. The vertebral artery: a systematic review and a meta-analysis of the current literature. Diagnostics. 2023;13:2036","https://doi.org/10.3390/diagnostics13122036"],
+["Lo TS, et al. Radial artery anomaly and its influence on transradial coronary procedural outcome. Heart. 2009;95:410-5","https://doi.org/10.1136/hrt.2008.150474"],
+["Brzegowy K, et al. Prevalence and clinical implications of the primitive trigeminal artery and its variants: a meta-analysis. World Neurosurg. 2020;133:e401-11","https://doi.org/10.1016/j.wneu.2019.09.042"],
+["Angiographic findings and clinical implications of persistent primitive hypoglossal artery. BMC Med Imaging. 2003;3:2","https://doi.org/10.1186/1471-2342-3-2"],
+["Shaban A, et al. Circle of Willis variants: fetal PCA. Stroke Res Treat. 2013;2013:105937","https://doi.org/10.1155/2013/105937"],
+["Djokić Kovač J, et al. Intracranial arterial variations: a comprehensive evaluation using CT angiography. Med Sci Monit. 2014;20:420-7","https://doi.org/10.12659/MSM.890265"],
+["Uchino A, et al. Middle cerebral artery variations detected by magnetic resonance angiography. Eur Radiol. 2000;10:560-3","https://doi.org/10.1007/s003300050960"],
+["Artery of Percheron infarction: imaging patterns and clinical spectrum. AJNR Am J Neuroradiol. 2010;31:1283-9","https://doi.org/10.3174/ajnr.A2044"],
+["Omotoso BR, et al. Ophthalmic artery arising from the external carotid artery system: the middle meningeal artery. BMC Ophthalmol. 2023;23:238","https://doi.org/10.1186/s12886-023-02996-0"],
+["Prevalence of anatomical variations at the suboccipital (V3) segment of the vertebral artery: a systematic review. Neuroradiology. 2023;65:1677-84","https://doi.org/10.1007/s00234-023-03223-9"],
+["Vertebral artery terminating in posterior inferior cerebellar artery: a normal variation with clinical significance. PLoS One. 2017;12:e0175264","https://doi.org/10.1371/journal.pone.0175264"],
+["Taterra D, et al. Artery of Adamkiewicz: a meta-analysis of anatomical characteristics. Neuroradiology. 2019","https://doi.org/10.1007/s00234-019-02207-y"],
+["Neuroradiological analysis of 23 cases of basilar artery fenestration based on 2280 MR angiographies. Interv Neuroradiol","https://pmc.ncbi.nlm.nih.gov/articles/PMC3387965"],
+["Review of middle cerebral artery anomalies (accessory, duplicated and fenestrated MCA)","https://pmc.ncbi.nlm.nih.gov/articles/PMC5495957"],
+["Natural history of cerebral infundibula. J Cerebrovasc Endovasc Neurosurg. 2024;26(4)","https://pmc.ncbi.nlm.nih.gov/articles/PMC11695502"],
+["Ryu CW. Persistent falcine sinus: is it really rare? AJNR Am J Neuroradiol. 2010;31:367-70; and Korean J Radiol. 2018;19:463","https://doi.org/10.3348/kjr.2018.19.3.463"],
+["Abdelgawad MS, Aly RA. Value of susceptibility-weighted MR imaging in the detection of developmental venous anomaly. Egypt J Radiol Nucl Med. 2020","https://doi.org/10.1186/s43055-020-00216-z"],
+["Ayanzen RH, et al. Cerebral MR venography: normal anatomy and potential diagnostic pitfalls. AJNR Am J Neuroradiol. 2000;21:74-8","https://pmc.ncbi.nlm.nih.gov/articles/PMC7976366"],
+["Normal variants of the dural venous sinuses on MR venography (1654 patients)","https://pmc.ncbi.nlm.nih.gov/articles/PMC5018554"],
+["Persistent stapedial artery: imaging features. AJNR Am J Neuroradiol","https://pmc.ncbi.nlm.nih.gov/articles/7814801"],
+["Bruna-Mejias A, et al. Route-specific meningo-ophthalmic and orbitomeningeal communications relevant to middle meningeal artery embolization: a systematic review and meta-analysis. Neurol Int. 2026;18:128","https://www.mdpi.com/2035-8377/18/7/128"],
+["Variants of the vertebral artery origin and the aortic arch relevant to catheterization (review)","https://pmc.ncbi.nlm.nih.gov/articles/PMC6216795"],
+["Artery of Percheron infarction: review","https://pmc.ncbi.nlm.nih.gov/articles/PMC11382010"],
+["Azab W, Delashaw J, Mohammed M. Persistent primitive trigeminal artery: a review. Turk Neurosurg. 2012;22:399-406","https://doi.org/10.5137/1019-5149.JTN.4427-11.1"],
+["Babici D, et al. Intracranial angioplasty via type II proatlantal intersegmental artery. Cureus. 2023;15:e47724","https://doi.org/10.7759/cureus.47724"]
+];
+// n name, p how common, d what it is, r why it matters for the procedure, s source numbers (1-based, VARS), k extra search words
+var VARD=[
+{g:"Access route and aortic arch",v:[
+{n:"Bovine arch (common origin of the brachiocephalic trunk and left CCA)",p:"About 14% (pooled); up to about 27% in African populations [1]",d:"The left common carotid artery shares its origin with the brachiocephalic trunk, or arises from the trunk itself. The name is a misnomer: cattle have a different arch.",r:"From the femoral route the left CCA comes off at a sharp angle, so a reverse-curve catheter (Simmons) or a right radial approach is often easier. Plan the guide shape before the case.",s:[1,2],k:"bovine common origin left common carotid simmons"},
+{n:"Left vertebral artery from the aortic arch",p:"About 3% (arch meta-analysis) to 5% (vertebral meta-analysis) [1,3]",d:"The left VA arises directly from the arch between the left CCA and left subclavian artery. It often enters the transverse foramina higher than C6.",r:"A left subclavian injection will not show it, and the vertebral may look absent or occluded. Do an arch run if the left VA is not found.",s:[1,3],k:"arch origin left vertebral"},
+{n:"Aberrant right subclavian artery (arteria lusoria)",p:"About 0.5–2% [24]",d:"The right subclavian artery is the last arch branch and passes behind the oesophagus to the right. The right CCA then arises directly from the arch, and the right VA may arise from the right CCA.",r:"Right radial access to the arch is difficult or impossible; left radial or femoral access is easier. From the femoral route the wire may enter it first. Rarely causes dysphagia.",s:[24],k:"lusoria arsa retroesophageal radial"},
+{n:"Right aortic arch",p:"Rare",d:"The arch passes to the right of the trachea, either as a mirror image or with an aberrant left subclavian artery, sometimes from a Kommerell diverticulum.",r:"Catheter shapes behave in reverse. Image the arch before choosing guides.",s:[],k:"kommerell mirror"},
+{n:"Radial artery anomalies (high bifurcation, radial loop, tortuosity)",p:"About 14% overall: high bifurcation 7%, full radial loop 2.3%, extreme tortuosity 2% [4]",d:"The radial artery may arise high from the brachial or axillary artery, form a full 360° loop near the elbow, or be very tortuous.",r:"In the source series transradial failure was 14% with an anomaly versus under 1% without. A forearm run through the sheath shows the anatomy; loops can often be crossed with a hydrophilic wire or by switching side or route.",s:[4],k:"transradial loop high bifurcation brachial"}
+]},
+{g:"Cervical carotid and external carotid",v:[
+{n:"High or low carotid bifurcation",p:"Common",d:"The bifurcation usually lies around C3–C4 but may be much higher (near the skull base) or lower in the neck.",r:"A high bifurcation makes endarterectomy harder and favours stenting. Guide and filter positions change with the level.",s:[],k:"carotid bifurcation level"},
+{n:"ICA kinks, coils and loops",p:"Common; more frequent with age",d:"The cervical ICA may be redundant, with kinks, coils or full loops.",r:"Makes navigation, distal access and stent placement harder. A stiff system can straighten a loop and push the kink further up. Consider triaxial support or a different route.",s:[],k:"tortuosity redundant loop coil kink"},
+{n:"ICA agenesis, aplasia or hypoplasia",p:"Very rare",d:"The ICA did not develop or is very small. The carotid canal in the skull base is absent or small, which separates it from an acquired occlusion. Flow reaches the territory through the circle of Willis or skull base collaterals.",r:"Do not mistake it for an occlusion; check the carotid canal on CT. Associated with intracranial aneurysms.",s:[],k:"agenesis aplasia absent carotid canal"},
+{n:"Aberrant ICA through the middle ear",p:"Rare",d:"The cervical ICA segment failed to form; flow reaches the petrous ICA through an enlarged inferior tympanic artery (from the ascending pharyngeal) and the caroticotympanic artery. It runs laterally through the middle ear.",r:"Appears as a pulsatile red mass behind the eardrum or causes pulsatile tinnitus. Must never be biopsied. Often occurs with a persistent stapedial artery.",s:[],k:"middle ear tympanic pulsatile tinnitus retrotympanic"},
+{n:"Persistent stapedial artery",p:"About 0.02–0.5% [22]",d:"An embryonic branch of the petrous ICA persists and passes through the stapes to become the middle meningeal artery. The foramen spinosum is then absent.",r:"The MMA does not arise from the ECA, so MMA embolization (for example for chronic subdural haematoma) needs a different route and carries ICA risk.",s:[22],k:"stapedial foramen spinosum middle meningeal"},
+{n:"Ascending pharyngeal artery from the ICA",p:"Uncommon",d:"The ascending pharyngeal artery arises from the proximal ICA or the carotid bifurcation instead of the ECA.",r:"Relevant in carotid stenting and skull base embolization: it supplies lower cranial nerves and has dangerous anastomoses with the vertebral artery and the ICA.",s:[],k:"apa ascending pharyngeal"},
+{n:"Occipital artery from the ICA or as part of a proatlantal artery",p:"Rare",d:"The occipital artery arises from the ICA, or from a type II proatlantal artery, instead of from the ECA.",r:"Occipital–vertebral anastomoses then connect the carotid directly to the posterior circulation. Embolize with care.",s:[],k:"occipital"},
+{n:"Common trunks of ECA branches (linguofacial, thyrolingual)",p:"Common",d:"The lingual and facial arteries, or the thyroid and lingual arteries, often share a short common trunk.",r:"Affects superselective catheterization for epistaxis, tumours and trauma.",s:[],k:"linguofacial thyrolingual facial lingual"},
+{n:"Ophthalmic artery from the middle meningeal artery",p:"About 1.4–2.5% [11]",d:"The orbit is supplied by the MMA through the superior orbital fissure (meningo-ophthalmic route); the ICA origin of the ophthalmic is small or absent.",r:"MMA embolization (chronic subdural, meningioma, dural fistula) can cause blindness. Look for a choroidal blush on the ECA run before embolizing.",s:[11,23],k:"meningo-ophthalmic choroidal blush blindness mma embolization"},
+{n:"Middle meningeal artery from the ophthalmic artery",p:"About 3% (pooled) [23]",d:"The MMA arises from the ophthalmic artery and enters the middle cranial fossa through the orbit.",r:"The MMA cannot be reached from the ECA; embolizing it from the ophthalmic risks the retina.",s:[23],k:"mma ophthalmic origin"},
+{n:"Ophthalmic artery from the cavernous ICA (persistent dorsal ophthalmic) or double ophthalmic",p:"Rare",d:"The ophthalmic artery arises from the cavernous ICA and enters the orbit through the superior orbital fissure, or there are two ophthalmic arteries.",r:"Matters when treating cavernous or paraclinoid aneurysms and placing flow diverters: the origin may be covered.",s:[],k:"dorsal ophthalmic double cavernous"}
+]},
+{g:"Persistent carotid–vertebrobasilar anastomoses",v:[
+{n:"Persistent trigeminal artery",p:"About 0.4% including its variants (pooled) [5]",d:"Connects the cavernous ICA with the basilar artery between the SCA and AICA. Saltzman type I supplies the distal basilar (PComAs small or absent); type II supplies the SCAs while the PCAs fill from the PComAs. Variants end in a cerebellar artery (SCA, AICA or PICA) instead of the basilar.",r:"Carotid emboli can cause brainstem and cerebellar strokes. It can be a route to the basilar for thrombectomy or aneurysm treatment, and is relevant in carotid–cavernous fistulas and trigeminal or pituitary surgery.",s:[5,26],k:"pta saltzman carotid basilar cavernous"},
+{n:"Persistent hypoglossal artery",p:"About 0.03–0.26% [6]",d:"Arises from the cervical ICA around C1–C3, passes through the hypoglossal canal and joins the basilar artery. The vertebral arteries are often small.",r:"Carotid disease can cause posterior circulation symptoms; carotid clamping or occlusion can cause brainstem ischaemia. Can be the access route to the basilar.",s:[6],k:"hypoglossal canal"},
+{n:"Proatlantal intersegmental artery (types I and II)",p:"Very rare",d:"Type I arises from the ICA and type II from the ECA, usually at C2–C3, then runs dorsally over C1 to join the horizontal vertebral artery. The ipsilateral vertebral artery is often small or absent.",r:"The posterior circulation may depend on the carotid. Can be the route for basilar thrombectomy or vertebral angioplasty.",s:[27],k:"proatlantal intersegmental"},
+{n:"Persistent otic artery",p:"Extremely rare; its existence is debated",d:"A connection between the petrous ICA and the basilar artery through the internal auditory canal.",r:"Most reported cases are probably other variants. Mentioned for completeness.",s:[],k:"otic acoustic"}
+]},
+{g:"Circle of Willis and carotid terminus",v:[
+{n:"Fetal posterior cerebral artery (fetal PCA)",p:"About 15–32% in healthy people; definitions vary (partial or complete) [7]",d:"The PCA fills mainly or only from the ICA through a large PComA; the P1 segment is small or absent.",r:"Carotid emboli can cause occipital or thalamic infarcts. During PComA aneurysm treatment the PComA must be preserved. Carotid occlusion or test occlusion also affects the PCA territory.",s:[7,8],k:"fpca fetal pcomm pcoma p1"},
+{n:"Hypoplastic or absent posterior communicating artery",p:"Common",d:"One or both PComAs are thin or absent.",r:"Less collateral flow between the anterior and posterior circulation; matters for carotid sacrifice, test occlusion and stroke patterns.",s:[],k:"pcomm pcoma hypoplastic absent"},
+{n:"Infundibulum (usually at the PComA origin)",p:"About 7–25% of angiograms [17]",d:"A cone-shaped widening at a vessel origin, usually under 3 mm, with the branch arising from its apex. The PComA origin is the most common site.",r:"Can be mistaken for an aneurysm. Look for the vessel leaving the apex on 3D angiography. It rarely grows.",s:[17],k:"infundibulum junctional dilatation aneurysm mimic"},
+{n:"Hypoplastic or absent A1 segment",p:"Hypoplastic about 18%, absent about 0.4% (CTA) [8]",d:"One A1 is small or missing, so both A2s fill mainly from the other ICA through the AComA.",r:"Associated with AComA aneurysms. Matters for carotid test occlusion, and for which side to approach an AComA aneurysm from.",s:[8],k:"a1 hypoplasia aplasia acom"},
+{n:"Anterior communicating artery complex variants",p:"Common",d:"The AComA may be duplicated, fenestrated, plexiform or absent.",r:"Changes aneurysm neck anatomy; aneurysms can arise from a fenestration.",s:[],k:"acom acoma duplication fenestration"},
+{n:"Azygos anterior cerebral artery",p:"About 1.5% (CTA) [8]",d:"The two A1 segments join into a single A2 trunk that supplies the medial surface of both hemispheres.",r:"An occlusion causes bilateral ACA infarcts. Aneurysms tend to form at its distal bifurcation. Associated with midline anomalies.",s:[8],k:"azygos unpaired pericallosal"},
+{n:"Bihemispheric anterior cerebral artery",p:"About 1% (CTA) [8]",d:"One A2 is dominant and sends branches to both hemispheres; the other A2 is small.",r:"Occlusion of the dominant A2 can cause bilateral infarcts.",s:[8],k:"bihemispheric"},
+{n:"Median callosal artery (triplicated A2)",p:"Uncommon",d:"A third artery arises from the AComA and runs between the two A2s, supplying the corpus callosum and medial frontal lobes.",r:"Can carry aneurysms; must be recognised when treating AComA aneurysms.",s:[],k:"median artery corpus callosum triplicated"},
+{n:"Infraoptic course of the A1",p:"Very rare",d:"The A1 runs below the optic nerve instead of above it, often arising low from the ICA near the ophthalmic artery.",r:"Strongly associated with aneurysms, especially of the AComA.",s:[],k:"infraoptic"},
+{n:"Persistent primitive olfactory artery",p:"Very rare",d:"The ACA runs forward along the olfactory tract and then turns back sharply to the corpus callosum.",r:"Aneurysms can form at the bend.",s:[],k:"olfactory"},
+{n:"Hyperplastic anterior choroidal artery",p:"Rare",d:"An enlarged AChA supplies part or all of the PCA territory.",r:"Occlusion during aneurysm treatment causes a large infarct, including the posterior limb of the internal capsule.",s:[],k:"acha anterior choroidal"}
+]},
+{g:"Middle cerebral artery",v:[
+{n:"Accessory middle cerebral artery",p:"About 0.3–4% in angiographic and anatomical series [16]",d:"An extra artery arises from the A1 or A2 and runs parallel to the M1 to supply the inferior frontal lobe.",r:"It may keep part of the territory perfused when the M1 is occluded. Its origin can carry aneurysms.",s:[16,9],k:"accessory mca"},
+{n:"Duplicated middle cerebral artery",p:"About 0.2–2.9% [16]",d:"A second MCA arises from the ICA just before its terminus and supplies the anterior temporal lobe.",r:"Can be mistaken for a branch occlusion or for an aneurysm at its origin.",s:[16,9],k:"duplicated mca"},
+{n:"MCA fenestration",p:"Rare (about 0.2% on CTA) [8]",d:"The M1 splits into two channels over a short distance and joins again.",r:"Aneurysms can arise at the fenestration. A wire can enter the smaller limb.",s:[8],k:"fenestration m1"},
+{n:"Early bifurcation or trifurcation of the M1",p:"Common",d:"The M1 divides early into two or three trunks, or gives off a large early temporal or frontal branch.",r:"Changes what counts as M1 versus M2 occlusion for thrombectomy decisions and device sizing.",s:[],k:"early bifurcation trifurcation m2 dmvo"},
+{n:"Twig-like (unfused) MCA",p:"Very rare",d:"The M1 is replaced by a network of small vessels.",r:"Looks like an occlusion or moyamoya; not a target for thrombectomy.",s:[],k:"twig unfused plexiform"}
+]},
+{g:"Vertebrobasilar system",v:[
+{n:"Vertebral artery dominance and hypoplasia",p:"Left-dominant about 36%, right-dominant about 25% [3]; hypoplasia reported in up to about 26% depending on definition",d:"The two vertebral arteries often differ in size; a hypoplastic one (often defined as 2 mm or less) may contribute little to the basilar.",r:"Choose the dominant vertebral for access. Occlusion of a hypoplastic vertebral may be harmless; injury to the dominant one may not be.",s:[3],k:"dominance hypoplasia va"},
+{n:"Vertebral artery ending in PICA",p:"About 2–6% [8,13]",d:"One vertebral artery ends in the PICA and does not join the basilar.",r:"Injecting it does not show the basilar. The basilar then depends on the other vertebral, so sacrificing or injuring it is dangerous.",s:[13,8],k:"pica termination"},
+{n:"Extradural PICA origin (C1 or C2)",p:"About 1.6% [12]",d:"The PICA arises from the vertebral artery outside the dura at C1 or C2 and enters the spinal canal.",r:"Relevant in craniocervical surgery, vertebral sacrifice and dissections. Aneurysms can lie outside the skull.",s:[12],k:"extradural pica c1 c2"},
+{n:"Persistent first intersegmental artery",p:"About 1.8% [12]",d:"The vertebral artery enters the spinal canal below the C1 arch instead of running over it.",r:"At risk during C1–C2 screw placement and posterior approaches.",s:[12],k:"first intersegmental c1"},
+{n:"Vertebral artery fenestration or duplication",p:"About 0.7% at V3 [12]",d:"The vertebral artery splits into two channels over a segment and rejoins.",r:"Can mimic dissection; a wire or microcatheter may enter the smaller limb.",s:[12],k:"fenestration duplication va"},
+{n:"AICA–PICA common trunk or absent PICA",p:"Common",d:"A single AICA–PICA trunk supplies both territories, or the PICA is absent and replaced by a large AICA.",r:"Changes the territory at risk during embolization and aneurysm treatment.",s:[],k:"aica pica trunk"},
+{n:"Basilar artery fenestration",p:"About 0.6–1.7% on angiography [15]",d:"The proximal basilar splits into two channels over a short distance. It is the most common intracranial fenestration.",r:"Aneurysms can arise at its proximal end. A microcatheter can enter either limb; plan stent or flow diverter placement accordingly.",s:[15,8],k:"fenestration basilar"},
+{n:"Duplicated superior cerebellar artery",p:"Common",d:"Two SCAs arise on one side.",r:"Matters for basilar tip aneurysm necks and for distinguishing an aneurysm from a vessel loop.",s:[],k:"sca duplicated"},
+{n:"Artery of Percheron",p:"About 4–12% [25]",d:"A single artery from one P1 supplies the paramedian thalami on both sides and often the rostral midbrain.",r:"Its occlusion causes bilateral thalamic infarcts with reduced consciousness and vertical gaze palsy. Protect P1 perforators during basilar tip procedures.",s:[25,10],k:"percheron thalamic paramedian"},
+{n:"Hypoplastic basilar artery",p:"Uncommon",d:"A thin basilar artery, usually with fetal PCAs or a persistent trigeminal artery taking over the supply.",r:"Limits posterior access and changes collateral patterns.",s:[],k:"basilar hypoplasia"}
+]},
+{g:"Spinal cord supply",v:[
+{n:"Artery of Adamkiewicz (great anterior radiculomedullary artery)",p:"Present in about 85%; single in about 87%, left-sided in about 77%, from T8–L1 in about 89% [14]",d:"The dominant feeder of the lower anterior spinal artery, with a characteristic hairpin turn as it joins it.",r:"Identify it before spinal, renal, bronchial or tumour embolization and before aortic stent grafting. Occlusion can cause paraplegia.",s:[14],k:"adamkiewicz aka radiculomedullary hairpin"},
+{n:"Low (lumbosacral) feeder of the conus",p:"Rare",d:"A radiculomedullary artery from L2 or below, or from the iliolumbar or lateral sacral arteries, supplies the conus (sometimes called the artery of Desproges-Gotteron).",r:"Embolization of pelvic or sacral lesions can injure the conus.",s:[],k:"desproges-gotteron conus sacral iliolumbar"},
+{n:"Cervical spinal cord supply from neck arteries",p:"Common",d:"Radiculomedullary arteries from the vertebral, ascending cervical and deep cervical arteries supply the cervical cord.",r:"Embolizing neck branches (tumours, epistaxis, fistulas) can cause cervical cord infarction; see the dangerous anastomoses viewer.",s:[],k:"ascending cervical deep cervical anterior spinal"}
+]},
+{g:"Veins and dural sinuses",v:[
+{n:"Asymmetric or hypoplastic transverse sinus",p:"Asymmetric in about one third [21]; flow gaps on TOF MR venography in up to 31% [20]",d:"One transverse sinus (more often the left) is small or partly absent, and the other carries most of the drainage.",r:"Mimics sinus thrombosis on MR venography. Matters when planning venous stenting for idiopathic intracranial hypertension and transvenous access.",s:[21,20],k:"transverse sinus hypoplasia dominance flow gap thrombosis mimic"},
+{n:"Arachnoid granulations (including giant granulations)",p:"Common",d:"Rounded filling defects in the transverse sinus and superior sagittal sinus.",r:"Can mimic thrombus or a stenosis. Relevant in venous stenting and pressure measurements.",s:[],k:"arachnoid granulation filling defect"},
+{n:"Variant torcula (high-split confluence)",p:"Common",d:"The superior sagittal sinus drains mainly to one transverse sinus and the straight sinus to the other, without a true confluence.",r:"Changes which side to stent or catheterize, and how thrombosis on one side affects drainage.",s:[],k:"torcula confluence high split"},
+{n:"Occipital sinus",p:"Common in children, less common with age",d:"A midline sinus in the falx cerebelli from the torcula towards the foramen magnum.",r:"Can bleed during posterior fossa surgery and acts as an alternative drainage route.",s:[],k:"occipital sinus"},
+{n:"Persistent falcine sinus",p:"About 2–4% of adults on CT or MR [18]",d:"An embryonic midline channel in the falx connecting the vein of Galen or straight sinus region with the superior sagittal sinus.",r:"Often present when the straight sinus is absent (for example with vein of Galen malformations); can be a transvenous route.",s:[18],k:"falcine sinus vein of galen straight sinus"},
+{n:"Dominant superficial veins (Trolard, Labbé, superficial middle cerebral vein)",p:"Common",d:"These veins vary in size reciprocally. The superficial middle cerebral vein may drain to the cavernous sinus, the sphenoparietal sinus or a laterocavernous (paracavernous) sinus.",r:"Matters for temporal approaches, cortical venous reflux in dural fistulas and carotid–cavernous fistula drainage.",s:[],k:"trolard labbe superficial middle cerebral vein sphenoparietal laterocavernous"},
+{n:"Basal vein of Rosenthal drainage variants",p:"Common",d:"The basal vein may drain to the superior petrosal sinus or lateral mesencephalic vein instead of (or as well as) the vein of Galen.",r:"Important for tentorial dural fistulas and deep venous drainage routes.",s:[],k:"rosenthal basal vein"},
+{n:"Developmental venous anomaly (DVA)",p:"About 3–7% on contrast-enhanced MRI [19]",d:"Radiating medullary veins (caput medusae) converge into a single collecting vein; it drains normal brain.",r:"Must not be occluded or resected, as this causes venous infarction. Often accompanies a cavernous malformation.",s:[19],k:"dva venous angioma caput medusae cavernoma"},
+{n:"Sinus pericranii",p:"Rare",d:"A communication between an intracranial sinus and a varix of the scalp through the skull.",r:"Check whether it carries important brain drainage before any treatment.",s:[],k:"pericranii scalp"},
+{n:"Enlarged emissary veins and high or dehiscent jugular bulb",p:"Common",d:"Mastoid and condylar emissary veins may be large; the jugular bulb may sit high or bulge into the middle ear. The right internal jugular vein is usually larger.",r:"Alternative drainage when a sinus is occluded, a cause of pulsatile tinnitus, and relevant when choosing the side for transvenous access.",s:[],k:"emissary mastoid condylar jugular bulb dehiscent"}
+]}
+];
+var varBuilt=false;
+function varOpen(){if(varBuilt)return;varBuilt=true;var box=$("varList"),n=0;
+  VARD.forEach(function(sec,si){var d=el("details","litsec varsec");d.setAttribute("data-s",si);var sm=el("summary",null,sec.g);sm.appendChild(el("span","litn",String(sec.v.length)));d.appendChild(sm);
+    sec.v.forEach(function(v){n++;var a=el("article","littr varit");a._q=(v.n+" "+sec.g+" "+v.p+" "+v.d+" "+v.r+" "+(v.k||"")).toLowerCase();a.setAttribute("data-vn",v.n);
+      a.appendChild(el("h3",null,v.n));a.appendChild(el("p","varp",v.p));if(VIMG[v.n]){var fig=el("div","varfig");fig.innerHTML=vSvg(VIMG[v.n],v.n);a.appendChild(fig)}a.appendChild(el("p","litq",v.d));var r=el("p","litr");r.appendChild(el("b",null,"Why it matters: "));r.appendChild(document.createTextNode(v.r));a.appendChild(r);
+      if(v.s&&v.s.length){var c=el("p","litc");c.appendChild(document.createTextNode("Source: "));v.s.forEach(function(k,i){var S=VARS[k-1];if(!S)return;if(i)c.appendChild(document.createTextNode("; "));var l=el("a",null,"["+k+"]");l.href=S[1];l.target="_blank";l.rel="noopener";l.title=S[0];c.appendChild(l)});a.appendChild(c)}
+      d.appendChild(a)});box.appendChild(d)});
+  var ol=$("varSrc");VARS.forEach(function(S,i){var li=el("li");li.appendChild(document.createTextNode("["+(i+1)+"] "+S[0]+". "));var l=el("a",null,S[1].replace(/^https:\/\//,""));l.href=S[1];l.target="_blank";l.rel="noopener";li.appendChild(l);ol.appendChild(li)});
+  $("varQ").placeholder="Search "+n+" variants";$("varQ").addEventListener("input",varFilter);varFilter()}
+function varFilter(){var q=$("varQ").value.trim().toLowerCase(),words=q.split(/\s+/).filter(Boolean),n=0;
+  [].forEach.call(document.querySelectorAll("#varList .varsec"),function(d){var k=0;[].forEach.call(d.querySelectorAll(".varit"),function(a){var ok=words.every(function(w){return a._q.indexOf(w)>-1});a.hidden=!ok;if(ok)k++});
+    n+=k;d.hidden=!k;d.open=q?(k>0&&k<=40):false;d.querySelector(".litn").textContent=String(q?k:d.querySelectorAll(".varit").length)});
+  $("varCount").textContent=q?(n?n+" result"+(n>1?"s":""):"No results"):""}
+function varShow(name){pageOpen("#anatomy");atTabSet("var");varOpen();var q=$("varQ");q.value=name;varFilter();setTimeout(function(){var a=document.querySelector('#varList .varit:not([hidden])');if(a)try{a.scrollIntoView({block:"center",behavior:"smooth"})}catch(e){a.scrollIntoView()}},80)}
 // Clear (×) button inside the device and literature search boxes: shown once something is typed; tapping it empties the box and keeps the keyboard open
 (function(){[].forEach.call(document.querySelectorAll(".qx"),function(b){var inp=b.parentNode.querySelector("input");if(!inp)return;
   var sync=function(){b.hidden=!inp.value};inp.addEventListener("input",sync);sync();
