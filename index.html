@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="bc82b97d7182">
+<meta name="ns-version" content="675f4472c5b2">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -5698,7 +5698,7 @@ function gsGo(i){var it=GS.res[i];if(!it)return;gsShow(false);it.go()}
 function gsPos(){var d=$("gsDlg");if(!d||d.hidden)return;var b=$("srchBtn").getBoundingClientRect(),top=Math.max(8,Math.round(b.bottom)+8),w=Math.min(440,window.innerWidth-24),right=Math.min(Math.max(12,Math.round(window.innerWidth-b.right)),window.innerWidth-w-12),bx=d.querySelector(".gsbox");d.style.top=top+"px";bx.style.right=right+"px";bx.style.width=w+"px"}
 function gsShow(on){GS.on=on;$("gsDlg").hidden=!on;if(on)gsPos();$("srchBtn").classList.toggle("on",on);if(on){dlgClose();$("gsQ").value="";GS.cur=0;gsRender();try{$("gsQ").focus()}catch(e){}setTimeout(function(){try{$("gsQ").focus()}catch(e){}},20)}}
 window.addEventListener("resize",function(){if(typeof gsPos==="function")gsPos()});
-function gsBind(){$("srchBtn").onclick=function(){gsShow(!GS.on)};$("gsDlg").addEventListener("click",function(e){if(e.target===$("gsDlg"))gsShow(false)});
+function gsBind(){$("srchBtn").onclick=function(){gsShow(!GS.on)};document.addEventListener("click",function(e){if(!GS.on)return;var t=e.target.closest&&e.target.closest(".head button,.head a,.hbtns button");if(t&&t!==$("srchBtn"))gsShow(false)},true);$("gsDlg").addEventListener("click",function(e){if(e.target!==$("gsDlg"))return;gsShow(false);var u=document.elementFromPoint(e.clientX,e.clientY),bt=u&&u.closest&&u.closest(".hbtns button,.head button");if(bt&&bt!==$("srchBtn"))bt.click()});
   $("gsQ").oninput=function(){GS.cur=0;gsRender()};
   $("gsQ").addEventListener("keydown",function(e){if(e.key==="ArrowDown"){e.preventDefault();if(GS.res.length){GS.cur=(GS.cur+1)%GS.res.length;gsMark()}}else if(e.key==="ArrowUp"){e.preventDefault();if(GS.res.length){GS.cur=(GS.cur-1+GS.res.length)%GS.res.length;gsMark()}}else if(e.key==="Enter"){e.preventDefault();gsGo(GS.cur)}else if(e.key==="Escape"){e.preventDefault();e.stopPropagation();gsShow(false)}});
   document.addEventListener("keydown",function(e){var t=e.target,typing=t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.isContentEditable);if((e.ctrlKey||e.metaKey)&&(e.key==="k"||e.key==="K")){e.preventDefault();gsShow(!GS.on)}else if(e.key==="/"&&!typing&&!GS.on){e.preventDefault();gsShow(true)}else if(e.key==="Escape"&&GS.on){gsShow(false)}});
