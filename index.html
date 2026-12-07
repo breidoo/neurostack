@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="bf2f8bce5524">
+<meta name="ns-version" content="5c9fbff01e77">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -470,12 +470,12 @@ html.lgx .head::before{-webkit-backdrop-filter:url(#nsLiquid) blur(16px) saturat
 .varsec[hidden],.varit[hidden]{display:none}
 
 .varfig{margin:2px 0 10px}
-.vsv{width:100%;max-width:420px;height:auto;display:block;background:color-mix(in srgb,var(--bg) 65%,transparent);border:1px solid var(--line);border-radius:12px}
+.vsv{width:100%;max-width:420px;height:auto;display:block;background:radial-gradient(ellipse at 50% 45%,#d4d4d2 0%,#bdbdbb 70%,#a9a9a7 100%);border:1px solid var(--line);border-radius:12px}
 .vsv path,.vsv circle,.vsv ellipse{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.vsv .n{stroke:#8d97ab}.vsv .v{stroke:#ff9f43}.vsv .x{stroke:#8d97ab;stroke-dasharray:3 3;opacity:.75}.vsv .xv{stroke:#ff9f43;stroke-dasharray:3 3}
-.vsv .s{stroke:#66708a;stroke-dasharray:2 3}.vsv .sf{fill:color-mix(in srgb,#66708a 28%,transparent);stroke:#66708a;stroke-width:1}.vsv .vf{fill:#ff9f43;stroke:none}
-.vsv text{fill:var(--muted);font:600 8.5px system-ui,-apple-system,sans-serif}.vsv text.tv{fill:#ff9f43}
-b.vleg{color:#ff9f43}
+.vsv .n,.vsv .v{stroke:#1b1b1b;filter:blur(.35px)}.vsv .hl{stroke:rgba(255,196,0,.55)}.vsv .x{stroke:#4a4a4a;stroke-dasharray:3 3;opacity:.6}.vsv .xv{stroke:#1b1b1b;stroke-dasharray:3 3}
+.vsv .s{stroke:#7a7a78;stroke-dasharray:2 3}.vsv .sf{fill:rgba(120,120,118,.25);stroke:#7a7a78;stroke-width:1}.vsv .vf{fill:#1b1b1b;stroke:rgba(255,196,0,.7);stroke-width:4;paint-order:stroke}
+.vsv text{fill:#3a3a3a;font:600 8.5px system-ui,-apple-system,sans-serif}.vsv text.tv{fill:#8a3b00;font-weight:800}
+.vsrch{margin:12px 0 4px}
 </style>
 </head>
 <body>
@@ -832,11 +832,10 @@ b.vleg{color:#ff9f43}
   </div></div>
   </div>
 <div id="varW" hidden>
-  <p class="dnote">Neurovascular variants that matter during angiography and intervention, grouped by region. Each entry gives how common it is, what it looks like and why it matters for the procedure. Figures come from the numbered sources; where no source is given, the frequency is described in words only. In the drawings, <b class="vleg">orange</b> is the variant, grey the usual anatomy and dashed vessels are small or absent; they are schematic and not to scale.</p>
   <div class="littop"><div class="litsearch"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="varQ" class="fin" type="search" placeholder="Search variants" autocomplete="off" aria-label="Search variants"><button type="button" class="qx" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div></div>
   <p id="varCount" class="dnote" role="status"></p>
   <div id="varList"></div>
-  <details class="vsrc"><summary>Variant sources</summary><ol id="varSrc" class="varsrc"></ol><p class="dnote">Summaries are written for NeuroStack; no text from the sources is reproduced. Prevalence depends on the population, the imaging method and the definition used, so figures are approximate.</p></details>
+  
   </div>
 <details class="wbsrc"><summary>Sources</summary><ul>
     <li>Geibprasert S, Pongpech S, Armstrong D, Krings T. Dangerous extracranial–intracranial anastomoses and supply to the cranial nerves: vessels the neurointerventionalist needs to know. AJNR Am J Neuroradiol 2009;30(8):1459–1468. doi:10.3174/ajnr.A1500. The three regions, the anastomotic routes and the cranial nerve supply.</li>
@@ -848,7 +847,7 @@ b.vleg{color:#ff9f43}
     <li>Tatu L, Moulin T, Bogousslavsky J, Duvernoy H. Arterial territories of the human brain: cerebral hemispheres. Neurology 1998;50:1699–1708.</li>
     <li>Tatu L, Moulin T, Bogousslavsky J, Duvernoy H. Arterial territories of human brain: brainstem and cerebellum. Neurology 1996;47:1125–1135.</li>
     <li><a href="https://neuroangio.org/anatomy-and-variants/" target="_blank" rel="noopener">neuroangio.org</a>, Anatomy and variants (Shapiro M and colleagues). No text or images from the site are reproduced here.</li>
-  </ul></details>
+  </ul><p class="vsrch"><b>Variant anatomy</b> (summaries written for NeuroStack; prevalence depends on population, imaging method and definition)</p><ol id="varSrc" class="varsrc"></ol></details>
   <details class="wbdisc"><summary>Disclaimer</summary><p>Educational schematic only. The model is hand-built and not to scale; vessel positions, courses and sizes are approximate and vary greatly between patients. Not every anastomosis or variant is shown. It does not replace careful angiographic assessment, including superselective and provocative runs, before embolization, and it is not for clinical decisions.</p></details>
   <footer class="pgfoot"><span class="cpy">© 2026 NeuroStack. All rights reserved. The code, design and calculations may not be copied, modified or redistributed without permission.</span></footer>
 </section>
@@ -6261,11 +6260,13 @@ function litFilter(){var q=$("litQ").value.trim().toLowerCase(),words=q.split(/\
 function vEsc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 function vEls(L){var h="";L.forEach(function(c){var k=c[0];
   if(k==="t")h+='<text x="'+c[1]+'" y="'+c[2]+'" text-anchor="'+(c[4]||"middle")+'"'+(c[5]?' class="tv"':"")+">"+vEsc(c[3])+"</text>";
+  else if(k==="c"&&c[4]==="v")h+='<circle class="hl" cx="'+c[1]+'" cy="'+c[2]+'" r="'+c[3]+'" stroke-width="'+((c[5]||2)+7)+'"/><circle class="v" cx="'+c[1]+'" cy="'+c[2]+'" r="'+c[3]+'" stroke-width="'+(c[5]||2)+'"/>';
   else if(k==="c")h+='<circle class="'+(c[4]||"n")+'" cx="'+c[1]+'" cy="'+c[2]+'" r="'+c[3]+'" stroke-width="'+(c[5]||2)+'"/>';
+  else if(k==="e"&&c[5]==="v")h+='<ellipse class="hl" cx="'+c[1]+'" cy="'+c[2]+'" rx="'+c[3]+'" ry="'+c[4]+'" stroke-width="'+((c[6]||1.2)+7)+'"/><ellipse class="v" cx="'+c[1]+'" cy="'+c[2]+'" rx="'+c[3]+'" ry="'+c[4]+'" stroke-width="'+(c[6]||1.2)+'"/>';
   else if(k==="e")h+='<ellipse class="'+(c[5]||"s")+'" cx="'+c[1]+'" cy="'+c[2]+'" rx="'+c[3]+'" ry="'+c[4]+'" stroke-width="'+(c[6]||1.2)+'"/>';
   else if(k==="g")h+='<g transform="'+c[1]+'">'+vEls(c[2])+"</g>";
   else if(k==="sf"||k==="vf")h+='<path class="'+k+'" d="'+c[1]+'"/>';
-  else h+='<path class="'+k+'" d="'+c[1]+'" stroke-width="'+(c[2]||3)+'"/>'});return h}
+  else{if(k==="v"||k==="xv")h+='<path class="hl" d="'+c[1]+'" stroke-width="'+((c[2]||3)+7)+'"/>';h+='<path class="'+k+'" d="'+c[1]+'" stroke-width="'+(c[2]||3)+'"/>'}});return h}
 function vSvg(L,cap){return '<svg class="vsv" viewBox="0 0 240 150" role="img" aria-label="'+vEsc(cap)+' (schematic)">'+vEls(L)+"</svg>"}
 // a template is an ordered map of named parts; m overrides parts (null removes, a list replaces), x adds extra commands
 function vTpl(base,m,x){var L=[],dr=(m&&m.drop)||[];Object.keys(base).forEach(function(k){var v=m&&k in m?m[k]:base[k];if(v)L.push.apply(L,v[0]&&typeof v[0]==="object"?v:[v])});L=L.filter(function(c){return !(c[0]==="t"&&dr.indexOf(c[3])>-1)});return L.concat(x||[])}
@@ -6482,8 +6483,9 @@ function varOpen(){if(varBuilt)return;varBuilt=true;var box=$("varList"),n=0;
       a.appendChild(el("h3",null,v.n));a.appendChild(el("p","varp",v.p));if(VIMG[v.n]){var fig=el("div","varfig");fig.innerHTML=vSvg(VIMG[v.n],v.n);a.appendChild(fig)}a.appendChild(el("p","litq",v.d));var r=el("p","litr");r.appendChild(el("b",null,"Why it matters: "));r.appendChild(document.createTextNode(v.r));a.appendChild(r);
       if(v.s&&v.s.length){var c=el("p","litc");c.appendChild(document.createTextNode("Source: "));v.s.forEach(function(k,i){var S=VARS[k-1];if(!S)return;if(i)c.appendChild(document.createTextNode("; "));var l=el("a",null,"["+k+"]");l.href=S[1];l.target="_blank";l.rel="noopener";l.title=S[0];c.appendChild(l)});a.appendChild(c)}
       d.appendChild(a)});box.appendChild(d)});
-  var ol=$("varSrc");VARS.forEach(function(S,i){var li=el("li");li.appendChild(document.createTextNode("["+(i+1)+"] "+S[0]+". "));var l=el("a",null,S[1].replace(/^https:\/\//,""));l.href=S[1];l.target="_blank";l.rel="noopener";li.appendChild(l);ol.appendChild(li)});
   $("varQ").placeholder="Search "+n+" variants";$("varQ").addEventListener("input",varFilter);varFilter()}
+function varSrcBuild(){var ol=$("varSrc");if(!ol||ol.children.length)return;VARS.forEach(function(S,i){var li=el("li");li.appendChild(document.createTextNode("["+(i+1)+"] "+S[0]+". "));var l=el("a",null,S[1].replace(/^https:\/\//,""));l.href=S[1];l.target="_blank";l.rel="noopener";li.appendChild(l);ol.appendChild(li)})}
+varSrcBuild();
 function varFilter(){var q=$("varQ").value.trim().toLowerCase(),words=q.split(/\s+/).filter(Boolean),n=0;
   [].forEach.call(document.querySelectorAll("#varList .varsec"),function(d){var k=0;[].forEach.call(d.querySelectorAll(".varit"),function(a){var ok=words.every(function(w){return a._q.indexOf(w)>-1});a.hidden=!ok;if(ok)k++});
     n+=k;d.hidden=!k;d.open=q?(k>0&&k<=40):false;d.querySelector(".litn").textContent=String(q?k:d.querySelectorAll(".varit").length)});
