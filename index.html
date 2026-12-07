@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="d91ca236decf">
+<meta name="ns-version" content="4ef18e0c05a0">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -476,6 +476,10 @@ html.lgx .head::before{-webkit-backdrop-filter:url(#nsLiquid) blur(16px) saturat
 .vsv .s{stroke:#66708a;stroke-dasharray:2 3}.vsv .sf{fill:color-mix(in srgb,#66708a 28%,transparent);stroke:#66708a;stroke-width:1}.vsv .vf{fill:#ff9f43;stroke:none}
 .vsv text{fill:var(--muted);font:600 8.5px system-ui,-apple-system,sans-serif}.vsv text.tv{fill:#ff9f43}
 .vsrch{margin:12px 0 4px}
+
+.varp.vt-c{--vt:#3fb68b}.varp.vt-u{--vt:#d9a92e}.varp.vt-r{--vt:#f08a4b}.varp.vt-vr{--vt:#e5534b}
+.varp[class*="vt-"]{color:var(--vt);background:color-mix(in srgb,var(--vt) 14%,transparent);border-color:color-mix(in srgb,var(--vt) 45%,transparent)}
+.vtkey{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}.vtkey .varp{margin:0;font-size:12px;padding:2px 9px}
 </style>
 </head>
 <body>
@@ -833,6 +837,7 @@ html.lgx .head::before{-webkit-backdrop-filter:url(#nsLiquid) blur(16px) saturat
   </div>
 <div id="varW" hidden>
   <div class="littop"><div class="litsearch"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="varQ" class="fin" type="search" placeholder="Search variants" autocomplete="off" aria-label="Search variants"><button type="button" class="qx" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div></div>
+  <p class="vtkey"><span class="varp vt-c">Common</span><span class="varp vt-u">Uncommon</span><span class="varp vt-r">Rare</span><span class="varp vt-vr">Very rare</span></p>
   <p id="varCount" class="dnote" role="status"></p>
   <div id="varList"></div>
   
@@ -6473,11 +6478,15 @@ var VARD=[
 {n:"Enlarged emissary veins and high or dehiscent jugular bulb",p:"Common",d:"Mastoid and condylar emissary veins may be large; the jugular bulb may sit high or bulge into the middle ear. The right internal jugular vein is usually larger.",r:"Alternative drainage when a sinus is occluded, a cause of pulsatile tinnitus, and relevant when choosing the side for transvenous access.",s:[],k:"emissary mastoid condylar jugular bulb dehiscent"}
 ]}
 ];
+// frequency tier for the colour of the "how common" label: words if given, otherwise the first figure (midpoint of a range)
+var VTIER={c:"Common",u:"Uncommon",r:"Rare",vr:"Very rare"};
+function varTier(p){var t=p.toLowerCase();if(/^(very|extremely) rare/.test(t))return "vr";if(/^rare/.test(t))return "r";if(/^uncommon/.test(t))return "u";if(/^common/.test(t))return "c";
+  var m=t.match(/(\d+(?:\.\d+)?)(?:\s*[–-]\s*(\d+(?:\.\d+)?))?\s*%/);if(!m)return "u";var x=m[2]?(+m[1]+ +m[2])/2:+m[1];return x>=5?"c":x>=1?"u":x>=0.1?"r":"vr"}
 var varBuilt=false;
 function varOpen(){if(varBuilt)return;varBuilt=true;var box=$("varList"),n=0;
   VARD.forEach(function(sec,si){var d=el("details","litsec varsec");d.setAttribute("data-s",si);var sm=el("summary",null,sec.g);sm.appendChild(el("span","litn",String(sec.v.length)));d.appendChild(sm);
     sec.v.forEach(function(v){n++;var a=el("article","littr varit");a._q=(v.n+" "+sec.g+" "+v.p+" "+v.d+" "+v.r+" "+(v.k||"")).toLowerCase();a.setAttribute("data-vn",v.n);
-      a.appendChild(el("h3",null,v.n));a.appendChild(el("p","varp",v.p));if(VIMG[v.n]){var fig=el("div","varfig");fig.innerHTML=vSvg(VIMG[v.n],v.n);a.appendChild(fig)}a.appendChild(el("p","litq",v.d));var r=el("p","litr");r.appendChild(el("b",null,"Why it matters: "));r.appendChild(document.createTextNode(v.r));a.appendChild(r);
+      a.appendChild(el("h3",null,v.n));var tr=varTier(v.p),pp=el("p","varp vt-"+tr,v.p);pp.title=VTIER[tr];a.appendChild(pp);if(VIMG[v.n]){var fig=el("div","varfig");fig.innerHTML=vSvg(VIMG[v.n],v.n);a.appendChild(fig)}a.appendChild(el("p","litq",v.d));var r=el("p","litr");r.appendChild(el("b",null,"Why it matters: "));r.appendChild(document.createTextNode(v.r));a.appendChild(r);
       if(v.s&&v.s.length){var c=el("p","litc");c.appendChild(document.createTextNode("Source: "));v.s.forEach(function(k,i){var S=VARS[k-1];if(!S)return;if(i)c.appendChild(document.createTextNode("; "));var l=el("a",null,"["+k+"]");l.href=S[1];l.target="_blank";l.rel="noopener";l.title=S[0];c.appendChild(l)});a.appendChild(c)}
       d.appendChild(a)});box.appendChild(d)});
   $("varQ").placeholder="Search "+n+" variants";$("varQ").addEventListener("input",varFilter);varFilter()}
