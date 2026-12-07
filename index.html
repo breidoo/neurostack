@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="4a4b80174216">
+<meta name="ns-version" content="59ded39bf1ec">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -5469,6 +5469,20 @@ var ATV={
  x_v3b:["Radiculomedullary branch to the anterior spinal artery","","c",0.5,[[29,-100,-24],[14,-100,-34],[0,-100,-40]]],
  x_v4:["Deep cervical – vertebral / occipital channels","","c",0.5,[[33,-60,-52],[29,-52,-34]]],
  x_v4b:["","","c",0.5,[[33,-60,-52],[38,-56,-40]]],
+ afalx:["Anterior falcine artery (anterior ethmoidal)","","i",0.5,[[8,9,52],[3,16,50],[1,28,44],[1,42,36]]],
+ zyo:["Zygomatico-orbital artery (STA)","","e",0.6,[[58,-20,-10],[60,-10,10],[54,0,30],[44,4,42]]],
+ tfa:["Transverse facial artery (STA)","","e",0.7,[[44,-36,-8],[54,-30,12],[52,-22,36],[42,-16,56]]],
+ pmen:["Posterior meningeal artery","","v",0.6,[[22,-40,-46],[12,-34,-56],[5,-22,-68],[2,-6,-80]]],
+ omast:["Mastoid branch of the occipital artery","","e",0.5,[[42,-42,-55],[46,-36,-48],[40,-26,-50]]],
+ itha:["Inferior thyroid artery (thyrocervical trunk)","","s",0.8,[[26,-156,-1],[26,-146,4],[20,-138,12],[12,-132,14]]],
+ x_o8:["Anterior falx channel (anterior falcine – MMA)","","c",0.5,[[1,42,36],[18,44,24],[36,42,14],[50,38,8]]],
+ x_o9:["Zygomatico-orbital – lacrimal channel (lateral orbit)","","c",0.5,[[44,4,42],[40,8,50],[35,11,56]]],
+ x_o10:["Transverse facial – infraorbital channel (cheek)","","c",0.5,[[42,-16,56],[34,-14,66],[30,-14,72]]],
+ x_c10:["Jugular branch – lateral clival channel","","c",0.5,[[26,-32,-25],[18,-26,-22],[10,-20,-17],[6,-15,-15]]],
+ x_c12:["Tentorial – pial channel (marginal tentorial – PCA/SCA)","","c",0.5,[[28,2,-32],[26,6,-31],[24,10,-30]]],
+ x_p1:["Posterior fossa dural channels (posterior meningeal – MMA)","","c",0.5,[[2,-6,-80],[20,6,-70],[40,8,-50],[52,0,-30]]],
+ x_p2:["Mastoid foramen channel (occipital – posterior meningeal)","","c",0.5,[[40,-26,-50],[24,-24,-60],[8,-24,-66]]],
+ x_v7:["Inferior thyroid – vertebral channel","","c",0.5,[[26,-146,4],[27,-142,-12],[26,-140,-24]]],
  // persistent fetal carotid–vertebrobasilar anastomoses (shown only when chosen)
  f_tri:["Persistent trigeminal artery","","f",1.4,[[14,-8,-7],[8,-12,-12],[3,-12,-13],[0,-12,-14]]],
  f_oti:["Persistent otic artery","","f",1.2,[[21,-22,-12],[16,-16,-16],[2,-16,-18]]],
@@ -5522,7 +5536,25 @@ var ATA=[
   r:"Embolization (for example for neck tumours or bleeding) can reach the vertebral artery or the anterior spinal artery: posterior circulation stroke or spinal cord infarction.",cn:"Cervical spinal cord",t:"Look for a radiculomedullary branch before embolizing.",v:["sub","ascc","va","asa"],c:["x_v3","x_v3b"]},
  {id:"v4",g:"v",n:"Deep cervical – vertebral / occipital",a:"Deep cervical artery (costocervical trunk)",b:"Vertebral artery muscular branches and the occipital artery (C1–C3)",via:"Posterior neck muscles",
   r:"Part of the posterior neck network; embolic material can reach the vertebral artery.",cn:"",t:"",v:["sub","deepc","va","occ"],c:["x_v4","x_v4b"]},
- {id:"f1",g:"f",n:"Persistent trigeminal artery",a:"Cavernous ICA",b:"Basilar artery",via:"Along the trigeminal nerve, or through the dorsum sellae",
+  {id:"o8",g:"o",n:"Anterior falcine – MMA (anterior falx)",a:"Anterior falcine artery, from the anterior ethmoidal artery (ophthalmic)",b:"Frontal convexity and falx branches of the MMA",via:"Dura of the anterior cranial fossa and the anterior falx",
+  r:"The usual feeder of ethmoidal (anterior cranial fossa) dural fistulas. Embolic material can reach the ophthalmic and central retinal arteries from either side of this connection.",cn:"",t:"Arterial embolization from the ophthalmic side carries a high visual risk; venous or surgical routes are often chosen instead.",v:["oph","etha","afalx","mma","mma_a"],c:["x_o8"]},
+ {id:"o9",g:"o",n:"Zygomatico-orbital – lacrimal",a:"Zygomatico-orbital branch of the superficial temporal artery",b:"Lacrimal and palpebral branches of the ophthalmic artery",via:"Lateral orbital rim and lateral canthus",
+  r:"Scalp, temporal and facial embolization can reach the orbit; also a collateral to the ophthalmic artery when the ICA is occluded.",cn:"",t:"",v:["sta","zyo","lac","oph"],c:["x_o9"]},
+ {id:"o10",g:"o",n:"Transverse facial – infraorbital",a:"Transverse facial artery (superficial temporal artery)",b:"Infraorbital artery, and through it the orbital branches of the ophthalmic artery",via:"Cheek, below the zygoma",
+  r:"Embolization of facial tumours and vascular malformations can pass to the infraorbital artery and on to the orbit.",cn:"V2 (infraorbital nerve) near the infraorbital foramen",t:"",v:["sta","tfa","ioa","oph"],c:["x_o10","x_o4"]},
+ {id:"c10",g:"c",n:"Jugular branch (APA) – lower cranial nerves",a:"Jugular branch of the APA neuromeningeal trunk",b:"Lateral clival branches of the meningohypophyseal trunk; nerves in the jugular foramen",via:"Jugular foramen, then the dura of the clivus",
+  r:"This branch supplies cranial nerves IX, X and XI. Particles or liquid embolic here can cause dysphagia, hoarseness and shoulder weakness, and can pass to the cavernous ICA through the MHT.",cn:"IX, X, XI (jugular foramen)",t:"Avoid small particles in the neuromeningeal trunk; look for the cranial nerve (vasa nervorum) pattern before embolizing.",v:["apa","apa_nm","apa_jug","mht","mht_c","ica_cav"],c:["x_c10"]},
+ {id:"c11",g:"c",n:"Hypoglossal branch (APA) – vertebral",a:"Hypoglossal branch of the APA neuromeningeal trunk",b:"Vertebral artery (odontoid arcade) and the clival dura",via:"Hypoglossal canal, then along the dens",
+  r:"Supplies the hypoglossal nerve; embolization can cause tongue weakness and can pass to the vertebral artery and the brainstem.",cn:"XII (hypoglossal canal)",t:"",v:["apa","apa_nm","apa_hyp","va"],c:["x_v2b"]},
+ {id:"c12",g:"c",n:"Tentorial (MHT) – PCA / SCA",a:"Marginal tentorial artery (MHT) and the tentorial branches of the MMA",b:"Superior cerebellar and posterior cerebral arteries (pial branches)",via:"Free edge of the tentorium",
+  r:"A dural–pial connection: in tentorial dural fistulas and meningiomas, embolizing the tentorial arteries can reach the brainstem and cerebellar arteries.",cn:"IV and III near the tentorial edge",t:"",v:["mht","mht_t","pca","ba"],c:["x_c12"]},
+ {id:"p1",g:"p",n:"Posterior meningeal – MMA / occipital (falx cerebelli)",a:"Posterior meningeal artery (vertebral artery, sometimes PICA or APA)",b:"MMA, occipital and APA meningeal branches",via:"Dura of the posterior fossa, falx cerebelli and the torcula",
+  r:"Feeds torcular and posterior fossa dural fistulas and tumours. Embolizing the external carotid feeders can reach the vertebral artery and the brainstem through it.",cn:"",t:"Look at the vertebral artery run for posterior meningeal supply before embolizing ECA feeders of a posterior fossa fistula.",v:["va","pmen","mma","mma_p"],c:["x_p1"]},
+ {id:"p2",g:"p",n:"Mastoid branch (occipital) – posterior meningeal",a:"Mastoid branch of the occipital artery",b:"Posterior meningeal and APA dural branches, and through them the vertebral artery",via:"Mastoid foramen, then the dura of the sigmoid sinus and posterior fossa",
+  r:"A frequent feeder of transverse–sigmoid dural fistulas; embolic material can pass to the vertebral artery and the posterior circulation.",cn:"",t:"",v:["occ","omast","pmen","va"],c:["x_p2"]},
+ {id:"v5",g:"v",n:"Inferior thyroid – vertebral",a:"Inferior thyroid artery (thyrocervical trunk) and its ascending cervical branch",b:"Vertebral artery and the radiculomedullary arteries of the cervical cord",via:"Muscular branches in the lower neck",
+  r:"Thyroid, neck tumour and bleeding embolization can reach the vertebral artery and the cervical cord.",cn:"Cervical cord",t:"Inject the thyrocervical trunk and look for the vertebral artery and the anterior spinal artery before embolizing.",v:["sub","itha","ascc","va"],c:["x_v7","x_v3"]},
+{id:"f1",g:"f",n:"Persistent trigeminal artery",a:"Cavernous ICA",b:"Basilar artery",via:"Along the trigeminal nerve, or through the dorsum sellae",
   r:"The most common persistent carotid–basilar link. Material injected or lost in the ICA can reach the posterior circulation, and a carotid–cavernous fistula can involve it.",cn:"V",t:"",v:["ica_cav","ba"],c:["f_tri"]},
  {id:"f2",g:"f",n:"Persistent otic artery",a:"Petrous ICA",b:"Basilar artery",via:"Internal auditory canal",
   r:"The rarest of these variants, and its existence is debated.",cn:"VII, VIII",t:"",v:["ica_p","ba"],c:["f_oti"]},
@@ -5532,7 +5564,7 @@ var ATA=[
   r:"The vertebral artery may be supplied from the carotid side; carotid procedures then affect the posterior circulation.",cn:"",t:"",v:["ica_c","va","ba"],c:["f_pa1"]},
  {id:"f5",g:"f",n:"Proatlantal artery, type II",a:"External carotid artery",b:"Vertebral artery at C1",via:"Below the C1 arch",
   r:"ECA embolization or occlusion can affect the posterior circulation.",cn:"",t:"",v:["eca","va","ba"],c:["f_pa2"]}];
-var ATG={o:"Orbital",c:"Petrous–cavernous",v:"Upper cervical",f:"Persistent carotid–vertebrobasilar variants"};
+var ATG={o:"Orbital",c:"Petrous–cavernous",p:"Posterior fossa dura",v:"Neck",f:"Persistent carotid–vertebrobasilar variants"};
 var ATC={i:[255,123,123],e:[127,176,232],v:[79,209,188],s:[200,170,240],n:[190,196,206],c:[230,200,120],f:[255,170,90]};
 var AT={yaw:-Math.PI/2,pitch:0,zoom:1.56,sel:null,vs:null,lab:true,bone:true,mode:"h",vein:false,flt:null,emb:null,drag:null,pts:{},pin:null,moved:0,tap:null};
 var ATVIEWS={"3d":[-1.05,0.32],lat:[-Math.PI/2,0],ap:[Math.PI,0],top:[Math.PI,-Math.PI/2]};
@@ -5623,6 +5655,9 @@ var ATV_S=(function(){var V={},ax=function(y){return y>-150?-8:-8+(-150-y)/78*5}
   V.ak=["Artery of Adamkiewicz (great anterior radiculomedullary artery)","AKA","p",1.1,[[-14,-155,7],[-10,-155,1],[-6,-146,2],[-2,-140,3],[0,-146,3]]];
   V.rp=["Posterior radiculomedullary artery (left T9)","","p",0.6,[[-14,-144,7],[-10,-144,1],[-6,-140,-4],[-3,-136,-6]]];
   V.rm_c=["Artery of the cervical enlargement (radiculomedullary, from the VA)","","p",0.8,[[14,-32,6],[8,-30,3],[3,-25,3],[0,-28,3]]];
+  V.rm_u=["Radiculomedullary artery from the supreme intercostal (T2)","","p",0.7,[[18,-66,9],[14,-66,4],[8,-62,2],[2,-60,3],[0,-63,3]]];
+  V.msac=["Median sacral artery","","s",0.7,[[-3,-228,22],[-1,-250,16],[0,-276,10]]];
+  V.x_s8=["Median sacral – filum channel","","c",0.5,[[0,-262,13],[0,-240,4],[1,-215,1]]];
   V.x_s2=["Shared intercostobronchial stem","","c",0.5,[[-5,-89,22],[6,-90,21]]];
   V.x_s4=["Conus basket (ASA – right PSA)","","c",0.5,[[0,-195,3],[3.5,-198,-1],[3,-194,-6]]];
   V.x_s4b=["Conus basket (ASA – left PSA)","","c",0.5,[[0,-195,3],[-3.5,-198,-1],[-3,-194,-6]]];
@@ -5643,6 +5678,10 @@ var ATA_S=[
    r:"An injection into one segmental artery can fill the radiculomedullary artery of a neighbouring level, including the artery of Adamkiewicz.",cn:"Cord at the neighbouring levels",t:"Inject the levels above and below as well; a clean run of the target level alone is not enough.",v:["ic_l_t9","ic_l_t10","ic_l_t11","ak"],c:["x_s5","x_s5b"]},
  {id:"s6",g:"s",n:"Pelvic – conus and cauda equina",a:"Lateral sacral and iliolumbar arteries (internal iliac), lower lumbar arteries",b:"Filum and conus branch of the ASA; cauda equina roots",via:"Radicular branches along the lower lumbar and sacral roots",
    r:"Some patients get important conus supply from below. Pelvic, sacral or lower lumbar embolization (tumour, trauma, endoleak) can then cause conus or cauda ischaemia.",cn:"Conus and cauda equina",t:"Include the internal iliac branches when the upper levels do not show the conus supply.",v:["ilint_r","latsac_r","illum_r","asa"],c:["x_s6"]},
+ {id:"s8",g:"s",n:"Supreme intercostal – upper thoracic cord",a:"Supreme intercostal artery (costocervical trunk), first and second intercostal spaces",b:"Anterior spinal artery at T1–T3",via:"Radiculomedullary artery along an upper thoracic root",
+   r:"An often-missed cord feeder: these levels are not reached from the aorta, so they are skipped on routine spinal angiography and can be embolized unknowingly from the subclavian side.",cn:"Upper thoracic cord",t:"Inject the costocervical trunk when the upper thoracic cord supply has not been found.",v:["sub_r","supi_r","asa"],c:["rm_u"]},
+ {id:"s9",g:"s",n:"Median sacral – filum and conus",a:"Median sacral artery (and the lateral sacral arteries)",b:"Radicular branches to the filum terminale and the conus",via:"Sacral canal and the sacral roots",
+   r:"Sacral dural fistulas are fed from here and drain up to the conus (myelopathy). Embolizing them, or pelvic lesions, can reach the filum and conus supply.",cn:"Conus and cauda equina",t:"",v:["ao","msac","asa"],c:["x_s8"]},
  {id:"s7",g:"s",n:"Posterior radiculomedullary artery",a:"Dorsospinal branch of an intercostal or lumbar artery",b:"Posterior spinal artery",via:"Posterior radicular artery along the dorsal root",
    r:"Supplies the dorsal columns. These branches are small and numerous and easy to embolize unnoticed with small particles or liquid agents.",cn:"Posterior cord (dorsal columns)",t:"",v:["ic_l_t9","dsb_l_t9","psa_l"],c:["rp"]}];
 var ATL_S=[["Conus",[0,-197,0],"Conus medullaris"]];
@@ -5677,7 +5716,7 @@ var ATVN=(function(){var E=function(c,a,b,n){var P=[];for(var i=0;i<=n;i++){var 
    ["Basilar plexus (clivus)","",1.6,[[8,-8,-10],[4,-14,-14],[3,-22,-18],[3,-30,-22]]]]})();
 // Danger tags for the filter chips
 var ATFLT=[["ica","Reaches the ICA"],["vb","Reaches VA / basilar"],["cn","Cranial nerves"],["eye","Eye"],["cord","Spinal cord"]];
-function atTags(a){var t=[],id=a.id;if(/^c[1-9]$/.test(id)&&id!=="c7"||/^f[1-4]$/.test(id))t.push("ica");if(/^v[1-4]$/.test(id)||/^f[1-5]$/.test(id)||id==="s3")t.push("vb");if(a.cn&&a.g!=="s")t.push("cn");if(a.g==="o")t.push("eye");if(a.g==="s"||id==="v3")t.push("cord");return t}
+function atTags(a){var t=[],id=a.id;if(/^c([1-9]|10)$/.test(id)&&id!=="c7"||/^f[1-4]$/.test(id))t.push("ica");if(/^v[1-5]$/.test(id)||/^f[1-5]$/.test(id)||/^p[12]$/.test(id)||id==="s3"||id==="c11"||id==="c12")t.push("vb");if(a.cn&&a.g!=="s")t.push("cn");if(a.g==="o")t.push("eye");if(a.g==="s"||id==="v3"||id==="v5")t.push("cord");return t}
 function atFltOk(a){return !AT.flt||atTags(a).indexOf(AT.flt)>=0}
 function atFltRender(){var box=$("atFlt");if(!box)return;box.innerHTML="";var have=ATFLT.filter(function(f){return ATA.some(function(a){return atTags(a).indexOf(f[0])>=0})});if(AT.flt&&!have.some(function(f){return f[0]===AT.flt}))AT.flt=null;if(have.length<2&&!AT.flt){box.hidden=true;return}box.hidden=false;
   box.appendChild(el("div","atflab","Highlight what is at risk"));have.forEach(function(f){var b=el("button","v3b"+(AT.flt===f[0]?" on":""),f[1]);b.type="button";b.setAttribute("aria-pressed",AT.flt===f[0]?"true":"false");b.onclick=function(){AT.flt=AT.flt===f[0]?null:f[0];atFltRender();atDraw();atList()};box.appendChild(b)})}
@@ -5685,14 +5724,14 @@ function atFltRender(){var box=$("atFlt");if(!box)return;box.innerHTML="";var ha
 var ATEMB={h:[["MMA",["mma","mma_a","mma_p","mma_s","mma_pe","mma_cv"],"A common target for meningiomas, dural fistulas and chronic subdural haematomas. Watch the petrous branch (facial nerve), the frontal branch toward the orbit, and the cavernous and tentorial branches toward the ICA."],
    ["IMA",["ima","spa","ioa","dta","vid_e","afr","dpal","ama"],"Epistaxis, juvenile angiofibroma and skull-base tumours. Distal branches reach the orbit (ethmoidal, infraorbital, deep temporal) and the ICA (vidian, foramen rotundum artery, accessory meningeal)."],
    ["Ascending pharyngeal",["apa","apa_ph","apa_nm","apa_hyp","apa_jug","apa_it","apa_ms"],"Supplies cranial nerves IX–XII. Connects to the ICA (foramen lacerum, clival and tympanic branches) and to the vertebral artery (musculospinal and odontoid branches)."],
-   ["Occipital",["occ"],"Muscular branches join the vertebral artery at C1–C2. The stylomastoid artery (facial nerve) can arise from the occipital or the posterior auricular artery."],
+   ["Occipital",["occ","omast"],"Muscular branches join the vertebral artery at C1–C2. The stylomastoid artery (facial nerve) can arise from the occipital or the posterior auricular artery."],
    ["Facial",["fac"],"The angular branch joins the dorsal nasal branch of the ophthalmic artery at the medial canthus."],
-   ["Superficial temporal",["sta","sta_f"],"The frontal branch joins the supraorbital and supratrochlear branches of the ophthalmic artery."],
-   ["Ascending / deep cervical",["ascc","deepc"],"Both connect to the vertebral artery and can give radiculomedullary arteries to the cervical cord."]],
+   ["Superficial temporal",["sta","sta_f","zyo","tfa"],"The frontal branch joins the supraorbital and supratrochlear branches of the ophthalmic artery."],
+   ["Ascending / deep cervical",["ascc","deepc","itha"],"Both connect to the vertebral artery and can give radiculomedullary arteries to the cervical cord."]],
  s:[["Intercostal / lumbar",["ic_*","lu_*","dsb_*","ak","rp"],"Spinal tumours, dural fistulas, bleeding and endoleaks. Any level can give a radiculomedullary artery; the artery of Adamkiewicz most often comes from a left lower intercostal or upper lumbar artery."],
    ["Bronchial",["bron","rm_t"],"Haemoptysis. The right bronchial artery often shares a trunk with an intercostal artery that can supply the cord."],
-   ["Internal iliac branches",["ilint_r","latsac_r","illum_r"],"Pelvic, sacral and lower lumbar work. Some patients have conus supply from below."],
-   ["Thyrocervical / costocervical",["ascc_r","deepc_r","supi_r","rm_c"],"Neck tumours, bleeding and fistulas. These trunks can give the artery of the cervical enlargement."],
+   ["Internal iliac branches",["ilint_r","latsac_r","illum_r","msac"],"Pelvic, sacral and lower lumbar work. Some patients have conus supply from below."],
+   ["Thyrocervical / costocervical",["ascc_r","deepc_r","supi_r","rm_c","rm_u"],"Neck tumours, bleeding and fistulas. These trunks can give the artery of the cervical enlargement."],
    ["Vertebral",["va_r","va_l","asa_ro_r","asa_ro_l","rm_c"],"The anterior spinal artery starts from both vertebral arteries, and radiculomedullary branches at C4–C7 are common."]]};
 var ATEMBG={h:["Run a superselective angiogram from the exact spot you will inject from, in two planes.","Look for filling of the ICA or ophthalmic artery (including the choroidal blush), of the vertebrobasilar system, and for supply to the cranial nerves listed above.","Repeat runs during embolization: hidden channels often open as the target fills and flow shifts.","Small particles and liquid embolics enter these channels most easily; choose the agent and particle size for the risk.","Provocative testing (for example with lidocaine), where your centre uses it, can unmask nerve supply."],
  s:["Inject the target level and the levels above and below, in two planes.","Look for the hairpin of a radiculomedullary artery joining the anterior spinal artery, and for posterior spinal artery filling.","Repeat runs during embolization: hidden channels often open as the target fills and flow shifts.","Small particles and liquid embolics enter these channels most easily; choose the agent and particle size for the risk.","Provocative testing (for example with amobarbital or lidocaine), where your centre uses it, can unmask cord supply."]};
@@ -6139,7 +6178,7 @@ function atInfo(){var box=$("atInfo");box.innerHTML="";box.hidden=false;var a=at
     box.appendChild(el("p","dnote",rel.length?"Anastomoses involving this vessel:":"No anastomosis in this atlas involves this vessel directly."));var r=el("div","atchips");rel.forEach(function(x){var b=el("button","v3b",x.n);b.type="button";b.onclick=function(){AT.sel=x.id;AT.vs=null;atRender();atToView()};r.appendChild(b)});box.appendChild(r);return}
   if(AT.mode==="s"){box.appendChild(el("h3",null,"Spinal cord supply and its dangerous connections"));box.appendChild(el("p","dnote","The cord gets its blood from one anterior and two posterior spinal arteries, fed at intervals by radiculomedullary arteries from the vertebral, cervical, intercostal, lumbar and sacral arteries. Embolizing any of these parent arteries can reach the cord. Tap a yellow dot in the model or choose one below."));return}
   box.hidden=true}
-function atList(){var box=$("atList");box.innerHTML="";["o","c","v","f","s"].forEach(function(g){var A=ATA.filter(function(a){return a.g===g&&atFltOk(a)});if(!A.length)return;var sec=el("div","atgrp");sec.appendChild(el("h3",null,ATG[g]));var r=el("div","atchips");
+function atList(){var box=$("atList");box.innerHTML="";["o","c","p","v","f","s"].forEach(function(g){var A=ATA.filter(function(a){return a.g===g&&atFltOk(a)});if(!A.length)return;var sec=el("div","atgrp");sec.appendChild(el("h3",null,ATG[g]));var r=el("div","atchips");
   A.forEach(function(a){var b=el("button","v3b"+(AT.sel===a.id?" on":""),a.n);b.type="button";b.setAttribute("aria-pressed",AT.sel===a.id?"true":"false");b.onclick=function(){AT.sel=AT.sel===a.id?null:a.id;AT.vs=null;atRender();atToView()};r.appendChild(b)});sec.appendChild(r);box.appendChild(sec)})}
 function atRender(){var on=AT.sel||AT.vs;if(on&&!AT.prev)AT.prev={yaw:AT.yaw,pitch:AT.pitch,zoom:AT.zoom,fx:AT.fx,fy:AT.fy};if(!on)AT.prev=null;atDraw();atInfo();atList();atFltRender();atEmbRender();$("atBack").hidden=!(AT.sel||AT.vs);atCap()}
 function atOpen(){if($("tvW")&&!$("tvW").hidden)setTimeout(tvRender,30);setTimeout(atRender,0)}
