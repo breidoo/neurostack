@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="4ef18e0c05a0">
+<meta name="ns-version" content="4a4b80174216">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -480,6 +480,9 @@ html.lgx .head::before{-webkit-backdrop-filter:url(#nsLiquid) blur(16px) saturat
 .varp.vt-c{--vt:#3fb68b}.varp.vt-u{--vt:#d9a92e}.varp.vt-r{--vt:#f08a4b}.varp.vt-vr{--vt:#e5534b}
 .varp[class*="vt-"]{color:var(--vt);background:color-mix(in srgb,var(--vt) 14%,transparent);border-color:color-mix(in srgb,var(--vt) 45%,transparent)}
 .vtkey{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}.vtkey .varp{margin:0;font-size:12px;padding:2px 9px}
+
+/* home tiles: icon, title and text start at the same height in every tile */
+.hmtile{justify-content:flex-start}.hmtile>.ic{margin-bottom:14px;flex:none}.hmpage .hmtile>.ic{margin-bottom:22px}
 </style>
 </head>
 <body>
@@ -5363,7 +5366,7 @@ var HMT=[["Devices","Check that catheters, wires and devices fit together","home
   ["Sizing","Carotid, WEB and coil sizing","sizBtn","#carotid"],
   ["Meds","Heparin and ACT, antiplatelets, GP IIb/IIIa and glue","medBtn","#meds"],
   ["Predict","Aneurysm, AVM, dAVF and stroke scores","predBtn","#predict"],
-  ["Anatomy","Dangerous anastomoses, arterial territories and venous drainage","anatBtn","#anatomy"],
+  ["Anatomy","Anastomoses, territories, venous drainage and variants","anatBtn","#anatomy"],
   ["Literature","Key neurointervention trials in a few lines","litBtn","#literature"]];
 function hmIcon(id){if(id.charAt(0)==="<"){var w=document.createElement("span");w.innerHTML=id;return w.firstChild}var s=$(id)&&$(id).querySelector("svg");return s?s.cloneNode(true):el("span")}
 function hmGo(t){if(typeof t==="function")t();else if(t.charAt(0)==="#")pageOpen(t);else{pageOpen("#meds");mdTab(t)}}
