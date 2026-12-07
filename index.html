@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="7bee8a1efe45">
+<meta name="ns-version" content="5263c70289b8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -6352,7 +6352,7 @@ $("savedBtn").onclick=function(e){e.stopPropagation();sideSet($("side").hidden)}
   if(zipOk())savedAllZip(a,pk).then(function(f){if(!$("shareDlg").hidden)shareOpen(f)},function(){})};
 $("webBtn").onclick=function(){pageOpen("#web")};$("coilBtn").onclick=function(){pageOpen("#coils")};[["wbSave","Save",wbSaveNow],["cpSave","Save",cpSaveNow],["caSave","Save",caSaveNow]].forEach(function(b){$(b[0]).innerHTML=$("saveBtn").querySelector("svg").outerHTML+"<span>"+b[1]+"</span>";$(b[0]).onclick=b[2]});
 v3Bind("wb");v3Bind("cp");window.addEventListener("resize",function(){if(V3.on){if(!$("webPage").hidden)v3Draw("wb");if(!$("coilPage").hidden)v3Draw("cp")}});
-$("predBtn").onclick=function(){pageOpen("#predict")};mdBind();mdBind3();atBind();(function(){if(NSUI.md&&$("md_"+NSUI.md))mdTab(NSUI.md);if(NSUI.pd&&$("pd_"+NSUI.pd))pdTab(NSUI.pd);if(NSUI.am==="s")atSetMode("s")})();gsBind();tsBind();[].forEach.call(document.querySelectorAll("[data-at]"),function(b){b.onclick=function(){atTabSet(b.getAttribute("data-at"))}});if(NSUI.at&&NSUI.at!=="dan")atTabSet(NSUI.at);pdResetBind();pdTipBind();metaBind();[].forEach.call(document.querySelectorAll(".pdtabs .v3b"),function(b){b.onclick=function(){pdTab(b.getAttribute("data-tab"))}});
+$("predBtn").onclick=function(){pageOpen("#predict")};mdBind();mdBind3();atBind();(function(){if(NSUI.md&&$("md_"+NSUI.md))mdTab(NSUI.md);if(NSUI.pd&&$("pd_"+NSUI.pd))pdTab(NSUI.pd);if(NSUI.am==="s")atSetMode("s")})();gsBind();tsBind();[].forEach.call(document.querySelectorAll("[data-at]"),function(b){b.onclick=function(){atTabSet(b.getAttribute("data-at"))}});pdResetBind();pdTipBind();metaBind();[].forEach.call(document.querySelectorAll(".pdtabs .v3b"),function(b){b.onclick=function(){pdTab(b.getAttribute("data-tab"))}});
 [].forEach.call(document.querySelectorAll("#predPage .pdi"),function(i){var f=function(){if(i.classList.contains("pdn"))numMark(i);pdUpdate()};i.oninput=f;i.onchange=f});
 $("wbClear").onclick=wbClearAll;$("cpClear").onclick=cpClearAll;$("caClear").onclick=caClearAll;$("caPdf").onclick=function(){var pg=caPages();if(!pg){$("caSaveMsg").textContent="Measure something first.";return}savePdf(pg,"neurostack-carotid.pdf",function(t){$("caSaveMsg").textContent=t||""})};
 $("wbPdf").onclick=function(){savePdf(sizingPages("wb"),"neurostack-web-sizing.pdf",function(t){$("wbSaveMsg").textContent=t||""})};$("cpPdf").onclick=function(){savePdf(sizingPages("cp"),"neurostack-coil-sizing.pdf",function(t){$("cpSaveMsg").textContent=t||""})};
