@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="07fbf749f40e">
+<meta name="ns-version" content="d0cf114effd1">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -496,6 +496,31 @@ html.lgx .head::before{-webkit-backdrop-filter:url(#nsLiquid) blur(16px) saturat
 .page>h1.wbtitle,section>h1.wbtitle{margin:0 0 14px}
 .siztabs,.mdtabs,.pdtabs,.attabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px!important}
 @media(max-width:700px){.siztabs>.v3b,.mdtabs>.v3b,.pdtabs>.v3b,.attabs>.v3b{flex:1 1 auto;justify-content:center;text-align:center}}
+
+/* variant anatomy: filter chips, picture grid and detail card */
+#varFlt .vflt{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+#varFlt .vfg{min-height:36px;padding:0 12px;font-size:13px}
+#varFlt .vft{margin:0;min-height:32px;padding:2px 12px;font-size:12.5px;cursor:pointer;font-family:inherit}
+#varFlt .vft.on{background:var(--vt);color:#0d1117;border-color:var(--vt)}
+.vgh{font-size:12.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:18px 0 8px;font-weight:700}
+.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:700px){.vgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(min-width:1100px){.vgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+button.varit{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:8px 8px 10px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:inherit;text-align:left;cursor:pointer;min-width:0;transition:border-color .15s,transform .15s}
+button.varit:hover{border-color:var(--accent)}button.varit:active{transform:scale(.98)}
+button.varit .varfig{width:100%;margin:0}button.varit .vsv{max-width:none;border-radius:10px}
+.vtn{font-size:13.5px;font-weight:600;line-height:1.3;padding:0 2px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+button.varit .varp{margin:auto 0 0 2px;font-size:11.5px;padding:2px 8px}
+#varDlg{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:16px}#varDlg[hidden]{display:none}
+#varDlg .vdbg{position:absolute;inset:0;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.vdbox{position:relative;width:100%;max-width:560px;max-height:calc(100vh - 32px);overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px 18px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.vdhd{display:flex;align-items:flex-start;gap:10px;justify-content:space-between}.vdhd h3{margin:2px 0 8px;font-size:18px;line-height:1.3}
+.vdreg{margin:0;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.vdx{flex:none;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer}.vdx svg{width:20px;height:20px}
+.vdbox .varp{margin:0 0 10px}.vdbox .varfig{margin:0 0 12px}.vdbox .vsv{max-width:none}
+.vdwhy{background:color-mix(in srgb,var(--accent) 10%,transparent);border-left:3px solid var(--accent);border-radius:10px;padding:10px 12px;margin:0 0 10px}.vdwhy b{display:block;font-size:13px;margin-bottom:4px}.vdwhy p{margin:0;line-height:1.5}
+.vdd{color:var(--muted);line-height:1.5;margin:0 0 8px}.vdbox .litc{font-size:12.5px;line-height:1.5}
+body.vdopen{overflow:hidden}
+@media(max-width:700px){#varDlg{align-items:flex-end;padding:0}.vdbox{max-width:none;border-radius:20px 20px 0 0;max-height:88vh;padding-bottom:calc(18px + env(safe-area-inset-bottom))}}
 </style>
 </head>
 <body>
@@ -853,9 +878,10 @@ html.lgx .head::before{-webkit-backdrop-filter:url(#nsLiquid) blur(16px) saturat
   </div>
 <div id="varW" hidden>
   <div class="littop"><div class="litsearch"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="varQ" class="fin" type="search" placeholder="Search variants" autocomplete="off" aria-label="Search variants"><button type="button" class="qx" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div></div>
-  <p class="vtkey"><span class="varp vt-c">Common</span><span class="varp vt-u">Uncommon</span><span class="varp vt-r">Rare</span><span class="varp vt-vr">Very rare</span></p>
+  <div id="varFlt"></div>
   <p id="varCount" class="dnote" role="status"></p>
   <div id="varList"></div>
+  <div id="varDlg" hidden><div class="vdbg"></div><div id="varDlgBox" class="vdbox" role="dialog" aria-modal="true" aria-label="Variant details"></div></div>
   
   </div>
 <details class="wbsrc"><summary>Sources</summary><ul>
@@ -6537,21 +6563,35 @@ var VARD=[
 var VTIER={c:"Common",u:"Uncommon",r:"Rare",vr:"Very rare"};
 function varTier(p){var t=p.toLowerCase();if(/^(very|extremely) rare/.test(t))return "vr";if(/^rare/.test(t))return "r";if(/^uncommon/.test(t))return "u";if(/^common/.test(t))return "c";
   var m=t.match(/(\d+(?:\.\d+)?)(?:\s*[–-]\s*(\d+(?:\.\d+)?))?\s*%/);if(!m)return "u";var x=m[2]?(+m[1]+ +m[2])/2:+m[1];return x>=5?"c":x>=1?"u":x>=0.1?"r":"vr"}
-var varBuilt=false;
-function varOpen(){if(varBuilt)return;varBuilt=true;var box=$("varList"),n=0;
-  VARD.forEach(function(sec,si){var d=el("details","litsec varsec");d.setAttribute("data-s",si);var sm=el("summary",null,sec.g);sm.appendChild(el("span","litn",String(sec.v.length)));d.appendChild(sm);
-    sec.v.forEach(function(v){n++;var a=el("article","littr varit");a._q=(v.n+" "+sec.g+" "+v.p+" "+v.d+" "+v.r+" "+(v.k||"")).toLowerCase();a.setAttribute("data-vn",v.n);
-      a.appendChild(el("h3",null,v.n));var tr=varTier(v.p),pp=el("p","varp vt-"+tr,v.p);pp.title=VTIER[tr];a.appendChild(pp);if(VIMG[v.n]){var fig=el("div","varfig");fig.innerHTML=vSvg(VIMG[v.n],v.n);a.appendChild(fig)}a.appendChild(el("p","litq",v.d));var r=el("p","litr");r.appendChild(el("b",null,"Why it matters: "));r.appendChild(document.createTextNode(v.r));a.appendChild(r);
-      if(v.s&&v.s.length){var c=el("p","litc");c.appendChild(document.createTextNode("Source: "));v.s.forEach(function(k,i){var S=VARS[k-1];if(!S)return;if(i)c.appendChild(document.createTextNode("; "));var l=el("a",null,"["+k+"]");l.href=S[1];l.target="_blank";l.rel="noopener";l.title=S[0];c.appendChild(l)});a.appendChild(c)}
-      d.appendChild(a)});box.appendChild(d)});
+var varBuilt=false,VF={g:null,t:null},VGS=["Arch & access","Neck & ECA","Carotid–basilar","Circle of Willis","MCA","Vertebrobasilar","Spine","Veins"];
+function varOpen(){if(varBuilt)return;varBuilt=true;var box=$("varList"),n=0,fl=$("varFlt");
+  var rg=el("div","vflt");rg.setAttribute("role","group");rg.setAttribute("aria-label","Region");
+  [["All",null]].concat(VARD.map(function(sec,si){return [VGS[si]||sec.g,si]})).forEach(function(x){var b=el("button","v3b vfg"+(x[1]===null?" on":""),x[0]);b.type="button";b._g=x[1];b.onclick=function(){VF.g=x[1];varFilter()};rg.appendChild(b)});
+  var tg=el("div","vflt");tg.setAttribute("role","group");tg.setAttribute("aria-label","How common");
+  ["c","u","r","vr"].forEach(function(k){var b=el("button","varp vt-"+k+" vft",VTIER[k]);b.type="button";b._t=k;b.setAttribute("aria-pressed","false");b.onclick=function(){VF.t=VF.t===k?null:k;varFilter()};tg.appendChild(b)});
+  fl.appendChild(rg);fl.appendChild(tg);
+  VARD.forEach(function(sec,si){var g=el("div","vgrp");g._g=si;g.appendChild(el("h3","vgh",sec.g));var gr=el("div","vgrid");
+    sec.v.forEach(function(v){n++;var tr=varTier(v.p),a=el("button","varit");a.type="button";a._q=(v.n+" "+sec.g+" "+v.p+" "+v.d+" "+v.r+" "+(v.k||"")).toLowerCase();a._g=si;a._t=tr;a.setAttribute("data-vn",v.n);
+      var fig=el("div","varfig");if(VIMG[v.n])fig.innerHTML=vSvg(VIMG[v.n],v.n);a.appendChild(fig);a.appendChild(el("span","vtn",v.n));var pp=el("span","varp vt-"+tr,VTIER[tr]);a.appendChild(pp);
+      a.onclick=function(){varDetail(v,sec,a)};gr.appendChild(a)});
+    g.appendChild(gr);box.appendChild(g)});
   $("varQ").placeholder="Search "+n+" variants";$("varQ").addEventListener("input",varFilter);varFilter()}
+function varDetail(v,sec,from){var d=$("varDlg"),b=$("varDlgBox");b.innerHTML="";var tr=varTier(v.p);
+  var hd=el("div","vdhd");var t=el("div");t.appendChild(el("p","vdreg",sec.g));t.appendChild(el("h3",null,v.n));hd.appendChild(t);var x=el("button","vdx");x.type="button";x.setAttribute("aria-label","Close");x.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';x.onclick=varDetailClose;hd.appendChild(x);b.appendChild(hd);
+  b.appendChild(el("p","varp vt-"+tr,v.p));if(VIMG[v.n]){var fig=el("div","varfig");fig.innerHTML=vSvg(VIMG[v.n],v.n);b.appendChild(fig)}
+  var w=el("div","vdwhy");w.appendChild(el("b",null,"Why it matters"));w.appendChild(el("p",null,v.r));b.appendChild(w);b.appendChild(el("p","vdd",v.d));
+  if(v.s&&v.s.length){var c=el("p","litc");c.appendChild(document.createTextNode("Source: "));v.s.forEach(function(k,i){var S=VARS[k-1];if(!S)return;if(i)c.appendChild(document.createTextNode("; "));var l=el("a",null,"["+k+"] "+S[0].split(".")[0]);l.href=S[1];l.target="_blank";l.rel="noopener";c.appendChild(l)});b.appendChild(c)}
+  varDetail.from=from||null;d.hidden=false;document.body.classList.add("vdopen");try{x.focus({preventScroll:true})}catch(e){}}
+function varDetailClose(){var d=$("varDlg");if(!d||d.hidden)return;d.hidden=true;document.body.classList.remove("vdopen");var f=varDetail.from;if(f)try{f.focus({preventScroll:true})}catch(e){}}
+document.addEventListener("keydown",function(e){if(e.key==="Escape")varDetailClose()});(function(){var bg=document.querySelector("#varDlg .vdbg");if(bg)bg.addEventListener("click",varDetailClose)})();
 function varSrcBuild(){var ol=$("varSrc");if(!ol||ol.children.length)return;VARS.forEach(function(S,i){var li=el("li");li.appendChild(document.createTextNode("["+(i+1)+"] "+S[0]+". "));var l=el("a",null,S[1].replace(/^https:\/\//,""));l.href=S[1];l.target="_blank";l.rel="noopener";li.appendChild(l);ol.appendChild(li)})}
 varSrcBuild();
 function varFilter(){var q=$("varQ").value.trim().toLowerCase(),words=q.split(/\s+/).filter(Boolean),n=0;
-  [].forEach.call(document.querySelectorAll("#varList .varsec"),function(d){var k=0;[].forEach.call(d.querySelectorAll(".varit"),function(a){var ok=words.every(function(w){return a._q.indexOf(w)>-1});a.hidden=!ok;if(ok)k++});
-    n+=k;d.hidden=!k;d.open=q?(k>0&&k<=40):false;d.querySelector(".litn").textContent=String(q?k:d.querySelectorAll(".varit").length)});
-  $("varCount").textContent=q?(n?n+" result"+(n>1?"s":""):"No results"):""}
-function varShow(name){pageOpen("#anatomy");atTabSet("var");varOpen();var q=$("varQ");q.value=name;varFilter();setTimeout(function(){var a=document.querySelector('#varList .varit:not([hidden])');if(a)try{a.scrollIntoView({block:"center",behavior:"smooth"})}catch(e){a.scrollIntoView()}},80)}
+  [].forEach.call(document.querySelectorAll("#varList .vgrp"),function(g){var k=0;[].forEach.call(g.querySelectorAll(".varit"),function(a){var ok=words.every(function(w){return a._q.indexOf(w)>-1})&&(VF.g===null||a._g===VF.g)&&(VF.t===null||a._t===VF.t);a.hidden=!ok;if(ok)k++});n+=k;g.hidden=!k});
+  [].forEach.call(document.querySelectorAll("#varFlt .vfg"),function(b){var on=b._g===VF.g;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false")});
+  [].forEach.call(document.querySelectorAll("#varFlt .vft"),function(b){var on=b._t===VF.t;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false")});
+  var f=q||VF.g!==null||VF.t!==null;$("varCount").textContent=f?(n?n+" result"+(n>1?"s":""):"No results"):""}
+function varShow(name){pageOpen("#anatomy");atTabSet("var");varOpen();VF.g=null;VF.t=null;$("varQ").value="";varFilter();var a=document.querySelector('#varList .varit[data-vn="'+name.replace(/"/g,'\\"')+'"]');if(!a)return;setTimeout(function(){try{a.scrollIntoView({block:"center"})}catch(e){}a.click()},60)}
 // Clear (×) button inside the device and literature search boxes: shown once something is typed; tapping it empties the box and keeps the keyboard open
 (function(){[].forEach.call(document.querySelectorAll(".qx"),function(b){var inp=b.parentNode.querySelector("input");if(!inp)return;
   var sync=function(){b.hidden=!inp.value};inp.addEventListener("input",sync);sync();
