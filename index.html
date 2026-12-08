@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="f06678a65c64">
+<meta name="ns-version" content="81f08ee292bb">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -542,6 +542,14 @@ button.varit.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--acc
 @keyframes vinPop{0%{opacity:0;transform:scale(.6)}60%{opacity:1}100%{opacity:1;transform:none}}
 #varDim{animation:vinFade .2s ease-out}@keyframes vinFade{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.vinl,#varDim{animation:none}}
+
+/* variant panel: pop-up centred on the screen */
+.vinl.vpop{position:fixed;left:50%;top:50%;z-index:46;width:min(820px,calc(100vw - 24px));max-height:calc(100vh - 170px);max-height:calc(100dvh - 170px);overflow:auto;-webkit-overflow-scrolling:touch;transform:translate(-50%,-50%);animation:vpopIn .32s cubic-bezier(.34,1.56,.64,1)}
+@keyframes vpopIn{0%{opacity:0;transform:translate(-50%,-50%) scale(.7)}60%{opacity:1}100%{opacity:1;transform:translate(-50%,-50%)}}
+#varDim{z-index:44}
+@media(min-width:861px){.vinl.vpop{max-height:calc(100vh - 120px)}}
+@media(prefers-reduced-motion:reduce){.vinl.vpop{animation:none}}
+.vinl .vdx:focus:not(:focus-visible){outline:none;box-shadow:none}
 </style>
 </head>
 <body>
@@ -6594,15 +6602,13 @@ function varOpen(){if(varBuilt)return;varBuilt=true;var box=$("varList"),n=0,fl=
       a.onclick=function(){varDetail(v,sec,a)};gr.appendChild(a)});
     g.appendChild(gr);box.appendChild(g)});
   $("varQ").placeholder="Search "+n+" variants";$("varQ").addEventListener("input",varFilter);varFilter()}
-function varDetail(v,sec,from){var cur=varDetail.from;varDetailClose();if(cur===from)return;var grid=from.parentNode,tiles=[].filter.call(grid.querySelectorAll(".varit"),function(t){return !t.hidden}),top=from.offsetTop,last=from;
-  tiles.forEach(function(t){if(Math.abs(t.offsetTop-top)<4)last=t});var tr=varTier(v.p),b=el("div","vinl");b.setAttribute("role","region");b.setAttribute("aria-label",v.n);
+function varDetail(v,sec,from){var cur=varDetail.from;varDetailClose();if(cur===from)return;var tr=varTier(v.p),b=el("div","vinl");b.setAttribute("role","region");b.setAttribute("aria-label",v.n);
   var hd=el("div","vdhd");var t=el("div");t.appendChild(el("h3",null,v.n));t.appendChild(el("p","varp vt-"+tr,v.p));hd.appendChild(t);var x=el("button","vdx");x.type="button";x.setAttribute("aria-label","Close");x.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';x.onclick=function(){varDetailClose();try{from.focus({preventScroll:true})}catch(e){}};hd.appendChild(x);b.appendChild(hd);
   var body=el("div","vibody");if(VIMG[v.n]){var fig=el("div","varfig");fig.innerHTML=vSvg(VIMG[v.n],v.n);body.appendChild(fig)}var tx=el("div","vitxt");
   var w=el("div","vdwhy");w.appendChild(el("b",null,"Why it matters"));w.appendChild(el("p",null,v.r));tx.appendChild(w);tx.appendChild(el("p","vdd",v.d));
   if(v.s&&v.s.length){var c=el("p","litc");c.appendChild(document.createTextNode("Source: "));v.s.forEach(function(k,i){var S=VARS[k-1];if(!S)return;if(i)c.appendChild(document.createTextNode("; "));var l=el("a",null,"["+k+"] "+S[0].split(".")[0]);l.href=S[1];l.target="_blank";l.rel="noopener";c.appendChild(l)});tx.appendChild(c)}
-  body.appendChild(tx);b.appendChild(body);last.parentNode.insertBefore(b,last.nextSibling);try{var tr0=from.getBoundingClientRect(),br0=b.getBoundingClientRect();b.style.transformOrigin=Math.round(tr0.left+tr0.width/2-br0.left)+"px 0px"}catch(e){}var dm=$("varDim");if(!dm){dm=el("div");dm.id="varDim";dm.addEventListener("click",varDetailClose);document.body.appendChild(dm)}dm.hidden=false;from.classList.add("sel");from.setAttribute("aria-expanded","true");varDetail.from=from;
-  setTimeout(function(){var r=b.getBoundingClientRect(),vh=window.innerHeight||800;if(r.bottom>vh-90||r.top<70)try{b.scrollIntoView({block:"nearest",behavior:"smooth"})}catch(e){b.scrollIntoView()}},30)}
-function varDetailClose(){var o=document.querySelector("#varList .vinl");if(o)o.parentNode.removeChild(o);var dm=$("varDim");if(dm)dm.hidden=true;var f=varDetail.from;if(f){f.classList.remove("sel");f.setAttribute("aria-expanded","false")}varDetail.from=null}
+  body.appendChild(tx);b.appendChild(body);b.classList.add("vpop");b.setAttribute("aria-modal","true");b.setAttribute("role","dialog");document.body.appendChild(b);document.body.classList.add("vdopen");var dm=$("varDim");if(!dm){dm=el("div");dm.id="varDim";dm.addEventListener("click",varDetailClose);document.body.appendChild(dm)}dm.hidden=false;from.classList.add("sel");from.setAttribute("aria-expanded","true");varDetail.from=from;try{x.focus({preventScroll:true})}catch(e){}}
+function varDetailClose(){var o=document.querySelector(".vinl");document.body.classList.remove("vdopen");if(o)o.parentNode.removeChild(o);var dm=$("varDim");if(dm)dm.hidden=true;var f=varDetail.from;if(f){f.classList.remove("sel");f.setAttribute("aria-expanded","false")}varDetail.from=null}
 document.addEventListener("keydown",function(e){if(e.key==="Escape")varDetailClose()});
 function varSrcBuild(){var ol=$("varSrc");if(!ol||ol.children.length)return;VARS.forEach(function(S,i){var li=el("li");li.appendChild(document.createTextNode("["+(i+1)+"] "+S[0]+". "));var l=el("a",null,S[1].replace(/^https:\/\//,""));l.href=S[1];l.target="_blank";l.rel="noopener";li.appendChild(l);ol.appendChild(li)})}
 varSrcBuild();
