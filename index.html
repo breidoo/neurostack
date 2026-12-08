@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="627edc2eedc4">
+<meta name="ns-version" content="f06678a65c64">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -536,6 +536,12 @@ button.varit.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--acc
 .vinl{position:relative;z-index:44}
 .vinl .vdhd{padding-right:52px}
 .vinl .vdx{position:absolute;top:10px;right:10px;width:40px;height:40px;padding:0;display:flex;align-items:center;justify-content:center}.vinl .vdx svg{display:block;width:20px;height:20px;margin:0}
+
+/* the variant panel pops out of the tapped tile */
+.vinl{animation:vinPop .32s cubic-bezier(.34,1.56,.64,1)}
+@keyframes vinPop{0%{opacity:0;transform:scale(.6)}60%{opacity:1}100%{opacity:1;transform:none}}
+#varDim{animation:vinFade .2s ease-out}@keyframes vinFade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.vinl,#varDim{animation:none}}
 </style>
 </head>
 <body>
@@ -6594,7 +6600,7 @@ function varDetail(v,sec,from){var cur=varDetail.from;varDetailClose();if(cur===
   var body=el("div","vibody");if(VIMG[v.n]){var fig=el("div","varfig");fig.innerHTML=vSvg(VIMG[v.n],v.n);body.appendChild(fig)}var tx=el("div","vitxt");
   var w=el("div","vdwhy");w.appendChild(el("b",null,"Why it matters"));w.appendChild(el("p",null,v.r));tx.appendChild(w);tx.appendChild(el("p","vdd",v.d));
   if(v.s&&v.s.length){var c=el("p","litc");c.appendChild(document.createTextNode("Source: "));v.s.forEach(function(k,i){var S=VARS[k-1];if(!S)return;if(i)c.appendChild(document.createTextNode("; "));var l=el("a",null,"["+k+"] "+S[0].split(".")[0]);l.href=S[1];l.target="_blank";l.rel="noopener";c.appendChild(l)});tx.appendChild(c)}
-  body.appendChild(tx);b.appendChild(body);last.parentNode.insertBefore(b,last.nextSibling);var dm=$("varDim");if(!dm){dm=el("div");dm.id="varDim";dm.addEventListener("click",varDetailClose);document.body.appendChild(dm)}dm.hidden=false;from.classList.add("sel");from.setAttribute("aria-expanded","true");varDetail.from=from;
+  body.appendChild(tx);b.appendChild(body);last.parentNode.insertBefore(b,last.nextSibling);try{var tr0=from.getBoundingClientRect(),br0=b.getBoundingClientRect();b.style.transformOrigin=Math.round(tr0.left+tr0.width/2-br0.left)+"px 0px"}catch(e){}var dm=$("varDim");if(!dm){dm=el("div");dm.id="varDim";dm.addEventListener("click",varDetailClose);document.body.appendChild(dm)}dm.hidden=false;from.classList.add("sel");from.setAttribute("aria-expanded","true");varDetail.from=from;
   setTimeout(function(){var r=b.getBoundingClientRect(),vh=window.innerHeight||800;if(r.bottom>vh-90||r.top<70)try{b.scrollIntoView({block:"nearest",behavior:"smooth"})}catch(e){b.scrollIntoView()}},30)}
 function varDetailClose(){var o=document.querySelector("#varList .vinl");if(o)o.parentNode.removeChild(o);var dm=$("varDim");if(dm)dm.hidden=true;var f=varDetail.from;if(f){f.classList.remove("sel");f.setAttribute("aria-expanded","false")}varDetail.from=null}
 document.addEventListener("keydown",function(e){if(e.key==="Escape")varDetailClose()});
