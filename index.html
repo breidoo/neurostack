@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="59ded39bf1ec">
+<meta name="ns-version" content="aaca594a889c">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -483,6 +483,14 @@ html.lgx .head::before{-webkit-backdrop-filter:url(#nsLiquid) blur(16px) saturat
 
 /* home tiles: icon, title and text start at the same height in every tile */
 .hmtile{justify-content:flex-start}.hmtile>.ic{margin-bottom:14px;flex:none}.hmpage .hmtile>.ic{margin-bottom:22px}
+
+/* literature: outcome key under the search bar, laid out like the variant-anatomy key */
+#litPage .littop{flex-direction:column;align-items:stretch;gap:0}
+#litPage .littop .litsearch{flex:none}
+#litPage .littop .litkey{flex-direction:row;flex-wrap:wrap;gap:6px 18px;margin:10px 0 0;padding:0;border:0;background:none;font-size:12.5px}
+#litPage .littop .litkey li{align-items:center;gap:6px}
+#litPage .littop .litkey .litout{min-width:0;font-size:12px;padding:2px 9px}
+@media(max-width:700px){#litPage .littop .litkey{flex-direction:column;gap:6px}#litPage .littop .litkey .litout{min-width:76px;text-align:center}}
 </style>
 </head>
 <body>
@@ -791,7 +799,7 @@ html.lgx .head::before{-webkit-backdrop-filter:url(#nsLiquid) blur(16px) saturat
 </section>
 <section id="litPage" class="wbpage" aria-label="Literature" hidden>
   <div class="wbhead"><h1 class="wbtitle">Literature</h1></div>
-  <p class="dnote litintro">Key trials in neurointervention, each summarised in a few lines with a link to the original paper. Always read the original publication before applying a result.</p>
+  
   <div class="littop"><div class="litsearch"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="litQ" class="fin" type="search" placeholder="Search trials (name, topic, device...)" autocomplete="off" aria-label="Search trials"><button type="button" class="qx" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div><ul class="dnote litkey"><li><span class="litout lo-pos">Positive</span><span>primary endpoint met in favour of the tested treatment or device</span></li><li><span class="litout lo-neu">Neutral</span><span>no clear difference, endpoint not met, or descriptive</span></li><li><span class="litout lo-neg">Negative</span><span>the tested treatment did worse or caused harm</span></li></ul></div>
   <p id="litCount" class="dnote" role="status"></p>
   <div id="litList"></div>
@@ -808,7 +816,7 @@ html.lgx .head::before{-webkit-backdrop-filter:url(#nsLiquid) blur(16px) saturat
   <div class="wbhead"><h1 class="wbtitle">Neurovascular anatomy</h1></div>
   <div class="siztabs littabs attabs" role="group" aria-label="Anatomy topic"><button class="v3b on" data-at="dan" type="button" aria-pressed="true">Dangerous anastomoses</button><button class="v3b" data-at="art" type="button" aria-pressed="false">Arterial territories</button><button class="v3b" data-at="ven" type="button" aria-pressed="false">Venous drainage</button><button class="v3b" data-at="var" type="button" aria-pressed="false">Variant anatomy</button></div>
   <div id="atDanW">
-  <p class="dnote">Drag to rotate (on a phone: touch and hold for a moment, then drag), pinch or use + and − to zoom, move with two fingers, and tap a yellow dot to open that anastomosis (or tap a vessel). You can also choose one from the list below.</p>
+  
   <div class="atgrid"><div class="atleft">
   <div class="atview"><button id="atFs" type="button" class="atfsb" aria-label="Full screen" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path class="fsin" d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="fsout" d="M20 10h-6V4M4 14h6v6M14 10l7-7M10 14l-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div id="atCap" class="atcap" hidden aria-live="polite"></div><button id="atBack" type="button" class="atback" hidden aria-label="Back to the previous view"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> <span class="atbk">Back to </span>3D</button><canvas id="atCv" tabindex="0" aria-label="Rotatable 3D model of the extracranial–intracranial anastomoses"></canvas>
     <div class="attop"><div class="atvbar atrg" role="group" aria-label="Region"><button type="button" data-am="h" class="on" aria-pressed="true">Head &amp; neck</button><button type="button" data-am="s" aria-pressed="false">Spinal cord</button></div></div><div class="atvb"><div class="atvbar" role="group" aria-label="View"><button type="button" data-av="lat" aria-label="Lateral view" title="Lateral">LL</button><button type="button" data-av="ap" aria-label="AP view" title="AP">AP</button><button type="button" data-av="top" aria-label="Axial view (from above)" title="Axial">AX</button></div></div>
@@ -823,7 +831,7 @@ html.lgx .head::before{-webkit-backdrop-filter:url(#nsLiquid) blur(16px) saturat
   </div></div>
     </div>
   <div id="tvW" hidden>
-  <p id="tvIntro" class="dnote"></p>
+  
   <div class="atgrid"><div class="atleft">
   <div class="atview tvview"><canvas id="tsCv" tabindex="0" role="img" aria-label="Axial slices with territories in colour; drag up or down to change level, tap a colour for details"></canvas><div id="tvCap" class="atcap tscap" hidden aria-live="polite"></div>
     <button id="tvFs" type="button" class="atfsb" aria-label="Full screen" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path class="fsin" d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="fsout" d="M20 10h-6V4M4 14h6v6M14 10l7-7M10 14l-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -6092,7 +6100,7 @@ function tsRender(){tsInit();[].forEach.call(document.querySelectorAll("[data-tm
   $("tvSimpleL").hidden=TS.mode==="s";[].forEach.call(document.querySelectorAll("[data-tv]"),function(b){var on=b.getAttribute("data-tv")===TS.view;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");b.hidden=TS.mode==="s"});$("tvBack").hidden=!TS.sel;tsInfo();tsList();tsCap();tsDraw()}
 function tsToView(){if(TS.fs)return;var v=document.querySelector(".tvview");if(!v)return;var r=v.getBoundingClientRect(),hb=document.querySelector(".head"),top=hb?hb.getBoundingClientRect().bottom:0;if(r.top>=top-1&&r.bottom<=window.innerHeight+1)return;try{window.scrollTo({top:Math.max(0,(window.pageYOffset||0)+r.top-top-8),behavior:"smooth"})}catch(e){window.scrollTo(0,(window.pageYOffset||0)+r.top-top-8)}}
 function tsStep(d){if(TS.mode==="s"){TS.lvl=Math.max(0,Math.min(TSCL.length-1,TS.lvl+d))}else tsSetPos(tsPlane().pos+d);tsDraw()}
-function tvTab(t){TS.tab=t;TS.sel=null;var a=$("tvIntro");if(a)a.textContent="Drag up or down on the image to move through the slices (on a phone: touch and hold for a moment, then drag), pinch or use + and − to zoom, and use the move button to pan when zoomed. Tap a coloured area to see what it contains and "+(t==="art"?"which arteries supply it":"which veins drain it")+". You can also choose one from the lists below.";tsRender()}
+function tvTab(t){TS.tab=t;TS.sel=null;tsRender()}
 function fsKeep(on){if(on){fsKeep.y=window.pageYOffset||0;return}var y=fsKeep.y;if(y==null)return;var go=function(){window.scrollTo(0,y)};go();[30,120,300,600].forEach(function(t){setTimeout(go,t)})}
 function tsFs(on){var v=document.querySelector(".tvview");if(!v)return;if(on!==TS.fs)fsKeep(on);if(on&&!TS.fsPh){TS.fsPh=document.createComment("tvview");v.parentNode.insertBefore(TS.fsPh,v);document.body.appendChild(v)}else if(!on&&TS.fsPh){TS.fsPh.parentNode.insertBefore(v,TS.fsPh);TS.fsPh.parentNode.removeChild(TS.fsPh);TS.fsPh=null}
   TS.fs=on;v.classList.toggle("atfs",on);document.body.classList.toggle("atfsopen",on);document.documentElement.style.overflow=on?"hidden":"";document.documentElement.style.scrollbarGutter=on?"auto":"";var b=$("tvFs");b.setAttribute("aria-pressed",on?"true":"false");b.setAttribute("aria-label",on?"Exit full screen":"Full screen");
