@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="81f08ee292bb">
+<meta name="ns-version" content="44727ae52ab5">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -6603,10 +6603,10 @@ function varOpen(){if(varBuilt)return;varBuilt=true;var box=$("varList"),n=0,fl=
     g.appendChild(gr);box.appendChild(g)});
   $("varQ").placeholder="Search "+n+" variants";$("varQ").addEventListener("input",varFilter);varFilter()}
 function varDetail(v,sec,from){var cur=varDetail.from;varDetailClose();if(cur===from)return;var tr=varTier(v.p),b=el("div","vinl");b.setAttribute("role","region");b.setAttribute("aria-label",v.n);
-  var hd=el("div","vdhd");var t=el("div");t.appendChild(el("h3",null,v.n));t.appendChild(el("p","varp vt-"+tr,v.p));hd.appendChild(t);var x=el("button","vdx");x.type="button";x.setAttribute("aria-label","Close");x.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';x.onclick=function(){varDetailClose();try{from.focus({preventScroll:true})}catch(e){}};hd.appendChild(x);b.appendChild(hd);
+  var hd=el("div","vdhd");var t=el("div");t.appendChild(el("h3",null,v.n));t.appendChild(el("p","varp vt-"+tr,v.p.replace(/\s*\[[\d,\s]+\]/g,"")));hd.appendChild(t);var x=el("button","vdx");x.type="button";x.setAttribute("aria-label","Close");x.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';x.onclick=function(){varDetailClose();try{from.focus({preventScroll:true})}catch(e){}};hd.appendChild(x);b.appendChild(hd);
   var body=el("div","vibody");if(VIMG[v.n]){var fig=el("div","varfig");fig.innerHTML=vSvg(VIMG[v.n],v.n);body.appendChild(fig)}var tx=el("div","vitxt");
   var w=el("div","vdwhy");w.appendChild(el("b",null,"Why it matters"));w.appendChild(el("p",null,v.r));tx.appendChild(w);tx.appendChild(el("p","vdd",v.d));
-  if(v.s&&v.s.length){var c=el("p","litc");c.appendChild(document.createTextNode("Source: "));v.s.forEach(function(k,i){var S=VARS[k-1];if(!S)return;if(i)c.appendChild(document.createTextNode("; "));var l=el("a",null,"["+k+"] "+S[0].split(".")[0]);l.href=S[1];l.target="_blank";l.rel="noopener";c.appendChild(l)});tx.appendChild(c)}
+
   body.appendChild(tx);b.appendChild(body);b.classList.add("vpop");b.setAttribute("aria-modal","true");b.setAttribute("role","dialog");document.body.appendChild(b);document.body.classList.add("vdopen");var dm=$("varDim");if(!dm){dm=el("div");dm.id="varDim";dm.addEventListener("click",varDetailClose);document.body.appendChild(dm)}dm.hidden=false;from.classList.add("sel");from.setAttribute("aria-expanded","true");varDetail.from=from;try{x.focus({preventScroll:true})}catch(e){}}
 function varDetailClose(){var o=document.querySelector(".vinl");document.body.classList.remove("vdopen");if(o)o.parentNode.removeChild(o);var dm=$("varDim");if(dm)dm.hidden=true;var f=varDetail.from;if(f){f.classList.remove("sel");f.setAttribute("aria-expanded","false")}varDetail.from=null}
 document.addEventListener("keydown",function(e){if(e.key==="Escape")varDetailClose()});
