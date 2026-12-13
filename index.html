@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="44727ae52ab5">
+<meta name="ns-version" content="df4bfa1b9aad">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -550,6 +550,10 @@ button.varit.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--acc
 @media(min-width:861px){.vinl.vpop{max-height:calc(100vh - 120px)}}
 @media(prefers-reduced-motion:reduce){.vinl.vpop{animation:none}}
 .vinl .vdx:focus:not(:focus-visible){outline:none;box-shadow:none}
+
+/* saved stacks dropdown: never show scroll bars (it still scrolls when the list is long) */
+#side{overflow-x:hidden;overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none;box-sizing:border-box}#side::-webkit-scrollbar{display:none;width:0;height:0}
+#side *{max-width:100%}#side .srow,#side .stop{min-width:0}
 </style>
 </head>
 <body>
