@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="dfa8301f1702">
+<meta name="ns-version" content="d739928e8716">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -593,6 +593,8 @@ button.varit.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--acc
 .a3modes .v3b{white-space:normal;line-height:1.2;padding:6px 10px}
 
 .a3modes .v3b{display:inline-flex;align-items:center;justify-content:center;gap:7px}.a3ic{width:20px;height:20px;flex:0 0 auto}
+
+.a3appo{display:flex;flex-direction:column;gap:4px;margin:2px 0 6px}.a3appi{display:flex;align-items:center;gap:8px;font-size:.92em}.a3appi i{display:inline-block;width:14px;height:14px;border-radius:3px;flex:0 0 auto}
 /*A3CSS_END*/
 </style>
 </head>
@@ -817,7 +819,7 @@ button.varit.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--acc
     <li>Flow diverter: landing zones of about 5 mm proximal and distal to the neck (Pipeline series, AJNR, PMC7965168); diameter oversized by at least 0.5 mm relative to the landing zone, as in a supraclinoid ICA series (Front Neurol 2024, doi:10.3389/fneur.2024.1499732). Foreshortening of braided devices is not modelled.</li>
     <li>Flow diverter products (Pipeline Flex with Shield, FRED X, p64 MW HPC, p48 MW HPC, p48 LITE HPC, Silk Vista, Silk Vista Baby): sizes and published diameter–length pairs as used in NeuroStack's former flow diverter tool (manufacturer sheets and IFUs, linked under each device). For each size the braid is fitted as L = k × √(Dm² − D²) and laid along the vessel from its distal end; across the neck it opens to its unconstrained diameter. Pipeline lengths are derived from the IFU statements (approximate). Surpass Evolve and Surpass Elite, Derivo 2, Pipeline Vantage and Tubridge are not listed: no length at different vessel diameters was found.</li>
     <li>Product stents for stent + coils: Neuroform Atlas (labelled, unconstrained and recommended parent vessel diameters from the directions for use, FDA HDE H020002/S046 and P180031; sizes 3.0, 4.0 and 4.5 mm × 15, 21, 24, 30 mm; Stryker 0.0165–0.017 in microcatheter); Enterprise 2 (4.0 × 16, 23, 30, 39 mm, parent vessels 2.5–4.0 mm; GUDID and Endovascular Today device guide); LVIS and LVIS Jr (FDA SSED P170013); LVIS EVO (HAS CNEDIMTS opinion 2022 and MicroVention brochure). The Neuroform Atlas diameter is chosen from the larger landing-zone diameter, as its directions for use say. Product stents are drawn at their labelled length: the length tables per vessel diameter (Atlas working and total length; LVIS family, which is braided and changes length) could not be read reliably, so braided lengths are only approximate.</li>
-    <li>Stents and flow diverters are laid along the parent vessel followed beyond the analysed box. Generic sizes are not a product range. A stent keeps its labelled length. A flow diverter is drawn with a generic braid model: wire length and count are fixed, so where the vessel is narrower than the device the braid stays longer; the labelled length is taken at the labelled diameter with a braid angle of 60° to the axis. This shows the trend only; real devices differ, so use the manufacturer's sizing chart. Red rings mark where the vessel is wider than the device (no wall contact).</li>
+    <li>Stents and flow diverters are laid along the parent vessel followed beyond the analysed box. Generic sizes are not a product range. A stent keeps its labelled length. A flow diverter is drawn with a generic braid model: wire length and count are fixed, so where the vessel is narrower than the device the braid stays longer; the labelled length is taken at the labelled diameter with a braid angle of 60° to the axis. This shows the trend only; real devices differ, so use the manufacturer's sizing chart. The device is coloured by wall apposition from the measured lumen diameter: green where it can open to the vessel, yellow where the vessel is up to 0.5 mm wider than the device can open, red where it is wider still; the part across the neck is not coloured.</li>
     <li>Default stent length covers the neck plus the landing zone on each side; this is an adjustable assumption, not a manufacturer rule.</li>
     <li>Remove small vessels: around the selected aneurysm, vessels thinner than about 60% of the parent vessel are hidden, and only what is joined to the sac is shown. Cut by hand: draw round a part of the model and remove what is inside or what is outside; this also takes it out of the measurements.</li>
   </ul></details>
@@ -6219,10 +6221,10 @@ var A3FOV=0.6;
 function a3Draw(){var G=A3.gl;if(!G||a3$("a3Page").hidden)return;var gl=G.gl,cv=a3$("a3Cv"),dpr=Math.min(window.devicePixelRatio||1,2),w=Math.max(1,Math.round(cv.clientWidth*dpr)),h=Math.max(1,Math.round(cv.clientHeight*dpr));
   if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}gl.viewport(0,0,w,h);gl.clearColor(0.05,0.07,0.09,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
   var V=a3View(),P=a3Persp(A3FOV,w/h,Math.max(0.5,A3.cam.dist*0.01),A3.cam.dist*6),MVP=a3Mul(P,V);gl.uniformMatrix4fv(G.uM,false,MVP);gl.uniformMatrix4fv(G.uV,false,V);
-  var dev=!!(A3.objs.dev||A3.objs.devs||A3.objs.coil0),draw=function(k,a){var o=A3.objs[k];if(!o)return;gl.bindBuffer(gl.ARRAY_BUFFER,o.bp);gl.enableVertexAttribArray(G.aP);gl.vertexAttribPointer(G.aP,3,gl.FLOAT,false,0,0);
+  var dev=!!(A3.objs.dev||A3.objs.devs||A3.objs.coil0||A3.objs.devA0||A3.objs.devA1||A3.objs.devA2),draw=function(k,a){var o=A3.objs[k];if(!o)return;gl.bindBuffer(gl.ARRAY_BUFFER,o.bp);gl.enableVertexAttribArray(G.aP);gl.vertexAttribPointer(G.aP,3,gl.FLOAT,false,0,0);
       gl.bindBuffer(gl.ARRAY_BUFFER,o.bn);gl.enableVertexAttribArray(G.aN);gl.vertexAttribPointer(G.aN,3,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,o.bi);
       gl.uniform4f(G.uC,o.col[0],o.col[1],o.col[2],a==null?o.col[3]:a);gl.drawElements(gl.TRIANGLES,o.n,o.t,0)};
-  gl.disable(gl.BLEND);gl.depthMask(true);Object.keys(A3.objs).forEach(function(k){if(/^coil/.test(k))draw(k)});draw("dev");
+  gl.disable(gl.BLEND);gl.depthMask(true);Object.keys(A3.objs).forEach(function(k){if(/^coil/.test(k))draw(k)});draw("dev");["devA0","devA1","devA2"].forEach(function(k){draw(k)});
   // with an aneurysm selected, the sac (measured at its own edge) is drawn solid and the vessels see-through around it
   var TR=A3.iso&&A3.objs.iso?"iso":"tree";draw("devg");
   if(!dev&&!A3.objs.sac){draw(TR)}
@@ -6239,7 +6241,6 @@ function a3LabDraw(dev){var box=a3$("a3Lab");if(!box)return;box.innerHTML="";if(
     for(var k=0;k<used.length;k++)if(Math.abs(used[k][0]-x)<70&&Math.abs(used[k][1]-y)<22){y+=24;k=-1}if(x<0||y<0||x>br.width||y>br.height+20)return;used.push([x,y]);
     var d=el("span","a3lab",txt);d.style.left=x+"px";d.style.top=y+"px";d.style.color=col;box.appendChild(d)};
   if(A3.meas&&!dev&&R&&R.ok&&A3.measL){var m=a3M(),L=A3.measL;add(L[0].p[0],L[0].p[1],"W "+a3Fmt(m.w1)+" mm","#7fb3e8");add(L[1].p[0],L[1].p[1],"H "+a3Fmt(m.H)+" mm","#f2b84f");if(m.neck)add(L[2].p[0],L[2].p[1],"Neck "+a3Fmt(m.neck)+" mm","#50d18c")}
-  if(A3.mode==="pv"){var nE=A3.ends.length;A3.ends.forEach(function(p,i){var w=a3W(p);add(w,w,i===0?"Inflow":i===nE-1&&nE>1&&!A3.pvDirty?"Outflow":"Point "+i,i===0?"#50d18c":"#7fb3e8")});(A3.br||[]).forEach(function(p,i){var w=a3W(p);add(w,w,"Branch "+(i+1),"#c78cf2")})}
   A3.cal.forEach(function(c,i){add(a3W(c[0]),a3W(c[1]),(A3.cal.length>1?(i+1)+": ":"")+a3Fmt(a3Len(c[0],c[1]))+" mm","#fadb4d")})}
 // Dropped files or folders (folders are read entry by entry).
 function a3Drop2(dt){if(!dt)return;var items=dt.items&&[].slice.call(dt.items).map(function(it){return it.webkitGetAsEntry?it.webkitGetAsEntry():null}).filter(Boolean);
@@ -6471,7 +6472,7 @@ function a3WebMesh(dw,dh){var R0=A3.res,g=R0.geo,n=g.n,u=g.u,b=[n[1]*u[2]-n[2]*u
 function a3M(){var m={},k,R=A3.res;for(k in R.m)m[k]=R.m[k];for(k in A3.ovr)if(A3.ovr[k]!=null)m[k]=A3.ovr[k];return m}
 function a3CoilPlan(){var m=a3M(),W=(m.w1+m.w2)/2,cm={W:W,H:m.H,mean:(m.w1+m.w2+m.H)/3,V:m.V,w1:m.w1,w2:m.w2};var list=cpSuggest(cm,A3.pack,A3.wire),s=0;list.forEach(function(c){s+=cpVol(c)});return {m:cm,list:list,dens:s/m.V*100,ell:Math.PI/6*m.w1*m.w2*m.H}}
 function a3Land(){var R=A3.res,m=R.m,g=R.geo,a=m.s0-A3.land,b=m.s1+A3.land,L=g.s[g.s.length-1],ra=g.r[a3Near(g.s,Math.max(0,a))],rb=g.r[a3Near(g.s,Math.min(L,b))];return {a:Math.max(0,a),b:Math.min(L,b),short:a<0||b>L,len:Math.min(L,b)-Math.max(0,a),dA:A3.ovr.lA!=null?A3.ovr.lA:2*ra,dB:A3.ovr.lB!=null?A3.ovr.lB:2*rb,span:m.s1-m.s0}}
-function a3TxRender(){var box=a3$("a3Tx"),R=A3.res;box.innerHTML="";a3Drop("dev");a3Drop("devs");a3Drop("devg");Object.keys(A3.objs).forEach(function(k){if(/^coil/.test(k))a3Drop(k)});
+function a3TxRender(){var box=a3$("a3Tx"),R=A3.res;box.innerHTML="";a3Drop("dev");a3Drop("devs");a3Drop("devg");["devA0","devA1","devA2"].forEach(a3Drop);Object.keys(A3.objs).forEach(function(k){if(/^coil/.test(k))a3Drop(k)});
   [].forEach.call(document.querySelectorAll("#a3TxTabs .v3b"),function(b){var on=b.getAttribute("data-tx")===A3.tx;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false")});
   a3$("a3TxTabs").hidden=!(R&&R.ok);if(!R||!R.ok){a3Draw();return}var m=a3M();
   var inp=function(lab,id,val,unit,on){var r=el("label","a3in");r.appendChild(el("span",null,lab));var i=el("input","fin");i.id=id;i.type="text";i.inputMode="decimal";i.value=val;i.setAttribute("autocomplete","off");i.onchange=function(){var x=parseFloat(String(i.value).replace(",","."));if(isFinite(x)&&x>0){on(x);a3TxRender()}else i.value=val};r.appendChild(i);if(unit)r.appendChild(el("span","dnote",unit));return r};
@@ -6572,21 +6573,30 @@ function a3DevInfo(fd){var box=a3$("a3DevInfo");if(!box)return;box.innerHTML="";
   if(B)box.appendChild(a3Row("Microcatheter",B.mc));
   if(!cov)box.appendChild(el("p","fitmsg","The device does not cover the whole neck in this position."));
   if(z&&z.lo!=null&&(!inR(dDist)||!inR(dProx)))box.appendChild(el("p","fitmsg","A landing zone is outside the labelled vessel range of this size."));
-  if(t.gaps.length)box.appendChild(el("p","fitmsg","The vessel is wider than the device over about "+a3Fmt(t.gaps.length*t.len/Math.max(1,t.idx.length))+" mm (red rings): no wall contact there."));
+  var AL=a3AppoLen(t),lg=el("div","a3appo");[["Good wall contact",0],["Up to "+a3Fmt(A3APPY,1)+" mm short of the wall",1],["More than "+a3Fmt(A3APPY,1)+" mm short of the wall",2]].forEach(function(x){var c=A3APPC[x[1]],it=el("span","a3appi");var sw=el("i");sw.style.background="rgb("+c.slice(0,3).map(function(q){return Math.round(q*255)}).join(",")+")";it.appendChild(sw);it.appendChild(document.createTextNode(x[0]+": "+a3Fmt(AL[x[1]])+" mm"));lg.appendChild(it)});box.appendChild(a3Row("Wall apposition",""));box.appendChild(lg);
+  box.appendChild(el("p","dnote","Colour of the device along the vessel: green where it can open to the measured vessel diameter, yellow where the vessel is up to "+a3Fmt(A3APPY,1)+" mm wider than the device can open, red where it is wider still. Across the aneurysm neck there is no wall, so that part is not coloured. Based on the measured lumen diameter only; it does not model vessel curvature or stent mechanics."));
+  if(AL[2]>0.5)box.appendChild(el("p","fitmsg","Poor wall apposition over about "+a3Fmt(AL[2])+" mm (red): the vessel is wider than this device can open."));
   if(!t.full)box.appendChild(el("p","dnote","The vessel followed here ends before the device does; part of the device lies beyond the analysed vessel."))}
 // Device along the extended centre line: struts on the vessel wall (device radius = the smaller of vessel and device); red rings where the vessel is wider.
-function a3DevDraw(fd){var E=A3.ext,dv=A3.dev,t=a3DevLay(fd),idx=t.idx,n=idx.length,cap=t.cap;a3Drop("dev");a3Drop("devg");if(n<2){a3Draw();return}
+function a3DevDraw(fd){var E=A3.ext,dv=A3.dev,t=a3DevLay(fd),idx=t.idx,n=idx.length,cap=t.cap;a3Drop("dev");a3Drop("devg");["devA0","devA1","devA2"].forEach(a3Drop);if(n<2){a3Draw();return}
   var inNeck=function(s){return s>=E.s0&&s<=E.s1},P=idx.map(function(i){return E.cl[i]}),Rr=idx.map(function(i){return (inNeck(E.s[i])&&fd?Math.min(cap/2,Math.max(E.r[i],cap/2)):Math.min(E.r[i],cap/2))*0.97}),S0=idx.map(function(i){return E.s[i]}),fr=[],prevN=null,i,w,list=[],j;
   for(i=0;i<n;i++){var p0=P[Math.max(0,i-1)],p1=P[Math.min(n-1,i+1)],tt=[p1[0]-p0[0],p1[1]-p0[1],p1[2]-p0[2]],l=Math.sqrt(tt[0]*tt[0]+tt[1]*tt[1]+tt[2]*tt[2])||1;tt=[tt[0]/l,tt[1]/l,tt[2]/l];
     var nn=prevN||(Math.abs(tt[0])<0.9?[1,0,0]:[0,1,0]),dt=nn[0]*tt[0]+nn[1]*tt[1]+nn[2]*tt[2];nn=[nn[0]-dt*tt[0],nn[1]-dt*tt[1],nn[2]-dt*tt[2]];var ln=Math.sqrt(nn[0]*nn[0]+nn[1]*nn[1]+nn[2]*nn[2])||1;nn=[nn[0]/ln,nn[1]/ln,nn[2]/ln];prevN=nn;
     fr.push({n:nn,b:[tt[1]*nn[2]-tt[2]*nn[1],tt[2]*nn[0]-tt[0]*nn[2],tt[0]*nn[1]-tt[1]*nn[0]]})}
+  // wall apposition at each point: gap = vessel diameter minus the largest diameter the device can open to. Green: the device reaches the wall
+  // (gap <= 0); yellow: up to 0.5 mm short; red: more than 0.5 mm short. Across the aneurysm neck there is no wall, so that part keeps the device colour.
+  var cls=idx.map(function(k){if(inNeck(E.s[k]))return -1;var g=2*E.r[k]-cap;return g<=0?0:g<=A3APPY?1:2});A3.appo=cls;
+  var runs=function(pts,ci){var out={},cur=null,last=null;for(var q=0;q<pts.length;q++){var c=ci(q);if(c!==last){if(cur&&cur.p.length>1)(out[cur.c]=out[cur.c]||[]).push(cur.p);cur={c:c,p:cur?[cur.p[cur.p.length-1]]:[]};last=c}cur.p.push(pts[q])}if(cur&&cur.p.length>1)(out[cur.c]=out[cur.c]||[]).push(cur.p);return out},
+    byC={},addRuns=function(pts,ci,rad){var o=runs(pts,ci);Object.keys(o).forEach(function(c){o[c].forEach(function(pp){(byC[c]=byC[c]||[]).push(a3Tube(pp,rad,3))})})};
   var at=function(i,ang,rr){var f=fr[i],c=Math.cos(ang),s=Math.sin(ang),r=rr==null?Rr[i]:rr;return [P[i][0]+(f.n[0]*c+f.b[0]*s)*r,P[i][1]+(f.n[1]*c+f.b[1]*s)*r,P[i][2]+(f.n[2]*c+f.b[2]*s)*r]};
-  if(fd){var NW=24,pitch=Math.max(4,3*cap);for(w=0;w<NW;w++)[1,-1].forEach(function(sg){var pts=[];for(i=0;i<n;i++)pts.push(at(i,w/NW*Math.PI*2+sg*(S0[i]-S0[0])/pitch*Math.PI*2));list.push(a3Tube(pts,0.035,3))})}
-  else{var crowns=6,ringL=2.2,z0;for(z0=0;z0<=S0[n-1]-S0[0]+1e-6;z0+=ringL){var pts2=[];for(j=0;j<=crowns*16;j++){var ang=j/(crowns*16)*Math.PI*2,zz=z0+(j%16<8?(j%16)/8:(16-j%16)/8)*ringL*0.8,ii=a3NearS(S0,S0[0]+zz);pts2.push(at(ii,ang))}list.push(a3Tube(pts2,0.05,3))}
-    for(w=0;w<3;w++){var pts3=[];for(i=0;i<n;i++)pts3.push(at(i,w/3*Math.PI*2+0.3));list.push(a3Tube(pts3,0.05,3))}}
-  a3Obj("dev",a3Join(list),fd?[0.88,0.91,0.96,1]:[0.80,0.86,0.94,1]);
-  var gp=[];t.gaps.forEach(function(gi){var k=idx.indexOf(gi);if(k<0||k%3)return;var ring=[];for(j=0;j<=24;j++)ring.push(at(k,j/24*Math.PI*2,cap/2));gp.push(a3Tube(ring,0.06,4))});
-  if(gp.length)a3Obj("devg",a3Join(gp),[1,0.45,0.45,1]);a3Draw()}
+  if(fd){var NW=24,pitch=Math.max(4,3*cap);for(w=0;w<NW;w++)[1,-1].forEach(function(sg){var pts=[];for(i=0;i<n;i++)pts.push(at(i,w/NW*Math.PI*2+sg*(S0[i]-S0[0])/pitch*Math.PI*2));addRuns(pts,function(q){return cls[q]},0.035)})}
+  else{var crowns=6,ringL=2.2,z0;for(z0=0;z0<=S0[n-1]-S0[0]+1e-6;z0+=ringL){var pts2=[];for(j=0;j<=crowns*16;j++){var ang=j/(crowns*16)*Math.PI*2,zz=z0+(j%16<8?(j%16)/8:(16-j%16)/8)*ringL*0.8,ii=a3NearS(S0,S0[0]+zz);pts2.push(at(ii,ang))}var cr=cls[a3NearS(S0,S0[0]+z0+ringL*0.4)];(byC[cr]=byC[cr]||[]).push(a3Tube(pts2,0.05,3))}
+    for(w=0;w<3;w++){var pts3=[];for(i=0;i<n;i++)pts3.push(at(i,w/3*Math.PI*2+0.3));addRuns(pts3,function(q){return cls[q]},0.05)}}
+  if(byC["-1"])a3Obj("dev",a3Join(byC["-1"]),fd?[0.88,0.91,0.96,1]:[0.80,0.86,0.94,1]);
+  A3APPC.forEach(function(col,c){if(byC[c])a3Obj("devA"+c,a3Join(byC[c]),col)});a3Draw()}
+var A3APPY=0.5,A3APPC=[[0.35,1,0.45,1],[1,0.88,0.2,1],[1,0.3,0.28,1]];
+// length of the device in each apposition class, for the panel
+function a3AppoLen(t){var E=A3.ext,cap=t.cap,L=[0,0,0];for(var q=0;q<t.idx.length-1;q++){var k=t.idx[q],k2=t.idx[q+1];if(E.s[k]>=E.s0&&E.s[k]<=E.s1)continue;var g=2*E.r[k]-cap,c=g<=0?0:g<=A3APPY?1:2;L[c]+=Math.abs(E.s[k2]-E.s[k])}return L}
 function a3Inp(lab,id,val,unit,on){var r=el("label","a3in");r.appendChild(el("span",null,lab));var i=el("input","fin");i.id=id;i.type="text";i.inputMode="decimal";i.value=val;i.setAttribute("autocomplete","off");i.onchange=function(){var x=parseFloat(String(i.value).replace(",","."));if(isFinite(x)&&x>0){on(x);a3TxRender()}else i.value=val};r.appendChild(i);if(unit)r.appendChild(el("span","dnote",unit));return r}
 // ---- Page ----
 function a3Open(){a3GlInit();a3Draw()}
