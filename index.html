@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="2f3e47312bf8">
+<meta name="ns-version" content="bf60807155fe">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -917,7 +917,7 @@ button.varit.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--acc
     <li>WEB: the WEB SL / SLS device selection table and microcatheter table used on the WEB page (MicroVention brochure MM594(i) Rev. A; IFU100044 Rev. E).</li>
     <li>Flow diverter: landing zones of about 5 mm proximal and distal to the neck (Pipeline series, AJNR, PMC7965168); diameter oversized by at least 0.5 mm relative to the landing zone, as in a supraclinoid ICA series (Front Neurol 2024, doi:10.3389/fneur.2024.1499732). Foreshortening of braided devices is not modelled.</li>
     <li>Flow diverter products (Pipeline Flex with Shield, FRED X, p64 MW HPC, p48 MW HPC, p48 LITE HPC, Silk Vista, Silk Vista Baby): sizes and published diameter–length pairs as used in NeuroStack's former flow diverter tool (manufacturer sheets and IFUs, linked under each device). For each size the braid is fitted as L = k × √(Dm² − D²) and laid along the vessel from its distal end; across the neck it opens to its unconstrained diameter. Pipeline lengths are derived from the IFU statements (approximate). Surpass Elite (Stryker): labelled diameters 3.25–5.25 mm, lengths 12–50 mm and the recommended parent vessel range per diameter from the sizing chart on Stryker's US product page (stryker.com/us/en/neurovascular/products/surpass-elite.html), Excelsior XT-27 microcatheter; no length at different vessel diameters is given there, so it is drawn at its labelled length. Surpass Evolve, Derivo 2, Pipeline Vantage and Tubridge are not listed: no length at different vessel diameters was found.</li>
-    <li>Product stents for stent + coils: Neuroform Atlas (labelled, unconstrained and recommended parent vessel diameters from the directions for use, FDA HDE H020002/S046 and P180031; sizes 3.0, 4.0 and 4.5 mm × 15, 21, 24, 30 mm; Stryker 0.0165–0.017 in microcatheter); Enterprise 2 (4.0 × 16, 23, 30, 39 mm, parent vessels 2.5–4.0 mm; GUDID and Endovascular Today device guide); LVIS and LVIS Jr (FDA SSED P170013); LVIS EVO (HAS CNEDIMTS opinion 2022 and MicroVention brochure). The Neuroform Atlas diameter is chosen from the larger landing-zone diameter, as its directions for use say. Product stents are drawn at their labelled length: the length tables per vessel diameter (Atlas working and total length; LVIS family, which is braided and changes length) could not be read reliably, so braided lengths are only approximate.</li>
+    <li>Product stents for stent + coils: Neuroform Atlas (labelled, unconstrained and recommended parent vessel diameters from the directions for use, FDA HDE H020002/S046 and P180031; sizes 3.0, 4.0 and 4.5 mm × 15, 21, 24, 30 mm; Stryker 0.0165–0.017 in microcatheter); Enterprise 2 (4.0 × 16, 23, 30, 39 mm, parent vessels 2.5–4.0 mm; GUDID and Endovascular Today device guide); LVIS and LVIS Jr (FDA SSED P170013); LVIS EVO (HAS CNEDIMTS opinion 2022 and MicroVention brochure). The Neuroform Atlas diameter is chosen from the larger landing-zone diameter, as its directions for use say. Neuroform Atlas and Enterprise 2 are laser-cut and drawn at their labelled length. The braided LVIS, LVIS Jr and LVIS EVO get longer in a vessel narrower than their labelled diameter: their length on the vessel follows the manufacturers' tables of total length in different vessel diameters (FDA P170013 instructions for use Tables 1a and 1b; MicroVention IFU100309 Rev. X2 Table 1). Across the aneurysm neck a stent or flow diverter is taken to keep about the parent vessel's diameter (between the diameters just before and after the neck), not to open fully into the sac.</li>
     <li>Stents and flow diverters are laid along the parent vessel followed beyond the analysed box. Generic sizes are not a product range. A stent keeps its labelled length. A flow diverter is drawn with a generic braid model: wire length and count are fixed, so where the vessel is narrower than the device the braid stays longer; the labelled length is taken at the labelled diameter with a braid angle of 60° to the axis. This shows the trend only; real devices differ, so use the manufacturer's sizing chart. The device is coloured by wall apposition from the measured lumen diameter: green where it can open to the vessel, yellow where the vessel is up to 0.5 mm wider than the device can open, red where it is wider still; the part across the neck is not coloured.</li>
     <li>Default stent length covers the neck plus the landing zone on each side; this is an adjustable assumption, not a manufacturer rule.</li>
     <li>Remove small vessels: around the selected aneurysm, vessels thinner than about 60% of the parent vessel are hidden, and only what is joined to the sac is shown. Cut by hand: draw round a part of the model and remove what is inside or what is outside; this also takes it out of the measurements.</li>
@@ -6147,11 +6147,11 @@ function a3Extend(v,S,res,half,useB){half=half||32;var ORD=useB&&res.orderB&&res
 function a3BraidLen(Llab,Dlab,d){var Dw=Dlab/Math.sin(Math.PI/3),Lw=Llab/Math.cos(Math.PI/3),x=Math.min(0.999,Math.max(0,d/Dw));return Lw*Math.sqrt(1-x*x)}
 // Lay a device along the centre line E starting at the distal end sD (mm), going towards decreasing s when dir=-1.
 // kind "fd": braided, the length follows the vessel; "st": length is fixed. Returns {a,b (s range), open (per point: device radius), gap (points where the vessel is wider than the device)}.
-function a3Lay(E,kind,Dlab,Llab,sD,dir){var n=E.s.length,i=a3NearS(E.s,sD),used=0,start=i,list=[],step=dir<0?-1:1;
-  while(i>=0&&i<n){var j=i+step;if(j<0||j>=n)break;var ds=Math.abs(E.s[j]-E.s[i]),d=Math.min(2*E.r[i],Dlab),need=kind==="fd"?ds*Llab/a3BraidLen(Llab,Dlab,d):ds;
+function a3Lay(E,kind,Dlab,Llab,sD,dir){var n=E.s.length,i=a3NearS(E.s,sD),used=0,start=i,list=[],step=dir<0?-1:1,nd=a3NeckD(E),inN=function(s){return s>=E.s0&&s<=E.s1};
+  while(i>=0&&i<n){var j=i+step;if(j<0||j>=n)break;var ds=Math.abs(E.s[j]-E.s[i]),sm=(E.s[i]+E.s[j])/2,dn=inN(sm)?nd(sm):null,d=Math.min(dn!=null?dn:2*E.r[i],Dlab),need=kind==="fd"?ds*Llab/a3BraidLen(Llab,Dlab,d):ds;
     if(used+need>Llab){break}used+=need;list.push(i);i=j}
   list.push(i);var a=Math.min(E.s[start],E.s[i]),b=Math.max(E.s[start],E.s[i]),gaps=[];
-  list.forEach(function(k){if(2*E.r[k]>Dlab+0.05)gaps.push(k)});
+  list.forEach(function(k){if(!inN(E.s[k])&&2*E.r[k]>Dlab+0.05)gaps.push(k)});
   return {a:a,b:b,len:b-a,full:used>=Llab-0.5,idx:list.sort(function(x,y){return x-y}),gaps:gaps,dEnd:[2*E.r[Math.min(start,i)],2*E.r[Math.max(start,i)]]}}
 function a3NearS(arr,s){var b=0,bd=1e9;for(var i=0;i<arr.length;i++){var d=Math.abs(arr[i]-s);if(d<bd){bd=d;b=i}}return b}
 
@@ -6246,14 +6246,33 @@ var A3STB=(function(){var B=[],mk=function(k,name,mc,kind,note,src,rows){var b={
     "Laser-cut, closed cell, one diameter (4.0 mm) for parent vessels 2.5 to 4.0 mm. The GUDID record of the 4.0 × 39 mm size gives a maximum foreshortening of 4.3 mm; shown at its labelled length.",
     [["GUDID ENF403900 (4.0 × 39 mm)","https://accessgudid.nlm.nih.gov/devices/10886704075400"],["GUDID indication (parent vessel 2.5–4 mm)","https://accessgudid.nlm.nih.gov/devices/10886704075370"],["Endovascular Today device guide (lengths)","https://evtoday.com/device-guide/us/companies/codman-neuro-johnson-johnson"]],
     [{D:4,dun:4,lo:2.5,hi:4,L:[16,23,30,39]}]);
-  var lv="Braided: its length changes with the vessel diameter, and MicroVention's table of length in different vessel diameters could not be read reliably here, so it is drawn at its labelled length. Indicated for parent vessels 2.0 to 4.5 mm (FDA); no range per size is used.";
-  mk("lvis","LVIS","Headway 21 (0.021 in)","braid",lv,[["FDA SSED P170013 (LVIS and LVIS Jr sizes)","https://www.accessdata.fda.gov/cdrh_docs/pdf17/P170013b.pdf"]],
+  var lv="Braided: it gets longer in a vessel narrower than its labelled diameter. Its length on the vessel follows the manufacturer's table of total length in different vessel diameters (between the table's diameters by straight line; narrower than the table, continued up to its undeployed length). Indicated for parent vessels 2.0 to 4.5 mm (FDA).";
+  mk("lvis","LVIS","Headway 21 (0.021 in)","braid",lv,[["FDA SSED P170013 (LVIS and LVIS Jr sizes)","https://www.accessdata.fda.gov/cdrh_docs/pdf17/P170013b.pdf"],["LVIS and LVIS Jr instructions for use, FDA P170013, Tables 1a and 1b (length in vessel diameters)","https://www.accessdata.fda.gov/cdrh_docs/pdf17/P170013C.pdf"]],
     [{D:3.5,L:[17,22]},{D:4,L:[12,17,22,28,31]},{D:4.5,L:[18,23,32]},{D:5.5,L:[30,33]}]);
-  mk("lvisjr","LVIS Jr","0.017 in microcatheter (Headway 17)","braid",lv,[["FDA SSED P170013 (LVIS and LVIS Jr sizes)","https://www.accessdata.fda.gov/cdrh_docs/pdf17/P170013b.pdf"]],
+  mk("lvisjr","LVIS Jr","0.017 in microcatheter (Headway 17)","braid",lv,[["FDA SSED P170013 (LVIS and LVIS Jr sizes)","https://www.accessdata.fda.gov/cdrh_docs/pdf17/P170013b.pdf"],["LVIS and LVIS Jr instructions for use, FDA P170013, Tables 1a and 1b (length in vessel diameters)","https://www.accessdata.fda.gov/cdrh_docs/pdf17/P170013C.pdf"]],
     [{D:2.5,L:[13,17,23,34]},{D:3.5,L:[18,23,28,33]}]);
-  mk("lvisevo","LVIS EVO","Headway 17 (0.0165–0.017 in)","braid",lv,[["HAS CNEDIMTS opinion LVIS EVO, 2022 (sizes and codes)","https://www.has-sante.fr/upload/docs/evamed/CNEDIMTS-6776_LVIS%20EVO_15%20fevrier%202022_6776_avis.pdf"],["MicroVention LVIS EVO brochure (sizes, microcatheter)","https://storage.mtender.gov.md/get/2f7a2ee9-4071-41ad-8d50-e25a06396a1f-1761830819231"]],
+  mk("lvisevo","LVIS EVO","Headway 17 (0.0165–0.017 in)","braid",lv,[["MicroVention LVIS EVO instructions for use IFU100309 Rev. X2, Table 1 (length in vessel diameters)","https://assets.ctfassets.net/ka7vsj9fzri4/43UCah8BbexRTAFVuvE4Ww/e6ba6d2fa1caa791897e01bc8783e705/IFU100309X2.pdf"],["HAS CNEDIMTS opinion LVIS EVO, 2022 (sizes and codes)","https://www.has-sante.fr/upload/docs/evamed/CNEDIMTS-6776_LVIS%20EVO_15%20fevrier%202022_6776_avis.pdf"],["MicroVention LVIS EVO brochure (sizes, microcatheter)","https://storage.mtender.gov.md/get/2f7a2ee9-4071-41ad-8d50-e25a06396a1f-1761830819231"]],
     [{D:2.5,L:[12,17,22,27],code:function(L){return "LEV25"+L}},{D:3,L:[18,24,28,32],code:function(L){return "LEV30"+L}},{D:3.5,L:[17,22,28,34],code:function(L){return "LEV35"+L}},{D:4,L:[13,18,21,27,31],code:function(L){return "LEV40"+L}}]);
+  // Braided LVIS family: total length (flared ends included) in vessels of different diameters, from the manufacturer's tables, and the
+  // undeployed length (the most it can elongate). LVIS and LVIS Jr: FDA P170013 instructions for use, Tables 1a and 1b. LVIS EVO:
+  // MicroVention instructions for use IFU100309 Rev. X2, Table 1. In each row the last value is the labelled length at the labelled diameter.
+  var LT={lvis:{3.5:{c:[2.5,3,3.5],r:{17:[23,20,17,28],22:[32,27,22,40]}},4:{c:[2.5,3,3.5,4],r:{12:[16,15,14,12,18],17:[27,24,21,17,31],22:[37,34,29,22,44],28:[48,43,37,28,57],31:[54,48,41,31,64]}},
+      4.5:{c:[3,3.5,4,4.5],r:{18:[28,26,22,18,34],23:[40,36,31,23,49],32:[57,52,44,32,71]}},5.5:{c:[4,4.5,5,5.5],r:{30:[51,45,39,30,67],33:[58,51,43,33,76]}}},
+    lvisjr:{2.5:{c:[2,2.5],r:{13:[14,13,15],17:[18,17,20],23:[24,23,26.5],34:[36,34,39.5]}},3.5:{c:[2.5,3,3.5],r:{18:[20,19,18,23],23:[27,25,23,31],28:[34,32,28,39],33:[40,37,33,46]}}},
+    lvisevo:{2.5:{c:[2,2.5],r:{12:[16,12,20],17:[23,17,29],22:[30,22,38],27:[36,27,47]}},3:{c:[2,2.5,3],r:{18:[28,24,18,34],24:[37,32,24,44],28:[46,39,28,54],32:[50,43,32,60]}},
+      3.5:{c:[2,2.5,3,3.5],r:{17:[28,26,22,17,32],22:[39,35,30,22,44],28:[49,44,37,28,56],34:[60,53,45,34,67]}},4:{c:[2.5,3,3.5,4],r:{13:[20,18,15,13,22],18:[31,28,24,18,36],21:[36,33,28,21,43],27:[48,43,37,27,56],31:[53,48,41,31,63]}}}};
+  B.forEach(function(b){var T=LT[b.k];if(!T)return;b.sizes.forEach(function(z){var g=T[z.D],row=g&&g.r[z.L];if(!row)return;z.tab=g.c.map(function(d,q){return [d,row[q]]});z.und=row[g.c.length]})});
   return B})();
+
+// Length of a braided device in a vessel of diameter d from its table (linear between the table's diameters); narrower than the table:
+// continued with the slope of the two smallest diameters, never beyond the undeployed length; wider: the labelled length.
+function a3TabLen(z,d){var t=z.tab,n=t.length;if(d>=t[n-1][0])return t[n-1][1];for(var i=n-2;i>=0;i--)if(d>=t[i][0]){var f=(d-t[i][0])/(t[i+1][0]-t[i][0]);return t[i][1]+f*(t[i+1][1]-t[i][1])}
+  var sl=n>1?(t[1][1]-t[0][1])/(t[1][0]-t[0][0]):0,L=t[0][1]+sl*(d-t[0][0]);return Math.min(z.und||L,L)}
+// Across the aneurysm neck there is no wall: the device is taken to keep about the parent vessel's size there (straight line between the
+// vessel diameters just before and just after the neck), not to open fully into the sac, so it does not use up a lot of its length in the neck.
+function a3NeckD(E){var near=function(s,dir){var v=[],k;for(k=0;k<E.s.length;k++){var q=(E.s[k]-s)*dir;if(q>=0.3&&q<=1.5)v.push(2*E.r[k])}v.sort(function(a,b){return a-b});return v.length?v[v.length>>1]:null};
+  var d0=near(E.s0,-1),d1=near(E.s1,1);if(d0==null)d0=d1;if(d1==null)d1=d0;if(d0==null)return function(){return null};
+  return function(s){var f=E.s1>E.s0?Math.max(0,Math.min(1,(s-E.s0)/(E.s1-E.s0))):0.5;return d0+f*(d1-d0)}}
 
 // ---- Aneurysm 3D: page, WebGL viewer and treatment simulation ----
 var A3={step:1,outl:null,cuts:[],cutBits:null,cutIn:true,iso:false,isoC:null,pan:false,fs:false,ext:null,dev:null,webKey:null,coarse:null,mode:"an",ends:[],br:[],pvBr:false,pvSeq:[],neck:[],cal:[],calTmp:[],ovr:{},sel:-1,v:null,S:null,T:null,rng:null,cands:[],res:null,tx:"none",pack:24,wire:0.012,land:5,port:0,busy:false,gl:null,objs:{},cam:{yaw:0,pitch:0.15,dist:200,t:[0,0,0],off:[0,0]},meas:true,name:""};
@@ -6724,12 +6743,13 @@ function a3DevDefault(fd){var E=A3.ext,dv=A3.dev,land=A3.land,Z=A3SIZES[fd?"fd":
   var D;if(fd){var want=big+0.5;D=Z.d.filter(function(x){return x>=want-1e-9})[0]||Z.d[Z.d.length-1]}else D=Z.d.filter(function(x){return x>=big-1e-9})[0]||Z.d[Z.d.length-1];
   dv.D=D;dv.L=Z.l[Z.l.length-1];for(var j=0;j<Z.l.length;j++){var t=a3Lay(E,fd?"fd":"st",D,Z.l[j],dv.sD,dv.dir);if(reach(t)){dv.L=Z.l[j];break}}}
 // A product flow diverter along the vessel: each step uses ds / L(d) of the device, d = the vessel diameter (or the unconstrained diameter across the neck and where the vessel is wider).
-function a3LayZ(E,z,sD,dir){var f=z.fixed?null:fdFit(z.pts),n=E.s.length,i=a3NearS(E.s,sD),used=0,start=i,list=[],step=dir<0?-1:1;if(!f&&!z.fixed)return null;
+// Length used per mm of vessel: from the manufacturer's length-in-vessel data (flow diverter fit, or the LVIS tables), or fixed length.
+function a3LayZ(E,z,sD,dir){var f=z.fixed||z.tab?null:fdFit(z.pts),n=E.s.length,i=a3NearS(E.s,sD),used=0,start=i,list=[],step=dir<0?-1:1,nd=a3NeckD(E);if(!f&&!z.fixed&&!z.tab)return null;
   var inNeck=function(s){return s>=E.s0&&s<=E.s1};
-  while(i>=0&&i<n){var j=i+step;if(j<0||j>=n)break;var ds=Math.abs(E.s[j]-E.s[i]),sm=(E.s[i]+E.s[j])/2,d=inNeck(sm)?z.dun:Math.min(2*E.r[i],z.dun),need=z.fixed?ds/z.L:ds/fdLen(f,d);if(used+need>1)break;used+=need;list.push(i);i=j}
+  while(i>=0&&i<n){var j=i+step;if(j<0||j>=n)break;var ds=Math.abs(E.s[j]-E.s[i]),sm=(E.s[i]+E.s[j])/2,dn=inNeck(sm)?nd(sm):null,d=Math.min(dn!=null?dn:2*E.r[i],z.dun),need=z.fixed?ds/z.L:z.tab?ds/a3TabLen(z,d):ds/fdLen(f,d);if(used+need>1)break;used+=need;list.push(i);i=j}
   list.push(i);var a=Math.min(E.s[start],E.s[i]),b=Math.max(E.s[start],E.s[i]),gaps=[];list.forEach(function(k){if(!inNeck(E.s[k])&&2*E.r[k]>z.dun+0.05)gaps.push(k)});
   return {a:a,b:b,len:b-a,full:used>=0.98,idx:list.sort(function(x,y){return x-y}),gaps:gaps,cap:z.dun}}
-function a3DevLay(fd){var dv=A3.dev;if(!fd&&dv.brand!=="gen"&&dv.z){var ts=a3Lay(A3.ext,"st",dv.z.dun,dv.z.L,dv.sD,dv.dir);ts.cap=dv.z.dun;return ts}
+function a3DevLay(fd){var dv=A3.dev;if(!fd&&dv.brand!=="gen"&&dv.z&&dv.z.tab){var tz=a3LayZ(A3.ext,dv.z,dv.sD,dv.dir);if(tz)return tz}if(!fd&&dv.brand!=="gen"&&dv.z){var ts=a3Lay(A3.ext,"st",dv.z.dun,dv.z.L,dv.sD,dv.dir);ts.cap=dv.z.dun;return ts}
   if(fd&&dv.brand!=="gen"&&dv.z){var t=a3LayZ(A3.ext,dv.z,dv.sD,dv.dir);if(t)return t}var t2=a3Lay(A3.ext,fd?"fd":"st",dv.D,dv.L,dv.sD,dv.dir);t2.cap=dv.D;return t2}
 function a3DevInfo(fd){var box=a3$("a3DevInfo");if(!box)return;box.innerHTML="";var E=A3.ext,dv=A3.dev,t=a3DevLay(fd),pr=dv.dir<0?t.a:t.b,ds=dv.dir<0?t.b:t.a,B=a3Brand(fd,dv.brand),z=B?dv.z:null,cap=t.cap,
     dProx=2*E.r[a3NearS(E.s,pr)],dDist=2*E.r[a3NearS(E.s,ds)],cP=dv.dir<0?E.s0-t.a:t.b-E.s1,cD=dv.dir<0?t.b-E.s1:E.s0-t.a,cov=cP>=0&&cD>=0,
@@ -6739,7 +6759,7 @@ function a3DevInfo(fd){var box=a3$("a3DevInfo");if(!box)return;box.innerHTML="";
   if(z&&z.code)box.appendChild(a3Row("Reference",z.code));
   if(z&&z.lo!=null)box.appendChild(a3Row(fd?"Labelled vessel range":"Recommended parent vessel",a3Fmt(z.lo,1)+" – "+a3Fmt(z.hi,1)+" mm"));
   if(z&&!fd&&z.dun!==z.D)box.appendChild(a3Row("Unconstrained diameter",a3Fmt(z.dun,1)+" mm"));
-  box.appendChild(a3Row("Length on the vessel",a3Fmt(t.len)+" mm"+(fd?" (labelled "+(z?z.L:dv.L)+")":z&&B.kind==="braid"?" (labelled; braided)":"")));
+  box.appendChild(a3Row("Length on the vessel",a3Fmt(t.len)+" mm"+(fd||(z&&z.tab)?" (labelled "+(z?z.L:dv.L)+")":"")));
   if(z&&z.WL)box.appendChild(a3Row("Working length (inner layer), labelled",z.WL+" mm"));
   box.appendChild(a3Row("Vessel at the distal end",a3Fmt(dDist)+" mm",inR(dDist)?"a3ok":"a3bad"));
   box.appendChild(a3Row("Vessel at the proximal end",a3Fmt(dProx)+" mm",inR(dProx)?"a3ok":"a3bad"));
@@ -6753,7 +6773,7 @@ function a3DevInfo(fd){var box=a3$("a3DevInfo");if(!box)return;box.innerHTML="";
   if(!t.full)box.appendChild(el("p","dnote","The vessel followed here ends before the device does; part of the device lies beyond the analysed vessel."))}
 // Device along the extended centre line: struts on the vessel wall (device radius = the smaller of vessel and device); red rings where the vessel is wider.
 function a3DevDraw(fd){a3Pins();var E=A3.ext,dv=A3.dev,t=a3DevLay(fd),idx=t.idx,n=idx.length,cap=t.cap;a3Drop("dev");a3Drop("devg");["devA0","devA1","devA2"].forEach(a3Drop);if(n<2){a3Draw();return}
-  var inNeck=function(s){return s>=E.s0&&s<=E.s1},P=idx.map(function(i){return E.cl[i]}),Rr=idx.map(function(i){return (inNeck(E.s[i])&&fd?Math.min(cap/2,Math.max(E.r[i],cap/2)):Math.min(E.r[i],cap/2))*0.97}),S0=idx.map(function(i){return E.s[i]}),fr=[],prevN=null,i,w,list=[],j;
+  var inNeck=function(s){return s>=E.s0&&s<=E.s1},P=idx.map(function(i){return E.cl[i]}),ndD=a3NeckD(E),Rr=idx.map(function(i){var dn=inNeck(E.s[i])?ndD(E.s[i]):null;return (dn!=null?Math.min(cap,dn)/2:Math.min(E.r[i],cap/2))*0.97}),S0=idx.map(function(i){return E.s[i]}),fr=[],prevN=null,i,w,list=[],j;
   for(i=0;i<n;i++){var p0=P[Math.max(0,i-1)],p1=P[Math.min(n-1,i+1)],tt=[p1[0]-p0[0],p1[1]-p0[1],p1[2]-p0[2]],l=Math.sqrt(tt[0]*tt[0]+tt[1]*tt[1]+tt[2]*tt[2])||1;tt=[tt[0]/l,tt[1]/l,tt[2]/l];
     var nn=prevN||(Math.abs(tt[0])<0.9?[1,0,0]:[0,1,0]),dt=nn[0]*tt[0]+nn[1]*tt[1]+nn[2]*tt[2];nn=[nn[0]-dt*tt[0],nn[1]-dt*tt[1],nn[2]-dt*tt[2]];var ln=Math.sqrt(nn[0]*nn[0]+nn[1]*nn[1]+nn[2]*nn[2])||1;nn=[nn[0]/ln,nn[1]/ln,nn[2]/ln];prevN=nn;
     fr.push({n:nn,b:[tt[1]*nn[2]-tt[2]*nn[1],tt[2]*nn[0]-tt[0]*nn[2],tt[0]*nn[1]-tt[1]*nn[0]]})}
