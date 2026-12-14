@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="d739928e8716">
+<meta name="ns-version" content="abe5755e5f56">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -6263,11 +6263,11 @@ function a3Bind(){var cv=a3$("a3Cv"),pts={},start=null,moved=0,pinch=null,lasso=
   cv.addEventListener("pointermove",function(e){if(!pts[e.pointerId])return;var o=pts[e.pointerId],dx=e.clientX-o[0],dy=e.clientY-o[1];pts[e.pointerId]=[e.clientX,e.clientY];var ks=Object.keys(pts);
     if(ks.length===2&&pinch){var a=pts[ks[0]],b=pts[ks[1]],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(d>10)A3.cam.dist=Math.max(5,Math.min(2000,pinch.dist*pinch.d/d));
       // two fingers also turn the model (needed while drawing cuts)
-      var cx=(a[0]+b[0])/2,cy=(a[1]+b[1])/2;A3.cam.yaw-=(cx-pinch.c[0])*0.008;A3.cam.pitch=Math.max(-1.55,Math.min(1.55,A3.cam.pitch+(cy-pinch.c[1])*0.008));pinch.c=[cx,cy];a3Draw();return}
+      var cx=(a[0]+b[0])/2,cy=(a[1]+b[1])/2;A3.cam.yaw+=(cx-pinch.c[0])*0.008;A3.cam.pitch=Math.max(-1.55,Math.min(1.55,A3.cam.pitch+(cy-pinch.c[1])*0.008));pinch.c=[cx,cy];a3Draw();return}
     moved+=Math.abs(dx)+Math.abs(dy);
     if(lasso){lasso.push([e.clientX,e.clientY]);a3LassoDraw(lasso);return}
     if(A3.pan||panR){var k=2*A3.cam.dist*Math.tan(A3FOV/2)/(cv.clientHeight||600);A3.cam.off[0]-=dx*k;A3.cam.off[1]+=dy*k;a3Draw();return}
-    A3.cam.yaw-=dx*0.008;A3.cam.pitch=Math.max(-1.55,Math.min(1.55,A3.cam.pitch+dy*0.008));a3ViewMark(null);a3Draw()});
+    A3.cam.yaw+=dx*0.008;A3.cam.pitch=Math.max(-1.55,Math.min(1.55,A3.cam.pitch+dy*0.008));a3ViewMark(null);a3Draw()});
   var up=function(e){if(!pts[e.pointerId])return;delete pts[e.pointerId];if(!Object.keys(pts).length)panR=false;if(!Object.keys(pts).length)pinch=null;
     if(lasso){var L=lasso;lasso=null;a3LassoDraw(null);if(L.length>=3&&moved>=8&&e.type==="pointerup"){if(A3.mode==="outl")a3OutlineApply(L);else a3CutApply(L);start=null;return}}
     if(start&&moved<8&&Date.now()-start.t<500&&e.type==="pointerup")a3Tap(e);start=null};
