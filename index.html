@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="1722436ed336">
+<meta name="ns-version" content="ca3b59047f44">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -651,6 +651,15 @@ button.varit.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--acc
 .a3side .a3row.a3big{align-items:center}
 
 .a3row.a3big.a3warn b{color:var(--warn,#e3b341)}.a3row.a3big.a3bad b{color:var(--bad)}
+
+/* windowing inside the viewer, bottom centre */
+.a3thrv{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:2;display:flex;align-items:center;gap:8px;width:min(46%,420px);margin:0;padding:6px 12px;border-radius:12px;border:1px solid #2b3440;background:rgba(13,17,23,.86);color:#e6edf3;font-size:13px;font-weight:600}
+.a3thrv[hidden]{display:none}.a3thrv input{flex:1;min-width:60px}.a3thrv b{min-width:42px;text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.a3thrv{bottom:62px;left:10px;width:calc(100% - 82px);transform:none}}
+/* loading progress, centre of the viewer */
+.a3prog{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;width:min(80%,380px);padding:14px 16px;border-radius:14px;border:1px solid #2b3440;background:rgba(13,17,23,.92);color:#e6edf3}
+.a3prog[hidden]{display:none}.a3progt{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;font-weight:600;margin-bottom:8px}.a3progt b{font-variant-numeric:tabular-nums}
+.a3progb{height:8px;border-radius:99px;background:#2b3440;overflow:hidden}.a3progb i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .15s}
 /*A3CSS_END*/
 </style>
 </head>
@@ -849,6 +858,8 @@ button.varit.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--acc
     <div class="a3mid">
       <div id="a3View" class="atview a3view"><button id="a3Fs" type="button" class="atfsb" aria-label="Full screen" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path class="fsin" d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="fsout" d="M20 10h-6V4M4 14h6v6M14 10l7-7M10 14l-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         
+        <label class="a3thr a3need a3thrv" for="a3T" hidden><span>Windowing</span><input id="a3T" type="range" min="0" max="1" step="0.01" value="0.5" aria-describedby="a3ThrHint"><b id="a3Tv"></b></label>
+        <div id="a3Prog" class="a3prog" role="progressbar" aria-label="Loading the scan" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><div class="a3progt"><span id="a3ProgL">Loading …</span><b id="a3ProgP">0%</b></div><div class="a3progb"><i id="a3ProgF"></i></div></div>
         <div id="a3Tools" class="a3rail a3need" role="toolbar" aria-label="Tools" hidden>
           <div class="a3rs" data-s="1"><button id="a3Auto" class="a3rb on" data-m="an" type="button" aria-pressed="true"><svg class="a3ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L20 20"/><circle cx="10" cy="9" r="2.2"/><path d="M10 11.2v2.3"/><path d="M19 3v3M17.5 4.5h3"/></g></svg><span>Detect aneurysm</span></button><button class="a3rb" data-m="outl" type="button" aria-pressed="false"><svg class="a3ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4c4.4 0 8 2.2 8 5s-3.6 5-8 5-8-2.2-8-5 3.6-5 8-5z" stroke-dasharray="3 2.4"/><path d="M8 13.5c-1.5 1.2-1.6 3 .2 3.6 1.4.5 2.3 1.9 1.3 3.4"/></g></svg><span>Outline aneurysm</span></button></div>
           <div class="a3rs" data-s="2" hidden><button class="a3rb" data-m="pv" type="button" aria-pressed="false"><svg class="a3ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8c4 0 6 2 9 2s5-2 9-2M3 16c4 0 6-2 9-2s5 2 9 2"/><path d="M7 12h9M13.5 9.5L16 12l-2.5 2.5"/></g></svg><span>Parent vessel points</span></button></div>
@@ -870,7 +881,6 @@ button.varit.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--acc
     </div>
     <div class="a3foot a3need" hidden><p id="a3ToolHint" class="dnote">Press Detect aneurysm, or outline it by hand.</p><div id="a3ToolAct" class="a3toolact"></div></div>
   </div>
-  <label class="a3thr a3need" for="a3T" hidden><span>Windowing</span><input id="a3T" type="range" min="0" max="1" step="0.01" value="0.5" aria-describedby="a3ThrHint"><b id="a3Tv"></b></label>
       <p id="a3ThrHint" class="dnote a3need" hidden>Drag to the right if vessels look too thick or touching vessels merge; to the left if small vessels look broken. The model follows while you drag; the aneurysm is measured at its own edge.</p>
   <div class="row pgact"><button id="a3Save" class="savebtn" type="button"></button><button id="a3Clear" class="ghost pgclr" type="button">Clear</button><button id="a3Pdf" class="ghost vsave pgpdf" type="button"><svg class="ic pdfic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v5h5" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/><path d="M7.600 18.500v-5h1.200a1.400 1.400 0 0 1 0 2.800H7.600M11.400 13.500v5h.600a2.500 2.500 0 0 0 0-5zM15.600 18.500v-5h1.800M15.600 16h1.400" fill="none" stroke="currentColor" stroke-width="1.100" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Save as PDF</span></button></div>
   <p id="a3SaveMsg" class="dnote" role="status"></p>
@@ -6220,7 +6230,9 @@ function a3$(id){return document.getElementById(id)}
 function a3Fmt(x,d){return x==null||!isFinite(x)?"–":(Math.round(x*Math.pow(10,d==null?1:d))/Math.pow(10,d==null?1:d)).toFixed(d==null?1:d)}
 function a3Say(t,warn){var m=a3$("a3Msg");m.textContent=t||"";m.hidden=!t;m.classList.toggle("a3warn",!!warn)}
 // Steps run one after another with a pause, so the status line is painted between them.
-function a3Steps(list,done){var i=0;(function next(){if(i>=list.length){A3.busy=false;if(done)done();return}var s=list[i++];a3Say(s[0]);setTimeout(function(){try{s[1]();next()}catch(e){A3.busy=false;a3Say(a3ErrText(e),true)}},30)})()}
+// Loading progress shown in the viewer while a scan is read and prepared: reading files 0-60%, building the volume 60-70%, model 70-100%.
+function a3Prog(pc,lab){var b=a3$("a3Prog");if(!b)return;if(pc==null){b.hidden=true;A3.prog=false;return}A3.prog=true;b.hidden=false;pc=Math.max(0,Math.min(100,Math.round(pc)));a3$("a3ProgF").style.width=pc+"%";a3$("a3ProgP").textContent=pc+"%";b.setAttribute("aria-valuenow",pc);if(lab)a3$("a3ProgL").textContent=lab}
+function a3Steps(list,done){var i=0,n=list.length;(function next(){if(A3.prog)a3Prog(70+30*i/Math.max(1,n),i<n?list[i][0]:"Done");if(i>=list.length){A3.busy=false;if(A3.prog)a3Prog(null);if(done)done();return}var s=list[i++];a3Say(s[0]);setTimeout(function(){try{s[1]();next()}catch(e){A3.busy=false;a3Prog(null);a3Say(a3ErrText(e),true)}},30)})()}
 function a3ErrText(e){var m=e&&e.message||String(e);if(/allocation|memory|Array buffer|Invalid typed array length/i.test(m))return "This device ran out of memory for this scan. Try a computer, or a smaller (cropped or downsampled) volume.";return m}
 // ---- Files ----
 function a3ReadBuf(f){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok(r.result)};r.onerror=function(){no(new Error("The file "+f.name+" could not be read."))};r.readAsArrayBuffer(f)})}
@@ -6229,14 +6241,14 @@ function a3Gunzip(buf){if(typeof DecompressionStream!=="function")return Promise
   return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer()}
 // Any mix of files: MHD + RAW, MHA, NIfTI, DICOM files or a DICOM folder, or a ZIP holding any of these.
 function a3Files(list){var fs=[].slice.call(list||[]).filter(function(f){return !/(^|\/)(\.|__MACOSX)/.test(f.webkitRelativePath||f.name)&&!/^(DICOMDIR|.*\.(txt|xml|json|pdf|jpg|png|html?|ini|exe|dll|db))$/i.test(f.name)});if(!fs.length||A3.busy)return;
-  A3.busy=true;a3Say("Reading …");
-  var zips=fs.filter(function(f){return /\.zip$/i.test(f.name)}),rest=fs.filter(function(f){return !/\.zip$/i.test(f.name)});
+  A3.busy=true;a3Say("Reading …");a3$("a3Empty").hidden=true;a3Prog(0,"Reading files …");
+  var zips=fs.filter(function(f){return /\.zip$/i.test(f.name)});A3.nZip=zips.length;var rest=fs.filter(function(f){return !/\.zip$/i.test(f.name)});
   // read every non-ZIP file as a buffer, in order, with a count on the status line
   var entries=[],i=0;
-  (function readNext(){if(i>=rest.length){unzip();return}var f=rest[i++];if(i%25===0||i===rest.length)a3Say("Reading "+i+" of "+rest.length+" files …");
+  (function readNext(){if(i>=rest.length){unzip();return}var f=rest[i++];if(i%25===0||i===rest.length)a3Say("Reading "+i+" of "+rest.length+" files …");a3Prog(i/rest.length*(zips.length?30:60),"Reading "+i+" of "+rest.length+" files");
     a3ReadBuf(f).then(function(b){entries.push({name:f.name,buf:b});readNext()},fail)})();
-  function unzip(){if(!zips.length){route(entries);return}var z=zips.shift();a3Say("Unpacking "+z.name+" …");a3ReadBuf(z).then(a3Unzip).then(function(a){a.forEach(function(e){entries.push({name:e.name.split("/").pop(),buf:e.buf})});unzip()},fail)}
-  function fail(e){A3.busy=false;a3Say(a3ErrText(e),true)}
+  function unzip(){if(!zips.length){route(entries);return}var z=zips.shift();a3Say("Unpacking "+z.name+" …");a3Prog((rest.length?30:0)+(1-(zips.length+1)/(A3.nZip||1))*(rest.length?30:60),"Unpacking "+z.name);a3ReadBuf(z).then(a3Unzip).then(function(a){a.forEach(function(e){entries.push({name:e.name.split("/").pop(),buf:e.buf})});unzip()},fail)}
+  function fail(e){A3.busy=false;a3Prog(null);if(!A3.v)a3$("a3Empty").hidden=false;a3Say(a3ErrText(e),true)}
   function route(E){var low=function(e){return e.name.toLowerCase()},txt=function(b){var u=new Uint8Array(b),s="";for(var k=0;k<u.length;k++)s+=String.fromCharCode(u[k]);return s},
       mhd=E.filter(function(e){return /\.mhd$/.test(low(e))})[0],mha=E.filter(function(e){return /\.mha$/.test(low(e))})[0],nii=E.filter(function(e){return /\.nii(\.gz)?$/.test(low(e))})[0],p;
     try{
@@ -6246,7 +6258,7 @@ function a3Files(list){var fs=[].slice.call(list||[]).filter(function(f){return 
       else if(nii){A3.name=nii.name;p=(/\.gz$/.test(low(nii))?a3Gunzip(nii.buf):Promise.resolve(nii.buf)).then(a3FromNii)}
       else{var dc=E.filter(function(e){return a3DcmIs(e.buf)||/\.dcm$/i.test(e.name)||!/\.[a-z]{2,4}$/i.test(e.name)});
         if(!dc.length)throw new Error("Choose a DICOM series (its files or its folder), an MHD file with its RAW file, an MHA file, a NIfTI file (.nii or .nii.gz), or a ZIP holding one of these.");
-        a3Say("Reading "+dc.length+" DICOM file"+(dc.length===1?"":"s")+" …");
+        a3Say("Reading "+dc.length+" DICOM file"+(dc.length===1?"":"s")+" …");a3Prog(62,"Building the 3D volume");
         p=new Promise(function(ok,no){setTimeout(function(){try{var v=a3FromDicom(dc.map(function(e){return e.buf}));A3.name="DICOM series"+(v.series>1?" (the largest of "+v.series+" series)":"");ok(v)}catch(e){no(e)}},30)})}
     }catch(e){fail(e);return}
     p.then(function(v){entries=null;A3.hist=[];a3UndoMark();A3.v=v;A3.res=null;A3.cands=[];A3.cuts=[];A3.step=1;A3.seen={1:true};A3.tx="none";A3.mode="an";A3.cal=[];A3.calTmp=[];A3.cutBits=null;A3.iso=false;A3.isoC=null;A3.coarse=null;a3Drop("iso");var ib=a3$("a3Iso");ib.classList.remove("on");a3IsoLab();ib.setAttribute("aria-pressed","false");var t=a3AutoT(v);A3.rng=t;A3.T=t.t;a3SliderInit();a3Run(true)},fail)}}
