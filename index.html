@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="cbf467b7677b">
+<meta name="ns-version" content="0f8381d06cba">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -814,7 +814,8 @@ button.varit.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--acc
     <li>WEB: the WEB SL / SLS device selection table and microcatheter table used on the WEB page (MicroVention brochure MM594(i) Rev. A; IFU100044 Rev. E).</li>
     <li>Flow diverter: landing zones of about 5 mm proximal and distal to the neck (Pipeline series, AJNR, PMC7965168); diameter oversized by at least 0.5 mm relative to the landing zone, as in a supraclinoid ICA series (Front Neurol 2024, doi:10.3389/fneur.2024.1499732). Foreshortening of braided devices is not modelled.</li>
     <li>Flow diverter products (Pipeline Flex with Shield, FRED X, p64 MW HPC, p48 MW HPC, p48 LITE HPC, Silk Vista, Silk Vista Baby): sizes and published diameter–length pairs as used in NeuroStack's former flow diverter tool (manufacturer sheets and IFUs, linked under each device). For each size the braid is fitted as L = k × √(Dm² − D²) and laid along the vessel from its distal end; across the neck it opens to its unconstrained diameter. Pipeline lengths are derived from the IFU statements (approximate). Surpass Evolve and Surpass Elite, Derivo 2, Pipeline Vantage and Tubridge are not listed: no length at different vessel diameters was found.</li>
-    <li>Stents and flow diverters are laid along the parent vessel followed beyond the analysed box. Sizes are generic, not a product range. A stent keeps its labelled length. A flow diverter is drawn with a generic braid model: wire length and count are fixed, so where the vessel is narrower than the device the braid stays longer; the labelled length is taken at the labelled diameter with a braid angle of 60° to the axis. This shows the trend only; real devices differ, so use the manufacturer's sizing chart. Red rings mark where the vessel is wider than the device (no wall contact).</li>
+    <li>Product stents for stent + coils: Neuroform Atlas (labelled, unconstrained and recommended parent vessel diameters from the directions for use, FDA HDE H020002/S046 and P180031; sizes 3.0, 4.0 and 4.5 mm × 15, 21, 24, 30 mm; Stryker 0.0165–0.017 in microcatheter); Enterprise 2 (4.0 × 16, 23, 30, 39 mm, parent vessels 2.5–4.0 mm; GUDID and Endovascular Today device guide); LVIS and LVIS Jr (FDA SSED P170013); LVIS EVO (HAS CNEDIMTS opinion 2022 and MicroVention brochure). The Neuroform Atlas diameter is chosen from the larger landing-zone diameter, as its directions for use say. Product stents are drawn at their labelled length: the length tables per vessel diameter (Atlas working and total length; LVIS family, which is braided and changes length) could not be read reliably, so braided lengths are only approximate.</li>
+    <li>Stents and flow diverters are laid along the parent vessel followed beyond the analysed box. Generic sizes are not a product range. A stent keeps its labelled length. A flow diverter is drawn with a generic braid model: wire length and count are fixed, so where the vessel is narrower than the device the braid stays longer; the labelled length is taken at the labelled diameter with a braid angle of 60° to the axis. This shows the trend only; real devices differ, so use the manufacturer's sizing chart. Red rings mark where the vessel is wider than the device (no wall contact).</li>
     <li>Default stent length covers the neck plus the landing zone on each side; this is an adjustable assumption, not a manufacturer rule.</li>
     <li>Remove small vessels: around the selected aneurysm, vessels thinner than about 60% of the parent vessel are hidden, and only what is joined to the sac is shown. Cut by hand: draw round a part of the model and remove what is inside or what is outside; this also takes it out of the measurements.</li>
   </ul></details>
@@ -5559,6 +5560,7 @@ function a3Set(b,i){b[i>>>5]|=1<<(i&31)}
 function a3Seg(v,T){var d=v.d,n=d.length,nx=v.nx,ny=v.ny,nz=v.nz,nxy=nx*ny,above=a3Bits(n),cnt=0,i;
   for(i=0;i<n;i++)if(d[i]>T){above[i>>>5]|=1<<(i&31);cnt++}
   if(!cnt)return null;
+  cnt+=a3Specks(above,nx,ny,nz);
   var seen=a3Bits(n),q=new Int32Array(cnt),best=null,bestN=0;
   for(i=0;i<n;i++){if(!(above[i>>>5]>>>(i&31)&1)||(seen[i>>>5]>>>(i&31)&1))continue;
     var h=0,t=0;q[t++]=i;seen[i>>>5]|=1<<(i&31);
@@ -5571,6 +5573,20 @@ function a3Seg(v,T){var d=v.d,n=d.length,nx=v.nx,ny=v.ny,nz=v.nz,nxy=nx*ny,above
   for(i=0;i<bestN;i++){var p2=best[i],z2=(p2/nxy)|0,r2=p2-z2*nxy,y2=(r2/nx)|0,x2=r2-y2*nx;bits[p2>>>5]|=1<<(p2&31);
     if(x2<bb[0])bb[0]=x2;if(y2<bb[1])bb[1]=y2;if(z2<bb[2])bb[2]=z2;if(x2>bb[3])bb[3]=x2;if(y2>bb[4])bb[4]=y2;if(z2>bb[5])bb[5]=z2}
   return {bits:bits,idx:best,bb:bb,T:T,n:bestN}}
+// Dark specks inside a bright lumen (noise, slow flow) would break the sac into a shell: a voxel below the level with at least
+// 18 of its 26 neighbours above it is taken in (two rounds). Only voxels next to the vessels are looked at. Returns the number added.
+function a3Specks(B,nx,ny,nz){var nxy=nx*ny,add=0,r,k;
+  for(r=0;r<2;r++){var list=[],chk=new Map();
+    for(var w=0;w<B.length;w++){var bw=B[w];if(!bw)continue;for(var b=0;b<32;b++){if(!((bw>>>b)&1))continue;var p=w*32+b,z=(p/nxy)|0,rr=p-z*nxy,y=(rr/nx)|0,x=rr-y*nx;
+      if(x<1||y<1||z<1||x>=nx-1||y>=ny-1||z>=nz-1)continue;
+      for(k=0;k<6;k++){var q=p+(k===0?1:k===1?-1:k===2?nx:k===3?-nx:k===4?nxy:-nxy);if((B[q>>>5]>>>(q&31))&1||chk.has(q))continue;chk.set(q,1);
+        var c=0;for(var dz=-1;dz<=1;dz++)for(var dy=-1;dy<=1;dy++)for(var dx=-1;dx<=1;dx++){if(!dx&&!dy&&!dz)continue;var t=q+dx+dy*nx+dz*nxy;c+=(B[t>>>5]>>>(t&31))&1}
+        if(c>=18)list.push(q)}}}
+    list.forEach(function(q){B[q>>>5]|=1<<(q&31)});add+=list.length;if(!list.length)break}
+  return add}
+function a3SpecksA(o,X,Y,Z){var XY=X*Y,r,x,y,z;for(r=0;r<2;r++){var list=[];for(z=1;z<Z-1;z++)for(y=1;y<Y-1;y++)for(x=1;x<X-1;x++){var p=x+X*(y+Y*z);if(o[p])continue;
+    if(!o[p-1]&&!o[p+1]&&!o[p-X]&&!o[p+X]&&!o[p-XY]&&!o[p+XY])continue;var c=0;for(var dz=-1;dz<=1;dz++)for(var dy=-1;dy<=1;dy++)for(var dx=-1;dx<=1;dx++)c+=o[p+dx+X*dy+XY*dz];if(c>=18)list.push(p)}
+  list.forEach(function(p){o[p]=1});if(!list.length)break}}
 // Exact Euclidean distance transform (Felzenszwalb) of a box grid. occ: Uint8Array (1 = inside). Returns distances in mm to the nearest outside voxel.
 function a3Edt(occ,X,Y,Z,sx,sy,sz){var N=X*Y*Z,f=new Float32Array(N),INF=1e20,i;for(i=0;i<N;i++)f[i]=occ[i]?INF:0;
   var m=Math.max(X,Y,Z),g=new Float64Array(m),h=new Float64Array(m),vv=new Int32Array(m),zz=new Float64Array(m+1);
@@ -5592,7 +5608,7 @@ function a3Crop(v,S,c0,half,T){var hx=Math.ceil(half/v.sx),hy=Math.ceil(half/v.s
     x1=Math.min(v.nx-1,Math.round(c0[0])+hx),y1=Math.min(v.ny-1,Math.round(c0[1])+hy),z1=Math.min(v.nz-1,Math.round(c0[2])+hz),
     X=x1-x0+1,Y=y1-y0+1,Z=z1-z0+1,occ=new Uint8Array(X*Y*Z),x,y,z,k=0;
   for(z=0;z<Z;z++)for(y=0;y<Y;y++)for(x=0;x<X;x++,k++){var i=(x+x0)+v.nx*((y+y0)+v.ny*(z+z0));occ[k]=T==null?a3Has(S.bits,i):(v.d[i]>T&&a3Has(S.bits,i)?1:0)}
-  if(T!=null){var cx=Math.round(c0[0])-x0,cy=Math.round(c0[1])-y0,cz=Math.round(c0[2])-z0,ck=cx+X*(cy+Y*cz),keep=new Uint8Array(X*Y*Z),q=new Int32Array(X*Y*Z),h=0,t=0;
+  if(T!=null){a3SpecksA(occ,X,Y,Z);var cx=Math.round(c0[0])-x0,cy=Math.round(c0[1])-y0,cz=Math.round(c0[2])-z0,ck=cx+X*(cy+Y*cz),keep=new Uint8Array(X*Y*Z),q=new Int32Array(X*Y*Z),h=0,t=0;
     if(!occ[ck]){var bd=1e9;for(k=0;k<occ.length;k++)if(occ[k]){var kx=k%X,ky=((k/X)|0)%Y,kz=(k/(X*Y))|0,dd=(kx-cx)*(kx-cx)+(ky-cy)*(ky-cy)+(kz-cz)*(kz-cz);if(dd<bd){bd=dd;ck=k}}}
     if(occ[ck]){q[t++]=ck;keep[ck]=1;while(h<t){var p=q[h++],px=p%X,py=((p/X)|0)%Y,pz=(p/(X*Y))|0,a,b,e;for(e=-1;e<=1;e++)for(b=-1;b<=1;b++)for(a=-1;a<=1;a++){var xa=px+a,yb=py+b,ze=pz+e;if(xa<0||yb<0||ze<0||xa>=X||yb>=Y||ze>=Z)continue;var j=xa+X*(yb+Y*ze);if(occ[j]&&!keep[j]){keep[j]=1;q[t++]=j}}}}
     occ=keep}
@@ -6076,6 +6092,27 @@ var FDNOT="Surpass Evolve and Surpass Elite (Stryker), Derivo 2 (Acandis), Pipel
 // Fit of L(D) = k*sqrt(Dm^2 - D^2) through two points.
 function fdFit(p){var a=p[0],b=p[1],dm2=(a[1]*a[1]*b[0]*b[0]-b[1]*b[1]*a[0]*a[0])/(a[1]*a[1]-b[1]*b[1]);if(!(dm2>Math.max(a[0],b[0])*Math.max(a[0],b[0])))return null;return {Dm:Math.sqrt(dm2),k:a[1]/Math.sqrt(dm2-a[0]*a[0])}}
 function fdLen(f,D){return f.k*Math.sqrt(Math.max(1e-6,f.Dm*f.Dm-Math.min(D,f.Dm*0.995)*Math.min(D,f.Dm*0.995)))}
+// ---- Product stents for stent-assisted coiling (sizes from the manufacturers' documents; see each entry's sources) ----
+// Laser-cut stents keep their length; braided ones (LVIS family) change length with the vessel diameter, but their length-in-vessel
+// tables could not be read reliably, so all stents are laid at their labelled length (said on the page).
+var A3STB=(function(){var B=[],mk=function(k,name,mc,kind,note,src,rows){var b={k:k,name:name,mc:mc,kind:kind,note:note,src:src,sizes:[]};
+    rows.forEach(function(r){r.L.forEach(function(L){b.sizes.push({key:k+"-"+r.D+"-"+L,lab:r.D.toFixed(1)+" × "+L+" mm",D:r.D,L:L,dun:r.dun||r.D,lo:r.lo==null?null:r.lo,hi:r.hi==null?null:r.hi,code:r.code?r.code(L):null})})});B.push(b)};
+  mk("atlas","Neuroform Atlas","Stryker 0.0165–0.017 in microcatheter (Excelsior XT-17, SL-10)","laser",
+    "Laser-cut, open cell. Labelled diameter, unconstrained diameter and recommended parent vessel diameter from the directions for use (select the diameter by the larger of the proximal and distal vessel diameters). Shown at its labelled length; the table of working and total length per vessel diameter in the directions for use could not be read here.",
+    [["Neuroform Atlas directions for use (FDA HDE H020002/S046)","https://www.accessdata.fda.gov/cdrh_docs/pdf2/H020002S046C.pdf"],["FDA SSED P180031 (sizes)","https://www.accessdata.fda.gov/cdrh_docs/pdf18/P180031b.pdf"],["Stryker product page","https://www.stryker.com/us/en/neurovascular/products/neuroform-atlas-stent-system.html"]],
+    [{D:3,dun:3.5,lo:2,hi:3,L:[15,21,24,30],code:function(L){return "M003EZAS30"+L+"0"}},{D:4,dun:4.5,lo:3,hi:4,L:[15,21,24,30],code:function(L){return "M003EZAS40"+L+"0"}},{D:4.5,dun:5,lo:4,hi:4.5,L:[15,21,24,30]}]);
+  mk("ent2","Enterprise 2","0.021 in microcatheter","laser",
+    "Laser-cut, closed cell, one diameter (4.0 mm) for parent vessels 2.5 to 4.0 mm. The GUDID record of the 4.0 × 39 mm size gives a maximum foreshortening of 4.3 mm; shown at its labelled length.",
+    [["GUDID ENF403900 (4.0 × 39 mm)","https://accessgudid.nlm.nih.gov/devices/10886704075400"],["GUDID indication (parent vessel 2.5–4 mm)","https://accessgudid.nlm.nih.gov/devices/10886704075370"],["Endovascular Today device guide (lengths)","https://evtoday.com/device-guide/us/companies/codman-neuro-johnson-johnson"]],
+    [{D:4,dun:4,lo:2.5,hi:4,L:[16,23,30,39]}]);
+  var lv="Braided: its length changes with the vessel diameter, and MicroVention's table of length in different vessel diameters could not be read reliably here, so it is drawn at its labelled length. Indicated for parent vessels 2.0 to 4.5 mm (FDA); no range per size is used.";
+  mk("lvis","LVIS","Headway 21 (0.021 in)","braid",lv,[["FDA SSED P170013 (LVIS and LVIS Jr sizes)","https://www.accessdata.fda.gov/cdrh_docs/pdf17/P170013b.pdf"]],
+    [{D:3.5,L:[17,22]},{D:4,L:[12,17,22,28,31]},{D:4.5,L:[18,23,32]},{D:5.5,L:[30,33]}]);
+  mk("lvisjr","LVIS Jr","0.017 in microcatheter (Headway 17)","braid",lv,[["FDA SSED P170013 (LVIS and LVIS Jr sizes)","https://www.accessdata.fda.gov/cdrh_docs/pdf17/P170013b.pdf"]],
+    [{D:2.5,L:[13,17,23,34]},{D:3.5,L:[18,23,28,33]}]);
+  mk("lvisevo","LVIS EVO","Headway 17 (0.0165–0.017 in)","braid",lv,[["HAS CNEDIMTS opinion LVIS EVO, 2022 (sizes and codes)","https://www.has-sante.fr/upload/docs/evamed/CNEDIMTS-6776_LVIS%20EVO_15%20fevrier%202022_6776_avis.pdf"],["MicroVention LVIS EVO brochure (sizes, microcatheter)","https://storage.mtender.gov.md/get/2f7a2ee9-4071-41ad-8d50-e25a06396a1f-1761830819231"]],
+    [{D:2.5,L:[12,17,22,27],code:function(L){return "LEV25"+L}},{D:3,L:[18,24,28,32],code:function(L){return "LEV30"+L}},{D:3.5,L:[17,22,28,34],code:function(L){return "LEV35"+L}},{D:4,L:[13,18,21,27,31],code:function(L){return "LEV40"+L}}]);
+  return B})();
 
 // ---- Aneurysm 3D: page, WebGL viewer and treatment simulation ----
 var A3={outl:null,cuts:[],cutBits:null,cutIn:true,iso:false,isoC:null,pan:false,fs:false,ext:null,dev:null,webKey:null,coarse:null,mode:"an",ends:[],neck:[],cal:[],calTmp:[],ovr:{},sel:-1,v:null,S:null,T:null,rng:null,cands:[],res:null,tx:"none",pack:24,wire:0.012,land:5,port:0,busy:false,gl:null,objs:{},cam:{yaw:0,pitch:0.15,dist:200,t:[0,0,0],off:[0,0]},meas:true,name:""};
@@ -6422,11 +6459,11 @@ var A3SIZES={fd:{d:[2.5,2.75,3,3.25,3.5,3.75,4,4.25,4.5,4.75,5,5.5],l:[10,12,14,
 function a3DevUI(box,fd,m){var E=A3.ext,k=fd?"fd":"st",Z=A3SIZES[k],land=A3.land,n=E.s.length,
     rEnd=function(a,b){var s=0,c=0;for(var i=a;i<b;i++){s+=E.r[i];c++}return c?s/c:0},ten=Math.max(3,Math.round(n*0.12));
   // distal = the narrower end; the device is laid from its distal end backwards, as it is deployed
-  if(!A3.dev||A3.dev.k!==k){var dir=rEnd(n-ten,n)<rEnd(0,ten)?-1:1,sD=dir<0?Math.min(E.L,E.s1+land):Math.max(0,E.s0-land);A3.dev={k:k,brand:fd?(A3.fdBrand||"gen"):"gen",sD:sD,dir:dir};a3DevDefault(fd)}
+  if(!A3.dev||A3.dev.k!==k){var dir=rEnd(n-ten,n)<rEnd(0,ten)?-1:1,sD=dir<0?Math.min(E.L,E.s1+land):Math.max(0,E.s0-land);A3.dev={k:k,brand:fd?(A3.fdBrand||"gen"):(A3.stBrand||"gen"),sD:sD,dir:dir};a3DevDefault(fd)}
   var dv=A3.dev,row=el("div","a3dev"),mk=function(lab,id,list,val,fmt,on){var l=el("label","a3in a3sel");l.appendChild(el("span",null,lab));var s=el("select","fin");s.id=id;list.forEach(function(x){var o=el("option",null,fmt(x));o.value=x;if(String(x)===String(val)||(typeof x==="number"&&Math.abs(x-val)<1e-6))o.selected=true;s.appendChild(o)});s.onchange=function(){on(s.value);a3TxRender()};l.appendChild(s);return l};
-  if(fd){var bl=el("label","a3in a3sel");bl.appendChild(el("span",null,"Device"));var bs=el("select","fin");bs.id="a3DevB";var o0=el("option",null,"Generic braid (illustration)");o0.value="gen";bs.appendChild(o0);
-    FDB.forEach(function(b){var o=el("option",null,b.name);o.value=b.k;if(b.k===dv.brand)o.selected=true;bs.appendChild(o)});bs.onchange=function(){A3.fdBrand=dv.brand=bs.value;a3DevDefault(true);a3TxRender()};bl.appendChild(bs);box.appendChild(bl)}
-  var B=fd&&dv.brand!=="gen"?a3FdBrand(dv.brand):null;
+  var bl=el("label","a3in a3sel");bl.appendChild(el("span",null,"Device"));var bs=el("select","fin");bs.id="a3DevB";var o0=el("option",null,fd?"Generic braid (illustration)":"Generic laser-cut stent (illustration)");o0.value="gen";bs.appendChild(o0);
+  (fd?FDB:A3STB).forEach(function(b){var o=el("option",null,b.name);o.value=b.k;if(b.k===dv.brand)o.selected=true;bs.appendChild(o)});bs.onchange=function(){dv.brand=bs.value;if(fd)A3.fdBrand=bs.value;else A3.stBrand=bs.value;a3DevDefault(fd);a3TxRender()};bl.appendChild(bs);box.appendChild(bl);
+  var B=a3Brand(fd,dv.brand);
   if(B){row.appendChild(mk("Size","a3DevZ",B.sizes.map(function(z){return z.key}),dv.z.key,function(x){var z=B.sizes.filter(function(q){return q.key===x})[0];return z.lab},function(x){dv.z=B.sizes.filter(function(q){return q.key===x})[0]}))}
   else{row.appendChild(mk("Diameter","a3DevD",Z.d,dv.D,function(x){return (+x).toFixed(x%0.5?2:1)+" mm"},function(x){dv.D=+x}));
     row.appendChild(mk("Length","a3DevL",Z.l,dv.L,function(x){return x+" mm"},function(x){dv.L=+x}))}
@@ -6441,15 +6478,19 @@ function a3DevUI(box,fd,m){var E=A3.ext,k=fd?"fd":"st",Z=A3SIZES[k],land=A3.land
   var sw=el("button","btnlink","Swap proximal and distal");sw.type="button";sw.onclick=function(){dv.dir=-dv.dir;dv.sD=dv.dir<0?Math.min(E.L,E.s1+A3.land):Math.max(0,E.s0-A3.land);a3TxRender()};box.appendChild(sw);
   var info=el("div");info.id="a3DevInfo";box.appendChild(info);a3DevDraw(fd);a3DevInfo(fd);
   if(B){var d=el("details","a3fix");d.appendChild(el("summary",null,"About the "+B.name+" data"));d.appendChild(el("p","dnote",B.note));B.src.forEach(function(s){var p=el("p","dnote");var a=el("a",null,s[0]);a.href=s[1];a.target="_blank";a.rel="noopener";p.appendChild(a);d.appendChild(p)});box.appendChild(d)}
-  box.appendChild(el("p","dnote",fd?(B?"Length in the vessel from the published diameter–length pairs of this size (braid model fitted per size, as in the former flow diverter tool). Across the neck the device opens to its unconstrained diameter. Surpass Evolve and Surpass Elite, Derivo 2, Pipeline Vantage and Tubridge are not listed: no length at different vessel diameters was found in the manufacturers' documents.":"Generic braid model: where the vessel is narrower than the device, the braid stays longer, so the device ends further back. Choose a device above to use published data."):"Laser-cut stents keep their length. Generic sizes: product stents (for example Neuroform Atlas, LVIS) are not listed yet; check the labelled vessel range of the stent you use."))}
+  box.appendChild(el("p","dnote",fd?(B?"Length in the vessel from the published diameter–length pairs of this size (braid model fitted per size, as in the former flow diverter tool). Across the neck the device opens to its unconstrained diameter. Surpass Evolve and Surpass Elite, Derivo 2, Pipeline Vantage and Tubridge are not listed: no length at different vessel diameters was found in the manufacturers' documents.":"Generic braid model: where the vessel is narrower than the device, the braid stays longer, so the device ends further back. Choose a device above to use published data."):(B?"Laid along the vessel from its distal end at its labelled length.":"Laser-cut stents keep their length. Generic sizes; choose a device above to use a product's sizes.")))}
 function a3FdBrand(k){return FDB.filter(function(b){return b.k===k})[0]||null}
+function a3Brand(fd,k){if(!k||k==="gen")return null;return (fd?FDB:A3STB).filter(function(b){return b.k===k})[0]||null}
 // Default size: the smallest diameter that suits both landing zones, then the shortest length that reaches the landing zone beyond the neck.
 function a3DevDefault(fd){var E=A3.ext,dv=A3.dev,land=A3.land,Z=A3SIZES[fd?"fd":"st"],
     dl=2*E.r[a3NearS(E.s,dv.sD)],pe=dv.dir<0?Math.max(0,E.s0-land):Math.min(E.L,E.s1+land),dp=2*E.r[a3NearS(E.s,pe)],big=Math.max(dl,dp,A3.ovr.lA||0,A3.ovr.lB||0),reach=function(t){return dv.dir<0?t.a<=pe+0.01:t.b>=pe-0.01};
-  var B=fd&&dv.brand!=="gen"?a3FdBrand(dv.brand):null;
+  var B=a3Brand(fd,dv.brand);
+  // stents with a range per size (Neuroform Atlas): the size whose recommended range holds the larger landing-zone diameter, as the directions for use say
+  if(B&&!fd&&B.sizes.some(function(z){return z.lo!=null})){var inR=B.sizes.filter(function(z){return big>=z.lo-1e-6&&big<=z.hi+1e-6}),pz=inR.length?inR:B.sizes.slice().sort(function(a,b){return Math.abs(a.hi-big)-Math.abs(b.hi-big)});
+    var D0=pz[0].D,cz=B.sizes.filter(function(z){return z.D===D0}).sort(function(a,b){return a.L-b.L});dv.z=cz[cz.length-1];for(var q=0;q<cz.length;q++){dv.z=cz[q];if(reach(a3DevLay(false)))break}return}
   if(B){var ok=B.sizes.filter(function(z){return z.dun>=big-1e-6&&(z.lo==null||(Math.min(dl,dp)>=z.lo-0.05&&big<=z.hi+0.05))}),pool=ok.length?ok:B.sizes.slice().sort(function(a,b){return Math.abs(a.dun-big)-Math.abs(b.dun-big)}).slice(0,12);
     var Dmin=Math.min.apply(null,pool.map(function(z){return z.D})),cand=pool.filter(function(z){return Math.abs(z.D-Dmin)<1e-6}).sort(function(a,b){return a.L-b.L}),pick=cand[cand.length-1];
-    for(var i=0;i<cand.length;i++){dv.z=cand[i];if(reach(a3DevLay(true))){pick=cand[i];break}}dv.z=pick;return}
+    for(var i=0;i<cand.length;i++){dv.z=cand[i];if(reach(a3DevLay(fd))){pick=cand[i];break}}dv.z=pick;return}
   var D;if(fd){var want=big+0.5;D=Z.d.filter(function(x){return x>=want-1e-9})[0]||Z.d[Z.d.length-1]}else D=Z.d.filter(function(x){return x>=big-1e-9})[0]||Z.d[Z.d.length-1];
   dv.D=D;dv.L=Z.l[Z.l.length-1];for(var j=0;j<Z.l.length;j++){var t=a3Lay(E,fd?"fd":"st",D,Z.l[j],dv.sD,dv.dir);if(reach(t)){dv.L=Z.l[j];break}}}
 // A product flow diverter along the vessel: each step uses ds / L(d) of the device, d = the vessel diameter (or the unconstrained diameter across the neck and where the vessel is wider).
@@ -6458,14 +6499,16 @@ function a3LayZ(E,z,sD,dir){var f=fdFit(z.pts),n=E.s.length,i=a3NearS(E.s,sD),us
   while(i>=0&&i<n){var j=i+step;if(j<0||j>=n)break;var ds=Math.abs(E.s[j]-E.s[i]),sm=(E.s[i]+E.s[j])/2,d=inNeck(sm)?z.dun:Math.min(2*E.r[i],z.dun),need=ds/fdLen(f,d);if(used+need>1)break;used+=need;list.push(i);i=j}
   list.push(i);var a=Math.min(E.s[start],E.s[i]),b=Math.max(E.s[start],E.s[i]),gaps=[];list.forEach(function(k){if(!inNeck(E.s[k])&&2*E.r[k]>z.dun+0.05)gaps.push(k)});
   return {a:a,b:b,len:b-a,full:used>=0.98,idx:list.sort(function(x,y){return x-y}),gaps:gaps,cap:z.dun}}
-function a3DevLay(fd){var dv=A3.dev;if(fd&&dv.brand!=="gen"&&dv.z){var t=a3LayZ(A3.ext,dv.z,dv.sD,dv.dir);if(t)return t}var t2=a3Lay(A3.ext,fd?"fd":"st",dv.D,dv.L,dv.sD,dv.dir);t2.cap=dv.D;return t2}
-function a3DevInfo(fd){var box=a3$("a3DevInfo");if(!box)return;box.innerHTML="";var E=A3.ext,dv=A3.dev,t=a3DevLay(fd),pr=dv.dir<0?t.a:t.b,ds=dv.dir<0?t.b:t.a,B=fd&&dv.brand!=="gen"?a3FdBrand(dv.brand):null,z=B?dv.z:null,cap=t.cap,
+function a3DevLay(fd){var dv=A3.dev;if(!fd&&dv.brand!=="gen"&&dv.z){var ts=a3Lay(A3.ext,"st",dv.z.dun,dv.z.L,dv.sD,dv.dir);ts.cap=dv.z.dun;return ts}
+  if(fd&&dv.brand!=="gen"&&dv.z){var t=a3LayZ(A3.ext,dv.z,dv.sD,dv.dir);if(t)return t}var t2=a3Lay(A3.ext,fd?"fd":"st",dv.D,dv.L,dv.sD,dv.dir);t2.cap=dv.D;return t2}
+function a3DevInfo(fd){var box=a3$("a3DevInfo");if(!box)return;box.innerHTML="";var E=A3.ext,dv=A3.dev,t=a3DevLay(fd),pr=dv.dir<0?t.a:t.b,ds=dv.dir<0?t.b:t.a,B=a3Brand(fd,dv.brand),z=B?dv.z:null,cap=t.cap,
     dProx=2*E.r[a3NearS(E.s,pr)],dDist=2*E.r[a3NearS(E.s,ds)],cP=dv.dir<0?E.s0-t.a:t.b-E.s1,cD=dv.dir<0?t.b-E.s1:E.s0-t.a,cov=cP>=0&&cD>=0,
     inR=function(d){return d<=cap+0.05&&(!z||z.lo==null||(d>=z.lo-0.05&&d<=z.hi+0.05))};
   box.appendChild(a3Row("Device",B?B.name+" "+z.lab:dv.D+" × "+dv.L+" mm","a3big"));
   if(z&&z.code)box.appendChild(a3Row("Reference",z.code));
-  if(z&&z.lo!=null)box.appendChild(a3Row("Labelled vessel range",a3Fmt(z.lo,2)+" – "+a3Fmt(z.hi,2)+" mm"));
-  box.appendChild(a3Row("Length on the vessel",a3Fmt(t.len)+" mm"+(fd?" (labelled "+(z?z.L:dv.L)+")":"")));
+  if(z&&z.lo!=null)box.appendChild(a3Row(fd?"Labelled vessel range":"Recommended parent vessel",a3Fmt(z.lo,1)+" – "+a3Fmt(z.hi,1)+" mm"));
+  if(z&&!fd&&z.dun!==z.D)box.appendChild(a3Row("Unconstrained diameter",a3Fmt(z.dun,1)+" mm"));
+  box.appendChild(a3Row("Length on the vessel",a3Fmt(t.len)+" mm"+(fd?" (labelled "+(z?z.L:dv.L)+")":z&&B.kind==="braid"?" (labelled; braided)":"")));
   if(z&&z.WL)box.appendChild(a3Row("Working length (inner layer), labelled",z.WL+" mm"));
   box.appendChild(a3Row("Vessel at the distal end",a3Fmt(dDist)+" mm",inR(dDist)?"a3ok":"a3bad"));
   box.appendChild(a3Row("Vessel at the proximal end",a3Fmt(dProx)+" mm",inR(dProx)?"a3ok":"a3bad"));
