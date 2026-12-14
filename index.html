@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="97cf12cecb35">
+<meta name="ns-version" content="2f3e47312bf8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -679,6 +679,8 @@ button.varit.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--acc
 .a3foot{display:none!important}
 
 .a3rb{width:94px}@media (max-width:560px){.a3rb{width:76px}}
+
+.a3progx{display:block;margin:12px auto 0;min-height:38px;padding:0 20px;border-radius:10px;border:1px solid #3a4552;background:transparent;color:#e6edf3;font:inherit;font-size:14px;font-weight:600;cursor:pointer}.a3progx:hover{background:rgba(255,255,255,.06)}
 /*A3CSS_END*/
 </style>
 </head>
@@ -878,7 +880,7 @@ button.varit.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--acc
       <div id="a3View" class="atview a3view"><button id="a3Fs" type="button" class="atfsb" aria-label="Full screen" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path class="fsin" d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="fsout" d="M20 10h-6V4M4 14h6v6M14 10l7-7M10 14l-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         
         <label class="a3thr a3need a3thrv" for="a3T" hidden><span>Windowing</span><input id="a3T" type="range" min="0" max="1" step="0.01" value="0.5"><b id="a3Tv"></b></label>
-        <div id="a3Prog" class="a3prog" role="progressbar" aria-label="Loading the scan" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><div class="a3progt"><span id="a3ProgL">Loading …</span><b id="a3ProgP">0%</b></div><div class="a3progb"><i id="a3ProgF"></i></div></div>
+        <div id="a3Prog" class="a3prog" role="progressbar" aria-label="Loading the scan" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><div class="a3progt"><span id="a3ProgL">Loading …</span><b id="a3ProgP">0%</b></div><div class="a3progb"><i id="a3ProgF"></i></div><button id="a3ProgX" type="button" class="a3progx">Cancel</button></div>
         <div id="a3ToolAct" class="a3toolact a3actv" role="toolbar" aria-label="Tool actions"></div>
         <div id="a3Tools" class="a3rail a3need" role="toolbar" aria-label="Tools" hidden>
           <div class="a3rs" data-s="1"><button id="a3Auto" class="a3rb on" data-m="an" type="button" aria-pressed="true"><svg class="a3ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L20 20"/><circle cx="10" cy="9" r="2.2"/><path d="M10 11.2v2.3"/><path d="M19 3v3M17.5 4.5h3"/></g></svg><span>Automatically detect aneurysm</span></button><button class="a3rb" data-m="outl" type="button" aria-pressed="false"><svg class="a3ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4c4.4 0 8 2.2 8 5s-3.6 5-8 5-8-2.2-8-5 3.6-5 8-5z" stroke-dasharray="3 2.4"/><path d="M8 13.5c-1.5 1.2-1.6 3 .2 3.6 1.4.5 2.3 1.9 1.3 3.4"/></g></svg><span>Manually outline aneurysm</span></button></div>
@@ -6260,8 +6262,11 @@ function a3Fmt(x,d){return x==null||!isFinite(x)?"–":(Math.round(x*Math.pow(10
 function a3Say(t,warn){var m=a3$("a3Msg");m.textContent=t||"";m.hidden=!t;m.classList.toggle("a3warn",!!warn)}
 // Steps run one after another with a pause, so the status line is painted between them.
 // Loading progress shown in the viewer while a scan is read and prepared: reading files 0-60%, building the volume 60-70%, model 70-100%.
+// Cancel while a scan is loading: while files are read the load is dropped and the scan shown before (if any) stays; once the model is
+// being built the new scan is cleared after the current step.
+function a3CancelLoad(){if(!A3.prog)return;if(A3.loading){A3.loadId=(A3.loadId||0)+1;A3.loading=false;A3.busy=false;a3Prog(null);if(!A3.v)a3$("a3Empty").hidden=false;a3Say("Loading cancelled.")}else{A3.stop=true;a3$("a3ProgL").textContent="Cancelling …"}}
 function a3Prog(pc,lab){var b=a3$("a3Prog");if(!b)return;if(pc==null){b.hidden=true;A3.prog=false;return}A3.prog=true;b.hidden=false;pc=Math.max(0,Math.min(100,Math.round(pc)));a3$("a3ProgF").style.width=pc+"%";a3$("a3ProgP").textContent=pc+"%";b.setAttribute("aria-valuenow",pc);if(lab)a3$("a3ProgL").textContent=lab}
-function a3Steps(list,done){var i=0,n=list.length;(function next(){if(A3.prog)a3Prog(70+30*i/Math.max(1,n),i<n?list[i][0]:"Done");if(i>=list.length){A3.busy=false;if(A3.prog)a3Prog(null);if(done)done();return}var s=list[i++];a3Say(s[0]);setTimeout(function(){try{s[1]();next()}catch(e){A3.busy=false;a3Prog(null);a3Say(a3ErrText(e),true)}},30)})()}
+function a3Steps(list,done){var i=0,n=list.length;(function next(){if(A3.stop&&A3.prog){A3.stop=false;A3.busy=false;a3Prog(null);a3ClearAll();a3Say("Loading cancelled.");return}if(A3.prog)a3Prog(70+30*i/Math.max(1,n),i<n?list[i][0]:"Done");if(i>=list.length){A3.busy=false;if(A3.prog)a3Prog(null);if(done)done();return}var s=list[i++];a3Say(s[0]);setTimeout(function(){try{s[1]();next()}catch(e){A3.busy=false;a3Prog(null);a3Say(a3ErrText(e),true)}},30)})()}
 function a3ErrText(e){var m=e&&e.message||String(e);if(/allocation|memory|Array buffer|Invalid typed array length/i.test(m))return "This device ran out of memory for this scan. Try a computer, or a smaller (cropped or downsampled) volume.";return m}
 // ---- Files ----
 function a3ReadBuf(f){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok(r.result)};r.onerror=function(){no(new Error("The file "+f.name+" could not be read."))};r.readAsArrayBuffer(f)})}
@@ -6270,14 +6275,14 @@ function a3Gunzip(buf){if(typeof DecompressionStream!=="function")return Promise
   return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer()}
 // Any mix of files: MHD + RAW, MHA, NIfTI, DICOM files or a DICOM folder, or a ZIP holding any of these.
 function a3Files(list){var fs=[].slice.call(list||[]).filter(function(f){return !/(^|\/)(\.|__MACOSX)/.test(f.webkitRelativePath||f.name)&&!/^(DICOMDIR|.*\.(txt|xml|json|pdf|jpg|png|html?|ini|exe|dll|db))$/i.test(f.name)});if(!fs.length||A3.busy)return;
-  A3.busy=true;a3Say("Reading …");a3$("a3Empty").hidden=true;a3Prog(0,"Reading files …");
+  A3.busy=true;a3Say("Reading …");a3$("a3Empty").hidden=true;var id=A3.loadId=(A3.loadId||0)+1,live=function(){return A3.loadId===id};A3.loading=true;A3.stop=false;a3Prog(0,"Reading files …");
   var zips=fs.filter(function(f){return /\.zip$/i.test(f.name)});A3.nZip=zips.length;var rest=fs.filter(function(f){return !/\.zip$/i.test(f.name)});
   // read every non-ZIP file as a buffer, in order, with a count on the status line
   var entries=[],i=0;
-  (function readNext(){if(i>=rest.length){unzip();return}var f=rest[i++];if(i%25===0||i===rest.length)a3Say("Reading "+i+" of "+rest.length+" files …");a3Prog(i/rest.length*(zips.length?30:60),"Reading "+i+" of "+rest.length+" files");
+  (function readNext(){if(!live())return;if(i>=rest.length){unzip();return}var f=rest[i++];if(i%25===0||i===rest.length)a3Say("Reading "+i+" of "+rest.length+" files …");a3Prog(i/rest.length*(zips.length?30:60),"Reading "+i+" of "+rest.length+" files");
     a3ReadBuf(f).then(function(b){entries.push({name:f.name,buf:b});readNext()},fail)})();
-  function unzip(){if(!zips.length){route(entries);return}var z=zips.shift();a3Say("Unpacking "+z.name+" …");a3Prog((rest.length?30:0)+(1-(zips.length+1)/(A3.nZip||1))*(rest.length?30:60),"Unpacking "+z.name);a3ReadBuf(z).then(a3Unzip).then(function(a){a.forEach(function(e){entries.push({name:e.name.split("/").pop(),buf:e.buf})});unzip()},fail)}
-  function fail(e){A3.busy=false;a3Prog(null);if(!A3.v)a3$("a3Empty").hidden=false;a3Say(a3ErrText(e),true)}
+  function unzip(){if(!live())return;if(!zips.length){route(entries);return}var z=zips.shift();a3Say("Unpacking "+z.name+" …");a3Prog((rest.length?30:0)+(1-(zips.length+1)/(A3.nZip||1))*(rest.length?30:60),"Unpacking "+z.name);a3ReadBuf(z).then(a3Unzip).then(function(a){a.forEach(function(e){entries.push({name:e.name.split("/").pop(),buf:e.buf})});unzip()},fail)}
+  function fail(e){if(!live())return;A3.loading=false;A3.busy=false;a3Prog(null);if(!A3.v)a3$("a3Empty").hidden=false;a3Say(a3ErrText(e),true)}
   function route(E){var low=function(e){return e.name.toLowerCase()},txt=function(b){var u=new Uint8Array(b),s="";for(var k=0;k<u.length;k++)s+=String.fromCharCode(u[k]);return s},
       mhd=E.filter(function(e){return /\.mhd$/.test(low(e))})[0],mha=E.filter(function(e){return /\.mha$/.test(low(e))})[0],nii=E.filter(function(e){return /\.nii(\.gz)?$/.test(low(e))})[0],p;
     try{
@@ -6288,9 +6293,9 @@ function a3Files(list){var fs=[].slice.call(list||[]).filter(function(f){return 
       else{var dc=E.filter(function(e){return a3DcmIs(e.buf)||/\.dcm$/i.test(e.name)||!/\.[a-z]{2,4}$/i.test(e.name)});
         if(!dc.length)throw new Error("Choose a DICOM series (its files or its folder), an MHD file with its RAW file, an MHA file, a NIfTI file (.nii or .nii.gz), or a ZIP holding one of these.");
         a3Say("Reading "+dc.length+" DICOM file"+(dc.length===1?"":"s")+" …");a3Prog(62,"Building the 3D volume");
-        p=new Promise(function(ok,no){setTimeout(function(){try{var v=a3FromDicom(dc.map(function(e){return e.buf}));A3.name="DICOM series"+(v.series>1?" (the largest of "+v.series+" series)":"");ok(v)}catch(e){no(e)}},30)})}
+        p=new Promise(function(ok,no){setTimeout(function(){if(!live())return;try{var v=a3FromDicom(dc.map(function(e){return e.buf}));A3.name="DICOM series"+(v.series>1?" (the largest of "+v.series+" series)":"");ok(v)}catch(e){no(e)}},30)})}
     }catch(e){fail(e);return}
-    p.then(function(v){entries=null;A3.hist=[];a3UndoMark();A3.v=v;A3.res=null;A3.cands=[];A3.cuts=[];A3.step=1;A3.seen={1:true};A3.tx="none";A3.mode="an";A3.cal=[];A3.calTmp=[];A3.cutBits=null;A3.iso=false;A3.isoC=null;A3.coarse=null;a3Drop("iso");var ib=a3$("a3Iso");ib.classList.remove("on");a3IsoLab();ib.setAttribute("aria-pressed","false");var t=a3AutoT(v);A3.rng=t;A3.T=t.t;a3SliderInit();a3Run(true)},fail)}}
+    p.then(function(v){if(!live())return;A3.loading=false;entries=null;A3.hist=[];a3UndoMark();A3.v=v;A3.res=null;A3.cands=[];A3.cuts=[];A3.step=1;A3.seen={1:true};A3.tx="none";A3.mode="an";A3.cal=[];A3.calTmp=[];A3.cutBits=null;A3.iso=false;A3.isoC=null;A3.coarse=null;a3Drop("iso");var ib=a3$("a3Iso");ib.classList.remove("on");a3IsoLab();ib.setAttribute("aria-pressed","false");var t=a3AutoT(v);A3.rng=t;A3.T=t.t;a3SliderInit();a3Run(true)},fail)}}
 function a3SliderInit(){var s=a3$("a3T"),r=A3.rng,lo=Math.min(r.lo,r.t*0.5),hi=Math.max(r.hi,r.t*2);s.min=lo;s.max=hi;s.step=(hi-lo)/200;s.value=A3.T;a3$("a3Tv").textContent=Math.round(A3.T)}
 // Segment, build the surface and look for aneurysms. keep: re-analyse the aneurysm chosen before, at the same place.
 function a3Run(fresh){var v=A3.v,prev=!fresh&&A3.res&&A3.res.c?A3.res.c.p:null;A3.busy=true;[].forEach.call(document.querySelectorAll("#a3Page .a3need"),function(x){x.hidden=false});a3$("a3Empty").hidden=true;a3GlInit();
@@ -6795,6 +6800,7 @@ function a3Fs(on){var V=a3$("a3Big");if(!V||on===!!A3.fs)return;if(on){A3.fsPh=d
   a3$("a3Iso").onclick=function(){if(!A3.res||!A3.res.ok){a3Say("Select the aneurysm first.",true);return}if(A3.busy)return;a3Hist();A3.iso=!A3.iso;var b=this;b.classList.toggle("on",A3.iso);b.setAttribute("aria-pressed",A3.iso?"true":"false");a3IsoLab();
     if(A3.iso){A3.busy=true;a3Steps([["Removing small vessels …",a3IsoBuild]],function(){a3Say("Small vessels hidden around the aneurysm.")})}else{a3Drop("iso");A3.isoC=null;a3Draw()}};
   [].forEach.call(document.querySelectorAll("#a3Steps button"),function(b){b.onclick=function(){a3StepSet(+b.getAttribute("data-step"))}});
+  a3$("a3ProgX").onclick=a3CancelLoad;
   a3$("a3Back").onclick=function(){if(A3.step>1)a3StepSet(A3.step-1)};a3$("a3Next").onclick=function(){if(A3.step<3)a3StepSet(A3.step+1)};
   try{var sv=document.getElementById("saveBtn");a3$("a3Save").innerHTML=(sv&&sv.querySelector("svg")?sv.querySelector("svg").outerHTML:"")+"<span>Save</span>"}catch(e){}
   a3$("a3Save").onclick=a3SaveNow;a3$("a3Clear").onclick=a3ClearAll;a3$("a3Pdf").onclick=function(){var pg=a3Pages();if(!pg){a3$("a3SaveMsg").textContent="Define the aneurysm first.";return}if(typeof savePdf==="function")savePdf(pg,"neurostack-aneurysm-3d.pdf",function(t){a3$("a3SaveMsg").textContent=t||""})};
