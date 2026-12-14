@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="d826ebf39503">
+<meta name="ns-version" content="97cf12cecb35">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -677,6 +677,8 @@ button.varit.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--acc
 .a3labx2:hover{opacity:1}
 
 .a3foot{display:none!important}
+
+.a3rb{width:94px}@media (max-width:560px){.a3rb{width:76px}}
 /*A3CSS_END*/
 </style>
 </head>
@@ -869,7 +871,7 @@ button.varit.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--acc
   <p id="a3Msg" class="dnote a3msg" role="status" hidden></p>
   <div id="a3Big" class="a3card">
     <div class="a3top a3need" hidden>
-      <div id="a3Steps" class="a3steps" role="group" aria-label="Planning steps"><button type="button" data-step="1" class="on" aria-pressed="true"><b>1</b><span><i class="a3long">Aneurysm </i>segmentation</span></button><span class="a3arr" aria-hidden="true">→</span><button type="button" data-step="2" aria-pressed="false"><b>2</b><span><i class="a3long">Parent </i>vessel selection</span></button><span class="a3arr" aria-hidden="true">→</span><button type="button" data-step="3" aria-pressed="false"><b>3</b><span>Treatment</span></button></div>
+      <div id="a3Steps" class="a3steps" role="group" aria-label="Planning steps"><button type="button" data-step="1" class="on" aria-pressed="true"><b>1</b><span><i class="a3long">Aneurysm </i>selection</span></button><span class="a3arr" aria-hidden="true">→</span><button type="button" data-step="2" aria-pressed="false"><b>2</b><span><i class="a3long">Parent </i>vessel selection</span></button><span class="a3arr" aria-hidden="true">→</span><button type="button" data-step="3" aria-pressed="false"><b>3</b><span>Treatment</span></button></div>
       <div class="a3nav"><button id="a3Back" type="button" class="a3navb">Back</button><button id="a3Next" type="button" class="a3navb a3nextb">Next</button></div>
     </div>
     <div class="a3mid">
@@ -879,7 +881,7 @@ button.varit.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--acc
         <div id="a3Prog" class="a3prog" role="progressbar" aria-label="Loading the scan" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><div class="a3progt"><span id="a3ProgL">Loading …</span><b id="a3ProgP">0%</b></div><div class="a3progb"><i id="a3ProgF"></i></div></div>
         <div id="a3ToolAct" class="a3toolact a3actv" role="toolbar" aria-label="Tool actions"></div>
         <div id="a3Tools" class="a3rail a3need" role="toolbar" aria-label="Tools" hidden>
-          <div class="a3rs" data-s="1"><button id="a3Auto" class="a3rb on" data-m="an" type="button" aria-pressed="true"><svg class="a3ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L20 20"/><circle cx="10" cy="9" r="2.2"/><path d="M10 11.2v2.3"/><path d="M19 3v3M17.5 4.5h3"/></g></svg><span>Detect aneurysm</span></button><button class="a3rb" data-m="outl" type="button" aria-pressed="false"><svg class="a3ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4c4.4 0 8 2.2 8 5s-3.6 5-8 5-8-2.2-8-5 3.6-5 8-5z" stroke-dasharray="3 2.4"/><path d="M8 13.5c-1.5 1.2-1.6 3 .2 3.6 1.4.5 2.3 1.9 1.3 3.4"/></g></svg><span>Outline aneurysm</span></button></div>
+          <div class="a3rs" data-s="1"><button id="a3Auto" class="a3rb on" data-m="an" type="button" aria-pressed="true"><svg class="a3ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L20 20"/><circle cx="10" cy="9" r="2.2"/><path d="M10 11.2v2.3"/><path d="M19 3v3M17.5 4.5h3"/></g></svg><span>Automatically detect aneurysm</span></button><button class="a3rb" data-m="outl" type="button" aria-pressed="false"><svg class="a3ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4c4.4 0 8 2.2 8 5s-3.6 5-8 5-8-2.2-8-5 3.6-5 8-5z" stroke-dasharray="3 2.4"/><path d="M8 13.5c-1.5 1.2-1.6 3 .2 3.6 1.4.5 2.3 1.9 1.3 3.4"/></g></svg><span>Manually outline aneurysm</span></button></div>
           <div class="a3rs" data-s="2" hidden><button class="a3rb" data-m="pv" type="button" aria-pressed="false"><svg class="a3ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8c4 0 6 2 9 2s5-2 9-2M3 16c4 0 6-2 9-2s5 2 9 2"/><path d="M7 12h9M13.5 9.5L16 12l-2.5 2.5"/></g></svg><span>Parent vessel points</span></button></div>
           <div class="a3rsep" aria-hidden="true"></div>
           <button class="a3rb" data-m="meas" type="button" aria-pressed="false"><svg class="a3ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16.5L16.5 3 21 7.5 7.5 21z"/><path d="M7 12.5l1.8 1.8M10 9.5l1.8 1.8M13 6.5l1.8 1.8"/></g></svg><span>Measure</span></button><button id="a3Iso" class="a3rb" type="button" aria-pressed="false"><svg class="a3ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c3-4 5-9 8-16M12 4c1 5 4 11 8 16"/><path d="M7 13l-3-1M17 13l3-1" stroke-dasharray="1.5 2"/></g></svg><span>Remove small vessels</span></button><button class="a3rb" data-m="cut" type="button" aria-pressed="false"><svg class="a3ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5L20 18M8.5 16.5L20 6"/></g></svg><span>Cut by hand</span></button>
@@ -5651,7 +5653,17 @@ function a3FromNii(buf){var dv=new DataView(buf),le=true;if(dv.getInt32(0,true)!
 function a3Pct(v,ps){var n=v.d.length,st=Math.max(1,Math.floor(n/2000000)),a=new Float32Array(Math.ceil(n/st)),k=0,i;for(i=0;i<n;i+=st)a[k++]=v.d[i];a=a.subarray(0,k);a.sort();
   return ps.map(function(p){return a[Math.min(k-1,Math.max(0,Math.round(p/100*(k-1))))]})}
 // Suggested vessel threshold for a subtracted 3D-DSA: 60% of the 99.9th percentile; the search for aneurysms uses a stricter 80%, where neighbouring vessels merge less (both chosen on the test scan; the slider adjusts the first).
-function a3AutoT(v){var p=a3Pct(v,[99,99.9,99.99]);return {t:0.6*p[1],det:0.8*p[1],lo:p[0],hi:p[2]}}
+// Windowing set automatically when a scan is opened: the half-maximum edge between background and vessel contrast, the same rule the
+// aneurysm wall is measured with. Vessels and background are split by Otsu's method on a sample of voxel values (between the 1st and the
+// 99.99th percentile); the level is halfway between the median background and the median vessel value. Kept within 0.45-1.3 x the
+// 99.9th percentile so an unusual scan cannot give an empty or flooded model. Detection keeps its own level (0.8 x 99.9th percentile).
+function a3AutoT(v){var p=a3Pct(v,[99,99.9,99.99]),t=0.6*p[1];try{t=a3HalfMax(v,p[1])}catch(e){}return {t:t,det:0.8*p[1],lo:p[0],hi:p[2],old:0.6*p[1]}}
+function a3HalfMax(v,p999){var d=v.d,n=d.length,st=Math.max(1,Math.floor(n/2e6)),a=[],i;for(i=0;i<n;i+=st)a.push(d[i]);a.sort(function(x,y){return x-y});
+  var q=function(pc){return a[Math.min(a.length-1,Math.floor(pc/100*a.length))]},lo=q(1),hi=q(99.99),B=256,h=new Float64Array(B);if(!(hi>lo))return 0.6*p999;
+  for(i=0;i<a.length;i++){var b=Math.floor((a[i]-lo)/(hi-lo)*(B-1));if(b>=0&&b<B)h[b]++}
+  var tot=0,sum=0;for(i=0;i<B;i++){tot+=h[i];sum+=i*h[i]}var wB=0,sB=0,best=-1,bi=0;for(i=0;i<B;i++){wB+=h[i];if(!wB)continue;var wF=tot-wB;if(!wF)break;sB+=i*h[i];var mB=sB/wB,mF=(sum-sB)/wF,bt=wB*wF*(mB-mF)*(mB-mF);if(bt>best){best=bt;bi=i}}
+  var tO=lo+bi/(B-1)*(hi-lo),k=0;while(k<a.length&&a[k]<=tO)k++;if(k<=0||k>=a.length)return 0.6*p999;
+  var bg=a[k>>1],ve=a[k+((a.length-k)>>1)],t=bg+0.5*(ve-bg);return Math.max(0.45*p999,Math.min(1.3*p999,t))}
 // Bit mask helpers
 function a3Bits(n){return new Uint32Array((n+31)>>>5)}
 function a3Has(b,i){return (b[i>>>5]>>>(i&31))&1}
@@ -6335,7 +6347,7 @@ function a3Draw(){var G=A3.gl;if(!G||a3$("a3Page").hidden)return;var gl=G.gl,cv=
   var noDev=A3.step!==3,isDev=function(k){return /^(dev|coil)/.test(k)},dev=!noDev&&!!(A3.objs.dev||A3.objs.devs||A3.objs.coil0||A3.objs.devA0||A3.objs.devA1||A3.objs.devA2),draw=function(k,a){var o=A3.objs[k];if(!o||noDev&&isDev(k))return;gl.bindBuffer(gl.ARRAY_BUFFER,o.bp);gl.enableVertexAttribArray(G.aP);gl.vertexAttribPointer(G.aP,3,gl.FLOAT,false,0,0);
       gl.bindBuffer(gl.ARRAY_BUFFER,o.bn);gl.enableVertexAttribArray(G.aN);gl.vertexAttribPointer(G.aN,3,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,o.bi);
       gl.uniform4f(G.uC,o.col[0],o.col[1],o.col[2],a==null?o.col[3]:a);gl.drawElements(gl.TRIANGLES,o.n,o.t,0)};
-  if(A3.mode==="outl"){draw(A3.iso&&A3.objs.iso?"iso":"tree");var lb0=a3$("a3Lab");if(lb0)lb0.innerHTML="";return}
+  if(A3.mode==="outl"&&!A3.outl){draw(A3.iso&&A3.objs.iso?"iso":"tree");var lb0=a3$("a3Lab");if(lb0)lb0.innerHTML="";return}
   var pvOnly=A3.step===2;if(pvOnly){draw(A3.iso&&A3.objs.iso?"iso":"tree");gl.disable(gl.DEPTH_TEST);["pinL2","pinL","pinB","pinI","pinC"].forEach(function(k){draw(k)});gl.enable(gl.DEPTH_TEST);a3LabDraw(true);a3PvX();return}
   gl.disable(gl.BLEND);gl.depthMask(true);Object.keys(A3.objs).forEach(function(k){if(/^coil/.test(k))draw(k)});draw("dev");["devA0","devA1","devA2"].forEach(function(k){draw(k)});
   // with an aneurysm selected, the sac (measured at its own edge) is drawn solid and the vessels see-through around it
@@ -6477,18 +6489,18 @@ function a3Pins(){["pinI","pinO","pinB","pinL","pinL2","pinN","pinC"].forEach(a3
 // The move / rotate button in the viewer takes over from the tool chosen below: dragging then only moves or turns the model, and taps do nothing.
 // ---- Planning steps: 1 aneurysm, 2 parent vessel, 3 treatment. Each step has its own default tool; Measure, Remove small vessels and
 // Cut by hand work in every step. Devices are drawn in step 3 only.
-var A3STEPT=["","Aneurysm segmentation","Parent vessel selection","Treatment"];
+var A3STEPT=["","Aneurysm selection","Parent vessel selection","Treatment"];
 function a3StepMode(){return A3.step===1?(A3.outl?"outl":"an"):A3.step===2?"pv":"view"}
 function a3StepMark(){var ok=!!(A3.res&&A3.res.ok);[].forEach.call(document.querySelectorAll("#a3Steps button"),function(b){var n=+b.getAttribute("data-step"),on=n===A3.step;b.classList.toggle("on",on);var sn=A3.seen||{};b.classList.toggle("done",n<A3.step&&!!sn[n]);b.classList.toggle("missed",n<A3.step&&!sn[n]);b.title=n<A3.step&&!sn[n]?"Skipped":"";b.setAttribute("aria-pressed",on?"true":"false");b.disabled=n>1&&!ok});
   var bk=a3$("a3Back"),nx=a3$("a3Next");if(bk)bk.disabled=A3.step===1;if(nx){nx.hidden=A3.step===3;nx.disabled=!ok;nx.textContent=A3.step<3?"Next: "+A3STEPT[A3.step+1]:"Next"}
   var sd=a3$("a3Side");if(sd){sd.setAttribute("data-step",A3.step);a3$("a3SideT").textContent=A3.STEPH?A3.STEPH:A3STEPT[A3.step]}}
-function a3StepSet(n){if(A3.busy||!A3.v)return;if(n>1&&!(A3.res&&A3.res.ok)){a3Say("Define the aneurysm first: Detect aneurysm, or Outline aneurysm.",true);return}
+function a3StepSet(n){if(A3.busy||!A3.v)return;if(n>1&&!(A3.res&&A3.res.ok)){a3Say("Select the aneurysm first: Automatically detect aneurysm, or Manually outline aneurysm.",true);return}
   var go=function(){A3.step=n;(A3.seen=A3.seen||{})[n]=true;A3.mode=a3StepMode();A3.calTmp=[];var vw=a3$("a3View");vw.classList.toggle("a3cut",false);vw.classList.toggle("a3outl",A3.mode==="outl");
     if(n===3&&(A3.tx==="none"||!A3.tx)){}a3Say("");a3Pins();a3ToolRender();a3TxRender();a3Draw()};
   if(A3.step===2&&n!==2)a3PvApply(go);else go()}
 function a3IsoLab(){var b=a3$("a3Iso");if(!b)return;var s=b.querySelector("span");if(s)s.textContent=A3.iso?"Show all vessels":"Remove small vessels"}
 function a3NavMode(){A3.mode="view";A3.calTmp=[];var vw=a3$("a3View");if(vw){vw.classList.remove("a3cut");vw.classList.remove("a3outl")}a3Pins();a3ToolRender();a3Draw()}
-var A3HELP={view:"",an:"The aneurysm found automatically is measured. Press Detect aneurysm again for the next possible aneurysm, or tap the aneurysm on the model. Then press Next.",pv:"Tap the parent vessel before the aneurysm (inflow) first, then as many points along the vessel as you like, including after the aneurysm; they are put in order along the vessel and the farthest is the outflow. Drag a point to move it; its small × deletes it. The green line shows the vessel used (updated a moment after each change); add points where it leaves the vessel. At a bifurcation, press Add a second outflow branch and tap the other branch: its points and line are purple. Without points, the parent vessel found automatically is used.",
+var A3HELP={view:"",an:"The aneurysm found automatically is measured. Press Automatically detect aneurysm again for the next possible aneurysm, or tap the aneurysm on the model. Then press Next.",pv:"Tap the parent vessel before the aneurysm (inflow) first, then as many points along the vessel as you like, including after the aneurysm; they are put in order along the vessel and the farthest is the outflow. Drag a point to move it; its small × deletes it. The green line shows the vessel used (updated a moment after each change); add points where it leaves the vessel. At a bifurcation, press Add a second outflow branch and tap the other branch: its points and line are purple. Without points, the parent vessel found automatically is used.",
   outl:"Draw roughly round the aneurysm, from a view where it is clear of the parent vessel. The tool finds the sac's own edges inside your outline: thin vessels crossing it are left out, and the sac is filled out to its wall even where the outline cuts through it.",cut:"Draw round a part of the model with one finger or the mouse. Turn the model with two fingers. Press Cut by hand again when you are done.",neck:"Tap 3 or more points around the base of the sac, where it meets the vessel. The neck is measured between your points and the sac is cut at their plane.",meas:"Tap two points on the vessel wall to measure the distance between them. Rotate first so both points are visible. Press Measure again when you are done."};
 function a3ToolRender(){var box=a3$("a3Tools");if(!box)return;[].forEach.call(box.querySelectorAll(".a3rs"),function(g){g.hidden=+g.getAttribute("data-s")!==A3.step});box.setAttribute("data-step",A3.step);a3StepMark();[].forEach.call(box.querySelectorAll("[data-m]"),function(b){var on=b.getAttribute("data-m")===A3.mode;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false")});
   var h=a3$("a3ToolHint");h.textContent=A3HELP[A3.mode]||"";h.hidden=!h.textContent;var row=a3$("a3ToolAct");row.innerHTML="";
@@ -6770,7 +6782,7 @@ function a3Fs(on){var V=a3$("a3Big");if(!V||on===!!A3.fs)return;if(on){A3.fsPh=d
   a3$("a3MeasB").onclick=function(){A3.meas=!A3.meas;a3MeasRender();a3Draw()};a3$("a3Undo").onclick=a3Undo;
   a3$("a3Auto").onclick=function(){if(!A3.S||A3.busy)return;var was=A3.mode;A3.mode="an";a3ToolRender();a3$("a3View").classList.remove("a3outl");
     // coming back from another tool (outline, measure, cut) shows the aneurysm already chosen; pressing again goes to the next one
-    if(was!=="an"&&A3.res&&A3.res.ok&&!A3.outl){a3Pins();a3Draw();return}if(!A3.cands.length){a3Say("No aneurysm was found automatically. Outline it by hand.",true);return}
+    if(was!=="an"&&A3.res&&A3.res.ok){a3Pins();a3Draw();return}if(!A3.cands.length){a3Say("No aneurysm was found automatically. Outline it by hand.",true);return}
     a3Hist();var i=A3.res&&A3.res.ok&&A3.sel>=0&&!A3.outl?(A3.sel+1)%A3.cands.length:0,c=A3.cands[i];a3Reset();A3.sel=i;A3.busy=true;
     a3Steps([["Measuring …",function(){a3Use(a3Pick(A3.v,A3.S,c.p)||c,true)}]],function(){a3Say(A3.res.ok?"Possible aneurysm "+(i+1)+" of "+A3.cands.length+(A3.cands.length>1?". Press again for the next one, or tap the aneurysm on the model.":"."):A3.res.msg,!A3.res.ok)})};
   var vp=a3$("a3View");["dragover","dragenter"].forEach(function(t){vp.addEventListener(t,function(e){e.preventDefault()})});vp.addEventListener("drop",function(e){e.preventDefault();e.stopPropagation();vp.classList.remove("a3drag");a3Drop2(e.dataTransfer)});["dragenter","dragover"].forEach(function(t){vp.addEventListener(t,function(){vp.classList.add("a3drag")})});vp.addEventListener("dragleave",function(){vp.classList.remove("a3drag")});
