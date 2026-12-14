@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="abe5755e5f56">
+<meta name="ns-version" content="a4dd3891551a">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -817,7 +817,7 @@ button.varit.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--acc
     <li>Coils: sequence and packing density as on the Coils page (Sluzewski et al., Radiology 2004; Slob et al., AJNR 2005), with the volume measured on the 3D model.</li>
     <li>WEB: the WEB SL / SLS device selection table and microcatheter table used on the WEB page (MicroVention brochure MM594(i) Rev. A; IFU100044 Rev. E).</li>
     <li>Flow diverter: landing zones of about 5 mm proximal and distal to the neck (Pipeline series, AJNR, PMC7965168); diameter oversized by at least 0.5 mm relative to the landing zone, as in a supraclinoid ICA series (Front Neurol 2024, doi:10.3389/fneur.2024.1499732). Foreshortening of braided devices is not modelled.</li>
-    <li>Flow diverter products (Pipeline Flex with Shield, FRED X, p64 MW HPC, p48 MW HPC, p48 LITE HPC, Silk Vista, Silk Vista Baby): sizes and published diameter–length pairs as used in NeuroStack's former flow diverter tool (manufacturer sheets and IFUs, linked under each device). For each size the braid is fitted as L = k × √(Dm² − D²) and laid along the vessel from its distal end; across the neck it opens to its unconstrained diameter. Pipeline lengths are derived from the IFU statements (approximate). Surpass Evolve and Surpass Elite, Derivo 2, Pipeline Vantage and Tubridge are not listed: no length at different vessel diameters was found.</li>
+    <li>Flow diverter products (Pipeline Flex with Shield, FRED X, p64 MW HPC, p48 MW HPC, p48 LITE HPC, Silk Vista, Silk Vista Baby): sizes and published diameter–length pairs as used in NeuroStack's former flow diverter tool (manufacturer sheets and IFUs, linked under each device). For each size the braid is fitted as L = k × √(Dm² − D²) and laid along the vessel from its distal end; across the neck it opens to its unconstrained diameter. Pipeline lengths are derived from the IFU statements (approximate). Surpass Elite (Stryker): labelled diameters 3.25–5.25 mm, lengths 12–50 mm and the recommended parent vessel range per diameter from the sizing chart on Stryker's US product page (stryker.com/us/en/neurovascular/products/surpass-elite.html), Excelsior XT-27 microcatheter; no length at different vessel diameters is given there, so it is drawn at its labelled length. Surpass Evolve, Derivo 2, Pipeline Vantage and Tubridge are not listed: no length at different vessel diameters was found.</li>
     <li>Product stents for stent + coils: Neuroform Atlas (labelled, unconstrained and recommended parent vessel diameters from the directions for use, FDA HDE H020002/S046 and P180031; sizes 3.0, 4.0 and 4.5 mm × 15, 21, 24, 30 mm; Stryker 0.0165–0.017 in microcatheter); Enterprise 2 (4.0 × 16, 23, 30, 39 mm, parent vessels 2.5–4.0 mm; GUDID and Endovascular Today device guide); LVIS and LVIS Jr (FDA SSED P170013); LVIS EVO (HAS CNEDIMTS opinion 2022 and MicroVention brochure). The Neuroform Atlas diameter is chosen from the larger landing-zone diameter, as its directions for use say. Product stents are drawn at their labelled length: the length tables per vessel diameter (Atlas working and total length; LVIS family, which is braided and changes length) could not be read reliably, so braided lengths are only approximate.</li>
     <li>Stents and flow diverters are laid along the parent vessel followed beyond the analysed box. Generic sizes are not a product range. A stent keeps its labelled length. A flow diverter is drawn with a generic braid model: wire length and count are fixed, so where the vessel is narrower than the device the braid stays longer; the labelled length is taken at the labelled diameter with a braid angle of 60° to the axis. This shows the trend only; real devices differ, so use the manufacturer's sizing chart. The device is coloured by wall apposition from the measured lumen diameter: green where it can open to the vessel, yellow where the vessel is up to 0.5 mm wider than the device can open, red where it is wider still; the part across the neck is not coloured.</li>
     <li>Default stent length covers the neck plus the landing zone on each side; this is an adjustable assumption, not a manufacturer rule.</li>
@@ -6104,9 +6104,19 @@ var FDB=(function(){
       "10 3 10 7;15 3 15 10.5;20 3 20 13.5;25 3 25 17;10 3.25 11 8.5;15 3.25 16.5 12.5;20 3.25 21 15;25 3.25 26 18").forEach(function(r){var D=r[1],U=D+0.25;
     svb.sizes.push({key:"silkvb-"+D+"-"+r[0],lab:D.toFixed(2)+" × "+r[0]+" mm",D:D,L:r[2],dun:U,pts:[[D,r[2]],[U,r[3]]],lo:null,hi:null})});
   B.push(svb);
+  // Stryker Surpass Elite: labelled diameters, lengths and recommended parent vessel diameter from the sizing chart on Stryker's US product page
+  // (read 2026-12-14). Stryker gives no length at different vessel diameters there, so it is drawn at its labelled length (fixed).
+  var se={k:"surpasse",name:"Surpass Elite",mc:"Excelsior XT-27 (0.027 in)",conf:"published",fixed:true,
+    note:"Labelled diameter, lengths and recommended parent vessel diameter from the sizing chart on Stryker's product page. Stryker gives no length in different vessel diameters there, so the device is drawn at its labelled length; a braided device is longer in a vessel narrower than its labelled diameter, so the real length on the vessel may differ. Across the neck it is taken to open to its labelled diameter.",
+    src:[["Stryker Surpass Elite product page (sizing chart, microcatheter)","https://www.stryker.com/us/en/neurovascular/products/surpass-elite.html"],["GUDID Surpass Elite FDSE32525 (3.25 × 25 mm)","https://accessgudid.nlm.nih.gov/devices/07613327582703"]],sizes:[]};
+  // labelled diameter, lower end of the recommended vessel range, lengths
+  [[3.25,2.5,[12,15,17,20,25]],[3.75,3.25,[12,15,17,20,25]],[4,3.75,[12,15,17,20,25,30]],[4.25,4,[12,15,17,20,25,30]],[4.5,4.25,[12,15,17,20,25,30,40]],
+   [4.75,4.5,[12,15,17,20,25,30,40]],[5,4.75,[12,15,17,20,25,30,40]],[5.25,5,[15,17,20,25,30,40,50]]].forEach(function(r){r[2].forEach(function(L){
+    se.sizes.push({key:"surpasse-"+r[0]+"-"+L,lab:r[0].toFixed(2)+" × "+L+" mm",D:r[0],L:L,dun:r[0],fixed:true,lo:r[1],hi:r[0]})})});
+  B.push(se);
   return B})();
 // Devices without a published length-in-vessel relation are listed but not modelled.
-var FDNOT="Surpass Evolve and Surpass Elite (Stryker), Derivo 2 (Acandis), Pipeline Vantage (Medtronic) and Tubridge (MicroPort) are not modelled: no length at different vessel diameters was found in the manufacturers' documents.";
+var FDNOT="Surpass Evolve (Stryker), Derivo 2 (Acandis), Pipeline Vantage (Medtronic) and Tubridge (MicroPort) are not modelled: no length at different vessel diameters was found in the manufacturers' documents. Surpass Elite is listed with its sizes and vessel ranges but drawn at its labelled length.";
 
 // Fit of L(D) = k*sqrt(Dm^2 - D^2) through two points.
 function fdFit(p){var a=p[0],b=p[1],dm2=(a[1]*a[1]*b[0]*b[0]-b[1]*b[1]*a[0]*a[0])/(a[1]*a[1]-b[1]*b[1]);if(!(dm2>Math.max(a[0],b[0])*Math.max(a[0],b[0])))return null;return {Dm:Math.sqrt(dm2),k:a[1]/Math.sqrt(dm2-a[0]*a[0])}}
@@ -6224,6 +6234,7 @@ function a3Draw(){var G=A3.gl;if(!G||a3$("a3Page").hidden)return;var gl=G.gl,cv=
   var dev=!!(A3.objs.dev||A3.objs.devs||A3.objs.coil0||A3.objs.devA0||A3.objs.devA1||A3.objs.devA2),draw=function(k,a){var o=A3.objs[k];if(!o)return;gl.bindBuffer(gl.ARRAY_BUFFER,o.bp);gl.enableVertexAttribArray(G.aP);gl.vertexAttribPointer(G.aP,3,gl.FLOAT,false,0,0);
       gl.bindBuffer(gl.ARRAY_BUFFER,o.bn);gl.enableVertexAttribArray(G.aN);gl.vertexAttribPointer(G.aN,3,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,o.bi);
       gl.uniform4f(G.uC,o.col[0],o.col[1],o.col[2],a==null?o.col[3]:a);gl.drawElements(gl.TRIANGLES,o.n,o.t,0)};
+  var pvOnly=A3.mode==="pv";if(pvOnly){draw(A3.iso&&A3.objs.iso?"iso":"tree");gl.disable(gl.DEPTH_TEST);["pinL","pinI","pinO","pinB"].forEach(function(k){draw(k)});gl.enable(gl.DEPTH_TEST);var lb=a3$("a3Lab");if(lb)lb.innerHTML="";return}
   gl.disable(gl.BLEND);gl.depthMask(true);Object.keys(A3.objs).forEach(function(k){if(/^coil/.test(k))draw(k)});draw("dev");["devA0","devA1","devA2"].forEach(function(k){draw(k)});
   // with an aneurysm selected, the sac (measured at its own edge) is drawn solid and the vessels see-through around it
   var TR=A3.iso&&A3.objs.iso?"iso":"tree";draw("devg");
@@ -6334,9 +6345,12 @@ function a3Sphere(c,r){var P=[],N=[],I=[],a,b,n1=8,n2=12;for(a=0;a<=n1;a++){var 
 function a3W(p){var v=A3.v;return [p[0]*v.sx,p[1]*v.sy,p[2]*v.sz]}
 function a3Len(a,b){var A=a3W(a),B=a3W(b);return Math.sqrt(Math.pow(A[0]-B[0],2)+Math.pow(A[1]-B[1],2)+Math.pow(A[2]-B[2],2))}
 function a3Pins(){["pinI","pinO","pinB","pinL","pinN","pinC"].forEach(a3Drop);if(!A3.br)A3.br=[];
-  var R0=A3.res;if(A3.mode==="pv"&&R0&&R0.ok&&R0.geo&&R0.geo.cl&&R0.geo.cl.length>1)a3Obj("pinL",a3Tube(R0.geo.cl,0.12,5),[0.40,0.95,0.60,1]);var r=Math.max(0.25,Math.min(0.6,A3.cam.dist/160));
-  if(A3.ends.length)a3Obj("pinI",a3Sphere(a3W(A3.ends[0]),r),[0.31,0.82,0.55,1]);if(A3.ends.length>1)a3Obj("pinO",a3Join(A3.ends.slice(1).map(function(p,i,a){return a3Sphere(a3W(p),i===a.length-1?r:r*0.75)})),[0.49,0.70,0.91,1]);
-  if(A3.br.length)a3Obj("pinB",a3Join(A3.br.map(function(p){return a3Sphere(a3W(p),r*0.85)})),[0.78,0.55,0.95,1]);
+  // While defining the parent vessel: its points and the measured centre line. With a stent or flow diverter open after a hand-set parent
+  // vessel: only the green line the device is laid along (no points).
+  var R0=A3.res,pvM=A3.mode==="pv",devT=(A3.tx==="sac"||A3.tx==="fd")&&R0&&R0.ok&&R0.manualParent&&A3.ext&&!A3.ext.none&&A3.ext.cl;
+  if(pvM&&R0&&R0.ok&&R0.geo&&R0.geo.cl&&R0.geo.cl.length>1)a3Obj("pinL",a3Tube(R0.geo.cl,0.12,5),[0.40,0.95,0.60,1]);else if(devT&&A3.ext.cl.length>1)a3Obj("pinL",a3Tube(A3.ext.cl,0.08,5),[0.40,0.95,0.60,1]);var r=Math.max(0.25,Math.min(0.6,A3.cam.dist/160));
+  if(pvM&&A3.ends.length)a3Obj("pinI",a3Sphere(a3W(A3.ends[0]),r),[0.31,0.82,0.55,1]);if(pvM&&A3.ends.length>1)a3Obj("pinO",a3Join(A3.ends.slice(1).map(function(p,i,a){return a3Sphere(a3W(p),i===a.length-1?r:r*0.75)})),[0.49,0.70,0.91,1]);
+  if(pvM&&A3.br.length)a3Obj("pinB",a3Join(A3.br.map(function(p){return a3Sphere(a3W(p),r*0.85)})),[0.78,0.55,0.95,1]);
   if(A3.neck.length){var L=A3.neck.map(function(p){return a3Sphere(a3W(p),r*0.8)});if(A3.neck.length>=3)L.push(a3Tube(A3.neck.concat([A3.neck[0]]).map(a3W),r*0.25,5));a3Obj("pinN",a3Join(L),[0.97,0.97,0.97,1])}
   var cl=[];A3.cal.forEach(function(c){cl.push(a3Sphere(a3W(c[0]),r*0.45),a3Sphere(a3W(c[1]),r*0.45),a3Dots(a3W(c[0]),a3W(c[1]),0.07))});A3.calTmp.forEach(function(p){cl.push(a3Sphere(a3W(p),r*0.7))});
   if(cl.length)a3Obj("pinC",a3Join(cl),[0.98,0.85,0.30,1])}
@@ -6551,9 +6565,9 @@ function a3DevDefault(fd){var E=A3.ext,dv=A3.dev,land=A3.land,Z=A3SIZES[fd?"fd":
   var D;if(fd){var want=big+0.5;D=Z.d.filter(function(x){return x>=want-1e-9})[0]||Z.d[Z.d.length-1]}else D=Z.d.filter(function(x){return x>=big-1e-9})[0]||Z.d[Z.d.length-1];
   dv.D=D;dv.L=Z.l[Z.l.length-1];for(var j=0;j<Z.l.length;j++){var t=a3Lay(E,fd?"fd":"st",D,Z.l[j],dv.sD,dv.dir);if(reach(t)){dv.L=Z.l[j];break}}}
 // A product flow diverter along the vessel: each step uses ds / L(d) of the device, d = the vessel diameter (or the unconstrained diameter across the neck and where the vessel is wider).
-function a3LayZ(E,z,sD,dir){var f=fdFit(z.pts),n=E.s.length,i=a3NearS(E.s,sD),used=0,start=i,list=[],step=dir<0?-1:1;if(!f)return null;
+function a3LayZ(E,z,sD,dir){var f=z.fixed?null:fdFit(z.pts),n=E.s.length,i=a3NearS(E.s,sD),used=0,start=i,list=[],step=dir<0?-1:1;if(!f&&!z.fixed)return null;
   var inNeck=function(s){return s>=E.s0&&s<=E.s1};
-  while(i>=0&&i<n){var j=i+step;if(j<0||j>=n)break;var ds=Math.abs(E.s[j]-E.s[i]),sm=(E.s[i]+E.s[j])/2,d=inNeck(sm)?z.dun:Math.min(2*E.r[i],z.dun),need=ds/fdLen(f,d);if(used+need>1)break;used+=need;list.push(i);i=j}
+  while(i>=0&&i<n){var j=i+step;if(j<0||j>=n)break;var ds=Math.abs(E.s[j]-E.s[i]),sm=(E.s[i]+E.s[j])/2,d=inNeck(sm)?z.dun:Math.min(2*E.r[i],z.dun),need=z.fixed?ds/z.L:ds/fdLen(f,d);if(used+need>1)break;used+=need;list.push(i);i=j}
   list.push(i);var a=Math.min(E.s[start],E.s[i]),b=Math.max(E.s[start],E.s[i]),gaps=[];list.forEach(function(k){if(!inNeck(E.s[k])&&2*E.r[k]>z.dun+0.05)gaps.push(k)});
   return {a:a,b:b,len:b-a,full:used>=0.98,idx:list.sort(function(x,y){return x-y}),gaps:gaps,cap:z.dun}}
 function a3DevLay(fd){var dv=A3.dev;if(!fd&&dv.brand!=="gen"&&dv.z){var ts=a3Lay(A3.ext,"st",dv.z.dun,dv.z.L,dv.sD,dv.dir);ts.cap=dv.z.dun;return ts}
@@ -6578,7 +6592,7 @@ function a3DevInfo(fd){var box=a3$("a3DevInfo");if(!box)return;box.innerHTML="";
   if(AL[2]>0.5)box.appendChild(el("p","fitmsg","Poor wall apposition over about "+a3Fmt(AL[2])+" mm (red): the vessel is wider than this device can open."));
   if(!t.full)box.appendChild(el("p","dnote","The vessel followed here ends before the device does; part of the device lies beyond the analysed vessel."))}
 // Device along the extended centre line: struts on the vessel wall (device radius = the smaller of vessel and device); red rings where the vessel is wider.
-function a3DevDraw(fd){var E=A3.ext,dv=A3.dev,t=a3DevLay(fd),idx=t.idx,n=idx.length,cap=t.cap;a3Drop("dev");a3Drop("devg");["devA0","devA1","devA2"].forEach(a3Drop);if(n<2){a3Draw();return}
+function a3DevDraw(fd){a3Pins();var E=A3.ext,dv=A3.dev,t=a3DevLay(fd),idx=t.idx,n=idx.length,cap=t.cap;a3Drop("dev");a3Drop("devg");["devA0","devA1","devA2"].forEach(a3Drop);if(n<2){a3Draw();return}
   var inNeck=function(s){return s>=E.s0&&s<=E.s1},P=idx.map(function(i){return E.cl[i]}),Rr=idx.map(function(i){return (inNeck(E.s[i])&&fd?Math.min(cap/2,Math.max(E.r[i],cap/2)):Math.min(E.r[i],cap/2))*0.97}),S0=idx.map(function(i){return E.s[i]}),fr=[],prevN=null,i,w,list=[],j;
   for(i=0;i<n;i++){var p0=P[Math.max(0,i-1)],p1=P[Math.min(n-1,i+1)],tt=[p1[0]-p0[0],p1[1]-p0[1],p1[2]-p0[2]],l=Math.sqrt(tt[0]*tt[0]+tt[1]*tt[1]+tt[2]*tt[2])||1;tt=[tt[0]/l,tt[1]/l,tt[2]/l];
     var nn=prevN||(Math.abs(tt[0])<0.9?[1,0,0]:[0,1,0]),dt=nn[0]*tt[0]+nn[1]*tt[1]+nn[2]*tt[2];nn=[nn[0]-dt*tt[0],nn[1]-dt*tt[1],nn[2]-dt*tt[2]];var ln=Math.sqrt(nn[0]*nn[0]+nn[1]*nn[1]+nn[2]*nn[2])||1;nn=[nn[0]/ln,nn[1]/ln,nn[2]/ln];prevN=nn;
@@ -6623,7 +6637,7 @@ function a3Fs(on){var V=a3$("a3View");if(!V||on===!!A3.fs)return;if(on){A3.fsPh=
   a3$("a3Pan").onclick=function(){A3.pan=!A3.pan;var b=a3$("a3Pan");b.classList.toggle("on",A3.pan);b.setAttribute("aria-pressed",A3.pan?"true":"false");b.setAttribute("aria-label",A3.pan?"Switch to rotate mode":"Switch to move mode");b.querySelector("span").textContent=A3.pan?"Rotate":"Move";a3$("a3Cv").style.cursor=A3.pan?"move":"";a3NavMode()};
   a3$("a3Iso").onclick=function(){if(!A3.res||!A3.res.ok){a3Say("Select the aneurysm first.",true);return}if(A3.busy)return;a3Hist();A3.iso=!A3.iso;var b=this;b.classList.toggle("on",A3.iso);b.setAttribute("aria-pressed",A3.iso?"true":"false");b.textContent=A3.iso?"Show all vessels":"Remove small vessels";
     if(A3.iso){A3.busy=true;a3Steps([["Removing small vessels …",a3IsoBuild]],function(){a3Say("Small vessels hidden around the aneurysm.")})}else{a3Drop("iso");A3.isoC=null;a3Draw()}};
-  [].forEach.call(document.querySelectorAll("#a3TxTabs .v3b"),function(b){b.onclick=function(){var t=b.getAttribute("data-tx");a3PvApply(function(){A3.tx=t;a3TxRender()})}});
+  [].forEach.call(document.querySelectorAll("#a3TxTabs .v3b"),function(b){b.onclick=function(){var t=b.getAttribute("data-tx");a3PvApply(function(){if(A3.mode==="pv"){A3.mode="view";a3ToolRender()}A3.tx=t;a3TxRender();a3Pins();a3Draw()})}});
   [].forEach.call(document.querySelectorAll("#a3Tools [data-m]"),function(b){if(b.id==="a3Auto")return;b.onclick=function(){if(A3.pvDirty&&b.getAttribute("data-m")!=="pv"){a3PvApply(function(){b.onclick()});return}A3.mode=b.getAttribute("data-m");A3.calTmp=[];a3$("a3View").classList.toggle("a3cut",A3.mode==="cut");a3$("a3View").classList.toggle("a3outl",A3.mode==="outl");a3Pins();a3ToolRender();a3Draw()}});
   window.addEventListener("resize",function(){if(!a3$("a3Page").hidden)a3Draw()})})();
 // ---- A3 end ----
