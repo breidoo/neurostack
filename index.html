@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="a073308303a3">
+<meta name="ns-version" content="c5b1ec92cb32">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -585,6 +585,7 @@ button.varit.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--acc
 .a3empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#8b949e;font-size:14px;font-weight:600;text-align:center;padding:24px;pointer-events:none;z-index:1}.a3empty svg{color:#7fb0e8}.a3view.a3drag #a3Cv{box-shadow:0 0 0 2px #7fb0e8 inset}
 .a3measb{min-height:36px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:rgba(13,17,23,.85);color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer}.a3measb[hidden]{display:none}
 .a3labs{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}.a3lab{position:absolute;transform:translate(-50%,-130%);padding:2px 7px;border-radius:7px;background:rgba(13,17,23,.85);font-size:12.5px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.a3open{position:relative}.a3openm{position:absolute;left:0;top:calc(100% + 6px);z-index:20;display:flex;flex-direction:column;min-width:180px;padding:6px;border-radius:12px;border:1px solid var(--line);background:var(--surface);box-shadow:0 10px 28px rgba(0,0,0,.35)}.a3openm[hidden]{display:none}.a3openm button{min-height:44px;padding:0 14px;border:0;border-radius:8px;background:transparent;color:var(--ink);font:inherit;font-size:15px;font-weight:600;text-align:left;cursor:pointer}.a3openm button:hover,.a3openm button:focus-visible{background:color-mix(in srgb,var(--accent) 18%,transparent)}
 /*A3CSS_END*/
 </style>
 </head>
@@ -772,8 +773,8 @@ button.varit.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--acc
 <!--A3PAGE-->
 <section id="a3Page" class="wbpage" aria-label="Aneurysm 3D" hidden>
   <div class="wbhead"><h1 class="wbtitle">Aneurysm 3D</h1></div>
-  <p class="dnote a3intro">Open a 3D rotational angiogram (subtracted 3D-DSA): a DICOM series (all its files, or a ZIP of them), MHD and RAW, MHA or NIfTI (.nii, .nii.gz). You can also drop the files or the whole DICOM folder on the viewer. The scan is read on this device only: it is not uploaded and not saved. Use anonymised scans.</p>
-  <div class="carow"><button id="a3OpenB" class="maddr caib" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h6l2 2h10V19H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Open files</span></button><input id="a3File" type="file" multiple hidden></div>
+  <p class="dnote a3intro">Open a 3D rotational angiogram (subtracted 3D-DSA): a DICOM series (its folder, all its files, or a ZIP of them), MHD and RAW, MHA or NIfTI (.nii, .nii.gz). You can also drop the files or the whole DICOM folder on the viewer. The scan is read on this device only: it is not uploaded and not saved. Use anonymised scans.</p>
+  <div class="carow a3open"><button id="a3OpenB" class="maddr caib" type="button" aria-haspopup="menu" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h6l2 2h10V19H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Open files</span></button><div id="a3OpenM" class="a3openm" role="menu" hidden><button id="a3OpenF" type="button" role="menuitem">Files</button><button id="a3OpenD" type="button" role="menuitem">Folder</button></div><input id="a3File" type="file" multiple hidden><input id="a3Dir" type="file" webkitdirectory multiple hidden></div>
   <p id="a3Msg" class="dnote a3msg" role="status" hidden></p>
   <div id="a3Work" class="atgrid a3grid">
     <div class="atleft">
@@ -6340,7 +6341,13 @@ function a3Open(){a3GlInit();a3Draw()}
 // Full screen as in the anatomy viewer: the viewer is moved to the end of the page and fills the window.
 function a3Fs(on){var V=a3$("a3View");if(!V||on===!!A3.fs)return;if(on){A3.fsPh=document.createComment("a3view");V.parentNode.insertBefore(A3.fsPh,V);document.body.appendChild(V)}else if(A3.fsPh){A3.fsPh.parentNode.insertBefore(V,A3.fsPh);A3.fsPh.parentNode.removeChild(A3.fsPh);A3.fsPh=null}
   A3.fs=on;V.classList.toggle("atfs",on);document.body.classList.toggle("atfsopen",on);document.documentElement.style.overflow=on?"hidden":"";var b=a3$("a3Fs");b.setAttribute("aria-pressed",on?"true":"false");b.setAttribute("aria-label",on?"Exit full screen":"Full screen");setTimeout(a3Draw,30)}
-(function a3Init(){if(!a3$("a3Page"))return;a3$("a3OpenB").onclick=function(){a3$("a3File").click()};a3$("a3File").onchange=function(){a3Files(this.files);this.value=""};
+(function a3Init(){if(!a3$("a3Page"))return;// Open files: a small menu for files or a whole folder (where the browser cannot pick folders, the file picker opens directly)
+  var om=a3$("a3OpenM"),ob=a3$("a3OpenB"),dirOk="webkitdirectory" in document.createElement("input")&&!/iPhone|iPad|iPod/.test(navigator.userAgent),
+    omShow=function(on){om.hidden=!on;ob.setAttribute("aria-expanded",on?"true":"false")};
+  ob.onclick=function(e){e.stopPropagation();if(!dirOk){a3$("a3File").click();return}omShow(om.hidden);if(!om.hidden)a3$("a3OpenF").focus()};
+  a3$("a3OpenF").onclick=function(){omShow(false);a3$("a3File").click()};a3$("a3OpenD").onclick=function(){omShow(false);a3$("a3Dir").click()};
+  document.addEventListener("click",function(e){if(!om.hidden&&!om.contains(e.target))omShow(false)});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!om.hidden){omShow(false);ob.focus()}});
+  a3$("a3File").onchange=function(){a3Files(this.files);this.value=""};a3$("a3Dir").onchange=function(){a3Files(this.files);this.value=""};
   a3$("a3MeasB").onclick=function(){A3.meas=!A3.meas;a3MeasRender();a3Draw()};
   var vp=a3$("a3View");["dragover","dragenter"].forEach(function(t){vp.addEventListener(t,function(e){e.preventDefault()})});vp.addEventListener("drop",function(e){e.preventDefault();e.stopPropagation();vp.classList.remove("a3drag");a3Drop2(e.dataTransfer)});["dragenter","dragover"].forEach(function(t){vp.addEventListener(t,function(){vp.classList.add("a3drag")})});vp.addEventListener("dragleave",function(){vp.classList.remove("a3drag")});
   var page=a3$("a3Page");page.addEventListener("dragover",function(e){e.preventDefault()});page.addEventListener("drop",function(e){e.preventDefault();a3Drop2(e.dataTransfer)});
