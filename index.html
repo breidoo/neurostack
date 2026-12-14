@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="c9933fc05205">
+<meta name="ns-version" content="9717a617ce91">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -5664,7 +5664,7 @@ function a3Heap(){var k=[],v=[];return {push:function(key,val){k.push(key);v.pus
 // Full analysis around a sac centre. Returns measurements, the sac voxels, the parent vessel centre line and radii.
 function a3Analyze(v,S,c,opt){opt=opt||{};var R=c.R,half=Math.min(30,Math.max(9,(opt.k||2.2)*R+5));
   // Manual points (voxel coordinates): parent vessel ends (opt.ends: inflow, outflow, optional second outflow) and neck points (opt.neck, 3 or more).
-  if(opt.sel)half=Math.max(half,20);var man=(opt.ends||[]).concat(opt.neck||[]);man.forEach(function(p){var d=Math.sqrt(Math.pow((p[0]-c.p[0])*v.sx,2)+Math.pow((p[1]-c.p[1])*v.sy,2)+Math.pow((p[2]-c.p[2])*v.sz,2));half=Math.max(half,Math.min(45,d+4))});
+  if(opt.sel)half=Math.max(half,20);var man=(opt.ends||[]).concat(opt.br||[],opt.neck||[]);man.forEach(function(p){var d=Math.sqrt(Math.pow((p[0]-c.p[0])*v.sx,2)+Math.pow((p[1]-c.p[1])*v.sy,2)+Math.pow((p[2]-c.p[2])*v.sz,2));half=Math.max(half,Math.min(45,d+4))});
   // Local edge: the vessel wall is put where the brightness falls to a share (default one half) of the brightness inside the sac,
   // which does not depend on the vessel-edge slider. opt.edge = share (0 = use the slider's mask as it is).
   var edge=opt.edge==null?0.5:opt.edge,Tl=null;
@@ -5701,12 +5701,22 @@ function a3Analyze(v,S,c,opt){opt=opt||{};var R=c.R,half=Math.min(30,Math.max(9,
     while(H.size()){var it=H.pop(),u=it[1];if(dn[u])continue;dn[u]=1;var ux=u%X,uy=((u/X)|0)%Y,uz=(u/XY)|0;
       for(var ii=0;ii<nb.length;ii++){var n_=nb[ii],xa2=ux+n_[0],yb2=uy+n_[1],ze2=uz+n_[2];if(xa2<0||yb2<0||ze2<0||xa2>=X||yb2>=Y||ze2>=Z)continue;var w=xa2+X*(yb2+Y*ze2);if(!occ[w]||dn[w])continue;if(dist(w)<fb)continue;
         var dd=D[w]+0.05,nd=dd0[u]+n_[3]*(1/(dd*dd));if(nd<dd0[w]){dd0[w]=nd;pv[w]=u;H.push(nd,w)}}}
-    return pv}
+    pv.dist=dd0;return pv}
   var pairs=[],pi,pj,big=[];
-  if(manual&&!noPar){var ek=opt.ends.map(snap);if(ek.some(function(k){return k<0})){res.msg="A parent vessel point is not on a vessel. Tap on the vessel itself.";return res}
-    var mind=Math.min.apply(null,ek.map(dist));if(mind<fb)fb=Math.max(0,0.9*mind);var pvm=dij(ek[0]);
-    for(pj=1;pj<ek.length;pj++){if(pvm[ek[pj]]<0){res.msg="No path inside the vessel was found between the parent vessel points. Put them on the same vessel, on either side of the aneurysm.";return res}
-      var pth0=[],kq0;for(kq0=ek[pj];kq0>=0;kq0=pvm[kq0])pth0.push(kq0);pth0.reverse();pairs.push({a:{k:ek[0],r:D[ek[0]]},b:{k:ek[pj],r:D[ek[pj]]},path:pth0,near:0})}}
+  // Parent vessel by hand: the first point is the inflow; any further points are reference points along the vessel. They are put in order by
+  // their distance from the inflow inside the vessel, and the centre line runs through each of them in turn (so it cannot take a short cut
+  // through a neighbouring loop or the sac). Points of a second outflow branch (opt.br) give a second line from the inflow.
+  if(manual&&!noPar){var chain=function(list){var ek=list.map(snap);if(ek.some(function(k){return k<0}))return {err:"A parent vessel point is not on a vessel. Tap on the vessel itself."};return {ek:ek}};
+    var cm=chain(opt.ends),cb=opt.br&&opt.br.length?chain(opt.br):null;if(cm.err||(cb&&cb.err)){res.msg=(cm.err||cb.err);return res}
+    var allk=cm.ek.concat(cb?cb.ek:[]),mind=Math.min.apply(null,allk.map(dist));if(mind<fb)fb=Math.max(0,0.9*mind);
+    var pv0=dij(cm.ek[0]),order=function(ks){return ks.filter(function(k,i,a){return a.indexOf(k)===i}).sort(function(a,b){return pv0.dist[a]-pv0.dist[b]})};
+    if(allk.some(function(k){return k!==cm.ek[0]&&pv0[k]<0})){res.msg="No path inside the vessel was found between the parent vessel points. Put them on the same vessel, on either side of the aneurysm.";return res}
+    var through=function(ks){var full=[],prev=null;for(var a=0;a<ks.length-1;a++){var pvA=a===0?pv0:dij(ks[a]);if(pvA[ks[a+1]]<0)return null;var seg=[];for(var kq0=ks[a+1];kq0>=0;kq0=pvA[kq0])seg.push(kq0);seg.reverse();if(full.length)seg.shift();full=full.concat(seg)}return full};
+    var mainK=[cm.ek[0]].concat(order(cm.ek.slice(1)).filter(function(k){return k!==cm.ek[0]}));if(mainK.length<2){res.msg="Set at least two parent vessel points on either side of the aneurysm.";return res}
+    var pm=through(mainK);if(!pm){res.msg="No path inside the vessel was found between the parent vessel points. Put them on the same vessel, on either side of the aneurysm.";return res}
+    res.order=mainK.map(function(k){return [k%X+C.o[0],((k/X)|0)%Y+C.o[1],((k/XY)|0)+C.o[2]]});
+    pairs.push({a:{k:mainK[0],r:D[mainK[0]]},b:{k:mainK[mainK.length-1],r:D[mainK[mainK.length-1]]},path:pm,near:0});
+    if(cb){var brK=[cm.ek[0]].concat(order(cb.ek));var pb2=through(brK);if(!pb2){res.msg="No path inside the vessel was found to the second outflow points.";return res}pairs.push({a:{k:brK[0],r:D[brK[0]]},b:{k:brK[brK.length-1],r:D[brK[brK.length-1]]},path:pb2,near:0})}}
   else if(!noPar)big=ports.filter(function(p){return p.r>=0.3*ports[0].r}).slice(0,5);if(!manual&&!noPar&&big.length<2)big=ports.slice(0,2);
   for(pi=0;pi<big.length;pi++){var pv=dij(big[pi].k);for(pj=pi+1;pj<big.length;pj++){if(pv[big[pj].k]<0)continue;var pth=[],kq,mn=1e9;for(kq=big[pj].k;kq>=0;kq=pv[kq]){pth.push(kq);var dq=dist(kq);if(dq<mn)mn=dq}pth.reverse();
     pairs.push({a:big[pi],b:big[pj],path:pth,near:mn-0.5*(big[pi].r+big[pj].r)})}}
@@ -6117,7 +6127,7 @@ var A3STB=(function(){var B=[],mk=function(k,name,mc,kind,note,src,rows){var b={
   return B})();
 
 // ---- Aneurysm 3D: page, WebGL viewer and treatment simulation ----
-var A3={outl:null,cuts:[],cutBits:null,cutIn:true,iso:false,isoC:null,pan:false,fs:false,ext:null,dev:null,webKey:null,coarse:null,mode:"an",ends:[],neck:[],cal:[],calTmp:[],ovr:{},sel:-1,v:null,S:null,T:null,rng:null,cands:[],res:null,tx:"none",pack:24,wire:0.012,land:5,port:0,busy:false,gl:null,objs:{},cam:{yaw:0,pitch:0.15,dist:200,t:[0,0,0],off:[0,0]},meas:true,name:""};
+var A3={outl:null,cuts:[],cutBits:null,cutIn:true,iso:false,isoC:null,pan:false,fs:false,ext:null,dev:null,webKey:null,coarse:null,mode:"an",ends:[],br:[],pvBr:false,pvSeq:[],neck:[],cal:[],calTmp:[],ovr:{},sel:-1,v:null,S:null,T:null,rng:null,cands:[],res:null,tx:"none",pack:24,wire:0.012,land:5,port:0,busy:false,gl:null,objs:{},cam:{yaw:0,pitch:0.15,dist:200,t:[0,0,0],off:[0,0]},meas:true,name:""};
 function a3$(id){return document.getElementById(id)}
 function a3Fmt(x,d){return x==null||!isFinite(x)?"–":(Math.round(x*Math.pow(10,d==null?1:d))/Math.pow(10,d==null?1:d)).toFixed(d==null?1:d)}
 function a3Say(t,warn){var m=a3$("a3Msg");m.textContent=t||"";m.hidden=!t;m.classList.toggle("a3warn",!!warn)}
@@ -6161,8 +6171,9 @@ function a3Run(fresh){var v=A3.v,prev=!fresh&&A3.res&&A3.res.c?A3.res.c.p:null;A
     ["Measuring …",function(){var c=null;if(prev)c=a3Pick(v,A3.S,prev);else if(A3.cands.length)c=a3Pick(v,A3.S,A3.cands[0].p)||A3.cands[0];if(c){if(!prev)a3Reset();a3Use(c,!prev)}else{A3.res=null;a3Clear();a3MeasRender();a3TxRender()}}]],
     function(){var n=A3.S?A3.S.n*v.sx*v.sy*v.sz/1000:0;a3Say(A3.name+": "+v.nx+" × "+v.ny+" × "+v.nz+" voxels of "+a3Fmt(v.sx,2)+" mm. Vessels "+a3Fmt(n,1)+" cm³."+(A3.res&&A3.res.ok?"":" Tap the aneurysm on the 3D model to select it."));a3Draw()})}
 // New aneurysm: forget the hand-set parent vessel, neck and corrected values.
-function a3Reset(){A3.ends=[];A3.neck=[];A3.ovr={};A3.port=0;A3.outl=null}
-function a3Use(c,focus){A3.ext=null;A3.dev=null;A3.webKey=null;A3.res=a3Analyze(A3.v,A3.S,c,{sel:A3.outl,port:A3.port,ends:A3.ends.length>=2?A3.ends:null,neck:A3.neck.length>=3?A3.neck:null});a3Clear();
+function a3Reset(){A3.ends=[];A3.br=[];A3.pvBr=false;A3.pvSeq=[];A3.neck=[];A3.ovr={};A3.port=0;A3.outl=null}
+function a3Use(c,focus){A3.ext=null;A3.dev=null;A3.webKey=null;A3.res=a3Analyze(A3.v,A3.S,c,{sel:A3.outl,port:A3.port,ends:A3.ends.length>=2?A3.ends:null,br:A3.ends.length>=2&&A3.br&&A3.br.length?A3.br:null,neck:A3.neck.length>=3?A3.neck:null});a3Clear();
+  if(A3.res.order&&A3.ends.length>=2){var used={};A3.ends=A3.res.order.map(function(o){var b=-1,bd=1e9;A3.ends.forEach(function(p,i){if(used[i])return;var d=Math.pow(p[0]-o[0],2)+Math.pow(p[1]-o[1],2)+Math.pow(p[2]-o[2],2);if(d<bd){bd=d;b=i}});if(b<0)return o;used[b]=1;return A3.ends[b]})}
   if(A3.res.ok){var SM=a3MaskMesh(A3.v,A3.res.crop,A3.res.sac);for(var i=0;i<SM.p.length;i++)SM.p[i]+=SM.n[i]*0.25;a3Obj("sac",SM,[0.98,0.66,0.30,1]);A3.cam.t=A3.res.geo.sc.slice();if(focus){A3.cam.off=[0,0];A3.cam.t=A3.res.geo.sc.slice();A3.cam.dist=Math.max(35,A3.res.m.maxD*6)}}
   a3CandRender();a3MeasRender();a3TxRender();a3Pins();a3ToolRender();if(A3.iso)a3IsoBuild();a3Draw()}
 function a3Clear(){Object.keys(A3.objs).forEach(function(k){if(k!=="tree"&&k!=="iso")a3Drop(k)})}
@@ -6213,7 +6224,7 @@ function a3Draw(){var G=A3.gl;if(!G||a3$("a3Page").hidden)return;var gl=G.gl,cv=
   else if(!dev){draw("sac");gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);draw(TR,0.42);gl.depthMask(true);gl.disable(gl.BLEND)}
   else{gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);draw("devs");draw("sac",0.22);draw(TR,0.28);gl.depthMask(true);gl.disable(gl.BLEND)}
   // measuring rods stay visible through the vessel wall
-  gl.disable(gl.DEPTH_TEST);if(A3.meas&&!dev){draw("meas");draw("measw");draw("measn")}["pinN","pinI","pinO","pinC"].forEach(function(k){draw(k)});gl.enable(gl.DEPTH_TEST);a3LabDraw(dev)}
+  gl.disable(gl.DEPTH_TEST);if(A3.meas&&!dev){draw("meas");draw("measw");draw("measn")}["pinL","pinN","pinI","pinO","pinB","pinC"].forEach(function(k){draw(k)});gl.enable(gl.DEPTH_TEST);a3LabDraw(dev)}
 // Measurement values written next to the measuring rods and the hand-made distances, in the viewer.
 function a3WtoC(){var cv=a3$("a3Cv"),r=cv.getBoundingClientRect(),B=a3Basis(),t=Math.tan(A3FOV/2),asp=r.width/r.height;
   return function(w){var dx=w[0]-B.e[0],dy=w[1]-B.e[1],dz=w[2]-B.e[2],d=dx*B.f[0]+dy*B.f[1]+dz*B.f[2];if(d<=0)return null;return [((dx*B.r[0]+dy*B.r[1]+dz*B.r[2])/(d*t*asp)+1)/2*r.width,(1-(dx*B.u[0]+dy*B.u[1]+dz*B.u[2])/(d*t))/2*r.height]}}
@@ -6223,6 +6234,7 @@ function a3LabDraw(dev){var box=a3$("a3Lab");if(!box)return;box.innerHTML="";if(
     for(var k=0;k<used.length;k++)if(Math.abs(used[k][0]-x)<70&&Math.abs(used[k][1]-y)<22){y+=24;k=-1}if(x<0||y<0||x>br.width||y>br.height+20)return;used.push([x,y]);
     var d=el("span","a3lab",txt);d.style.left=x+"px";d.style.top=y+"px";d.style.color=col;box.appendChild(d)};
   if(A3.meas&&!dev&&R&&R.ok&&A3.measL){var m=a3M(),L=A3.measL;add(L[0].p[0],L[0].p[1],"W "+a3Fmt(m.w1)+" mm","#7fb3e8");add(L[1].p[0],L[1].p[1],"H "+a3Fmt(m.H)+" mm","#f2b84f");if(m.neck)add(L[2].p[0],L[2].p[1],"Neck "+a3Fmt(m.neck)+" mm","#50d18c")}
+  if(A3.mode==="pv"){var nE=A3.ends.length;A3.ends.forEach(function(p,i){var w=a3W(p);add(w,w,i===0?"Inflow":i===nE-1&&nE>1?"Outflow":"Point "+i,i===0?"#50d18c":"#7fb3e8")});(A3.br||[]).forEach(function(p,i){var w=a3W(p);add(w,w,"Branch "+(i+1),"#c78cf2")})}
   A3.cal.forEach(function(c,i){add(a3W(c[0]),a3W(c[1]),(A3.cal.length>1?(i+1)+": ":"")+a3Fmt(a3Len(c[0],c[1]))+" mm","#fadb4d")})}
 // Dropped files or folders (folders are read entry by entry).
 function a3Drop2(dt){if(!dt)return;var items=dt.items&&[].slice.call(dt.items).map(function(it){return it.webkitGetAsEntry?it.webkitGetAsEntry():null}).filter(Boolean);
@@ -6274,7 +6286,7 @@ function a3OutlineApply(L){a3Hist();var v=A3.v,pr=a3Proj(),poly=L.slice(),sel=fu
   for(i=0;i<tries.length&&!hit;i++){if(!a3InPoly(poly,tries[i][0],tries[i][1]))continue;hit=a3Ray({clientX:tries[i][0],clientY:tries[i][1]})}
   if(!hit){a3Say("No vessel inside the outline. Draw round the aneurysm.",true);return}
   var hv=[Math.round(hit[0]),Math.round(hit[1]),Math.round(hit[2])];A3.busy=true;
-  a3Steps([["Measuring the outlined aneurysm …",function(){var c=a3Pick(v,A3.S,hv);if(!c)throw new Error("No vessel inside the outline.");var keepEnds=A3.ends;a3Reset();A3.ends=keepEnds;A3.outl=sel;A3.sel=-1;a3Use(c,false)}]],
+  a3Steps([["Measuring the outlined aneurysm …",function(){var c=a3Pick(v,A3.S,hv);if(!c)throw new Error("No vessel inside the outline.");var keepEnds=A3.ends,keepBr=A3.br,keepSq=A3.pvSeq;a3Reset();A3.ends=keepEnds;A3.br=keepBr;A3.pvSeq=keepSq;A3.outl=sel;A3.sel=-1;a3Use(c,false)}]],
     function(){a3ToolRender();a3Say(A3.res&&A3.res.ok?"Aneurysm outlined. Check the orange part; draw again to change it.":(A3.res&&A3.res.msg)||"",!(A3.res&&A3.res.ok))})}
 // Apply every cut to the current mask (after windowing or undo)
 function a3CutSet(){var S=A3.S;if(!S)return;if(!A3.cutBits)A3.cutBits=a3Bits(A3.v.d.length);A3.cutBits.fill(0);A3.cuts.forEach(function(g){for(var i=0;i<g.length;i++)a3Set(A3.cutBits,g[i])});
@@ -6300,27 +6312,33 @@ function a3Tap(e){if(!A3.S||A3.busy||A3.mode==="cut"||A3.mode==="outl"||A3.mode=
   a3Hist();if(M==="an"){A3.busy=true;a3Steps([["Measuring …",function(){var c=a3Pick(v,A3.S,hv);if(!c)throw new Error("No vessel under that point.");a3Reset();A3.sel=-1;a3Use(c,false)}]],function(){a3Say(A3.res&&A3.res.ok?"Aneurysm selected. Check that the orange part is the sac only; if not, set the neck or the parent vessel by hand.":(A3.res&&A3.res.msg)||"",!(A3.res&&A3.res.ok))});return}
   if(M==="meas"){A3.calTmp.push(hit);if(A3.calTmp.length===2){A3.cal.push(A3.calTmp);A3.calTmp=[]}a3Pins();a3ToolRender();a3Draw();return}
   if(!need){a3Say("Select the aneurysm first.",true);return}
-  if(M==="pv"){if(A3.ends.length>=3)A3.ends=[];A3.ends.push(hit)}else if(M==="neck")A3.neck.push(hit);
+  if(M==="pv"){var tot=A3.ends.length+(A3.br||[]).length;if(tot>=A3PVMAX){a3Say("Up to "+A3PVMAX+" parent vessel points. Undo a point or clear them first.",true);return}if(A3.pvBr&&A3.ends.length>=1)A3.br.push(hit);else A3.ends.push(hit);(A3.pvSeq=A3.pvSeq||[]).push(A3.pvBr&&A3.ends.length>=1?"b":"e")}else if(M==="neck")A3.neck.push(hit);
   a3Pins();a3ToolRender();a3Draw();
-  if((M==="pv"&&A3.ends.length>=2)||(M==="neck"&&A3.neck.length>=3)){A3.busy=true;a3Steps([["Measuring …",function(){a3Use(A3.res.c,false)}]],function(){a3Say(A3.res.ok?(M==="pv"?"Parent vessel set by hand.":"Neck set by hand."):A3.res.msg,!A3.res.ok)})}}
+  if((M==="pv"&&A3.ends.length>=2)||(M==="neck"&&A3.neck.length>=3)){A3.busy=true;a3Steps([["Measuring …",function(){a3Use(A3.res.c,false)}]],function(){a3Say(A3.res.ok?(M==="pv"?"Parent vessel set by hand through "+A3.ends.length+" points"+(A3.br.length?" and a second outflow":"")+". Check the green line; tap more points where it leaves the vessel.":"Neck set by hand."):A3.res.msg,!A3.res.ok)})}}
+var A3PVMAX=10;
 // Markers: parent vessel points (inflow green, outflows blue), neck points (white), caliper points and lines (yellow).
 function a3Sphere(c,r){var P=[],N=[],I=[],a,b,n1=8,n2=12;for(a=0;a<=n1;a++){var th=a/n1*Math.PI;for(b=0;b<n2;b++){var ph=b/n2*Math.PI*2,d=[Math.sin(th)*Math.cos(ph),Math.sin(th)*Math.sin(ph),Math.cos(th)];P.push(c[0]+d[0]*r,c[1]+d[1]*r,c[2]+d[2]*r);N.push(d[0],d[1],d[2]);
       if(a>0){var p0=(a-1)*n2+b,p1=(a-1)*n2+(b+1)%n2,q0=a*n2+b,q1=a*n2+(b+1)%n2;I.push(p0,q0,p1,p1,q0,q1)}}}return {p:new Float32Array(P),n:new Float32Array(N),i:new Uint32Array(I)}}
 function a3W(p){var v=A3.v;return [p[0]*v.sx,p[1]*v.sy,p[2]*v.sz]}
 function a3Len(a,b){var A=a3W(a),B=a3W(b);return Math.sqrt(Math.pow(A[0]-B[0],2)+Math.pow(A[1]-B[1],2)+Math.pow(A[2]-B[2],2))}
-function a3Pins(){["pinI","pinO","pinN","pinC"].forEach(a3Drop);var r=Math.max(0.25,Math.min(0.6,A3.cam.dist/160));
-  if(A3.ends.length)a3Obj("pinI",a3Sphere(a3W(A3.ends[0]),r),[0.31,0.82,0.55,1]);if(A3.ends.length>1)a3Obj("pinO",a3Join(A3.ends.slice(1).map(function(p){return a3Sphere(a3W(p),r)})),[0.49,0.70,0.91,1]);
+function a3Pins(){["pinI","pinO","pinB","pinL","pinN","pinC"].forEach(a3Drop);if(!A3.br)A3.br=[];
+  var R0=A3.res;if(A3.mode==="pv"&&R0&&R0.ok&&R0.geo&&R0.geo.cl&&R0.geo.cl.length>1)a3Obj("pinL",a3Tube(R0.geo.cl,0.12,5),[0.40,0.95,0.60,1]);var r=Math.max(0.25,Math.min(0.6,A3.cam.dist/160));
+  if(A3.ends.length)a3Obj("pinI",a3Sphere(a3W(A3.ends[0]),r),[0.31,0.82,0.55,1]);if(A3.ends.length>1)a3Obj("pinO",a3Join(A3.ends.slice(1).map(function(p,i,a){return a3Sphere(a3W(p),i===a.length-1?r:r*0.75)})),[0.49,0.70,0.91,1]);
+  if(A3.br.length)a3Obj("pinB",a3Join(A3.br.map(function(p){return a3Sphere(a3W(p),r*0.85)})),[0.78,0.55,0.95,1]);
   if(A3.neck.length){var L=A3.neck.map(function(p){return a3Sphere(a3W(p),r*0.8)});if(A3.neck.length>=3)L.push(a3Tube(A3.neck.concat([A3.neck[0]]).map(a3W),r*0.25,5));a3Obj("pinN",a3Join(L),[0.97,0.97,0.97,1])}
   var cl=[];A3.cal.forEach(function(c){cl.push(a3Sphere(a3W(c[0]),r*0.45),a3Sphere(a3W(c[1]),r*0.45),a3Dots(a3W(c[0]),a3W(c[1]),0.07))});A3.calTmp.forEach(function(p){cl.push(a3Sphere(a3W(p),r*0.7))});
   if(cl.length)a3Obj("pinC",a3Join(cl),[0.98,0.85,0.30,1])}
 // The move / rotate button in the viewer takes over from the tool chosen below: dragging then only moves or turns the model, and taps do nothing.
 function a3NavMode(){A3.mode="view";A3.calTmp=[];var vw=a3$("a3View");if(vw){vw.classList.remove("a3cut");vw.classList.remove("a3outl")}a3Pins();a3ToolRender();a3Draw()}
-var A3HELP={view:"Viewing: drag to turn the model, or to move it in move mode. Choose a tool below to measure or select again.",an:"The aneurysm found automatically is measured. Press the button again for the next possible aneurysm, or tap the aneurysm on the model.",pv:"Tap the parent vessel before the aneurysm (inflow), then after it (outflow). At a bifurcation, tap a second outflow branch. The vessel between the points is used.",
+var A3HELP={view:"Viewing: drag to turn the model, or to move it in move mode. Choose a tool below to measure or select again.",an:"The aneurysm found automatically is measured. Press the button again for the next possible aneurysm, or tap the aneurysm on the model.",pv:"Tap the parent vessel before the aneurysm (inflow) first, then after it (outflow). Add more reference points along the vessel wherever the green centre line leaves it, for example in a tight curve or where a loop touches the aneurysm; the line then runs through every point, in order along the vessel (up to 10 points). At a bifurcation, press Add a second outflow branch and tap the other branch.",
   outl:"Draw roughly round the aneurysm, from a view where it is clear of the parent vessel. The tool finds the sac's own edges inside your outline: thin vessels crossing it are left out, and the sac is filled out to its wall even where the outline cuts through it.",cut:"Draw round a part of the model with one finger or the mouse. Turn the model with two fingers, or switch to another tool.",neck:"Tap 3 or more points around the base of the sac, where it meets the vessel. The neck is measured between your points and the sac is cut at their plane.",meas:"Tap two points on the vessel wall to measure the distance between them. Rotate first so both points are visible."};
 function a3ToolRender(){var box=a3$("a3Tools");if(!box)return;[].forEach.call(box.querySelectorAll("[data-m]"),function(b){var on=b.getAttribute("data-m")===A3.mode;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false")});
   var h=a3$("a3ToolHint");h.textContent=A3HELP[A3.mode];var row=a3$("a3ToolAct");row.innerHTML="";
   var btn=function(t,f){var b=el("button","btnlink",t);b.type="button";b.onclick=f;row.appendChild(b)},redo=function(){if(!A3.res||!A3.res.c||A3.busy)return;A3.busy=true;a3Steps([["Measuring …",function(){a3Use(A3.res.c,false)}]],function(){a3Say(A3.res.ok?"":A3.res.msg,!A3.res.ok)})};
-  if(A3.mode==="pv"){row.appendChild(el("span","dnote",A3.ends.length?A3.ends.length+" point"+(A3.ends.length>1?"s":"")+" set":"No points yet"));if(A3.ends.length)btn("Clear, use automatic",function(){A3.ends=[];a3Pins();redo()})}
+  if(A3.mode==="pv"){var nE=A3.ends.length,nB=A3.br.length;row.appendChild(el("span","dnote",nE?(nE===1?"Inflow set":"Inflow, "+(nE>2?(nE-2)+" reference point"+(nE>3?"s":"")+", ":"")+"outflow")+(nB?"; second outflow: "+nB+" point"+(nB>1?"s":""):""):"No points yet"));
+    if(nE){btn("Undo last point",function(){a3Hist();var sq=(A3.pvSeq||[]).pop();if((sq==="b"||!A3.ends.length)&&A3.br.length)A3.br.pop();else A3.ends.pop();if(!A3.br.length)A3.pvBr=false;a3Pins();if(A3.ends.length>=2)redo();else if(A3.ends.length===1&&A3.res&&A3.res.manualParent)redo();else{a3ToolRender();a3Draw()}});
+      if(nE>=2){var bb=el("button","v3b"+(A3.pvBr?" on":""),A3.pvBr?"Adding second outflow (tap to stop)":"Add a second outflow branch");bb.type="button";bb.setAttribute("aria-pressed",A3.pvBr?"true":"false");bb.onclick=function(){A3.pvBr=!A3.pvBr;a3ToolRender()};row.appendChild(bb)}
+      btn("Clear, use automatic",function(){a3Hist();A3.ends=[];A3.br=[];A3.pvBr=false;A3.pvSeq=[];a3Pins();redo()})}}
   if(A3.mode==="neck"){row.appendChild(el("span","dnote",A3.neck.length?A3.neck.length+" point"+(A3.neck.length>1?"s":"")+" set":"No points yet"));if(A3.neck.length){btn("Undo last point",function(){A3.neck.pop();a3Pins();if(A3.neck.length>=2)redo();else{a3ToolRender();a3Draw()}});btn("Clear, use automatic",function(){A3.neck=[];a3Pins();redo()})}}
   if(A3.mode==="outl"&&A3.outl)btn("Clear outline",function(){if(A3.busy)return;var R=A3.res,v=A3.v,c=R&&R.ok?a3Pick(v,A3.S,[Math.round(R.geo.sc[0]/v.sx),Math.round(R.geo.sc[1]/v.sy),Math.round(R.geo.sc[2]/v.sz)]):null;A3.outl=null;if(!c&&R)c=R.c;if(!c)return;
     A3.busy=true;a3Steps([["Measuring …",function(){a3Use(c,false)}]],function(){a3ToolRender();a3Say(A3.res.ok?"":A3.res.msg,!A3.res.ok)})});
@@ -6403,11 +6421,11 @@ function a3SmoothPts(P,it){for(var t=0;t<it;t++){var Q=[P[0]];for(var i=1;i<P.le
 function a3Dots(a,b,r){var d=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],L=Math.sqrt(d[0]*d[0]+d[1]*d[1]+d[2]*d[2]),dash=0.45,gap=0.4,list=[],s;if(L<1e-6)return a3Tube([],r,5);
   for(s=0;s<L;s+=dash+gap){var e=Math.min(L,s+dash),p=[a[0]+d[0]*s/L,a[1]+d[1]*s/L,a[2]+d[2]*s/L],q=[a[0]+d[0]*e/L,a[1]+d[1]*e/L,a[2]+d[2]*e/L];list.push(a3Tube([p,q],r,6))}return a3Join(list)}
 // Undo: each step that changes the model or the measurements first stores the state.
-function a3Snap(){var R=A3.res;return {T:A3.T,cuts:A3.cuts.slice(),iso:A3.iso,c:R&&R.c?{p:R.c.p.slice(),R:R.c.R}:null,outl:A3.outl,ends:A3.ends.slice(),neck:A3.neck.slice(),cal:A3.cal.map(function(c){return [c[0].slice(),c[1].slice()]}),ovr:JSON.parse(JSON.stringify(A3.ovr)),sel:A3.sel,port:A3.port,dev:A3.dev?JSON.parse(JSON.stringify(A3.dev)):null}}
+function a3Snap(){var R=A3.res;return {T:A3.T,cuts:A3.cuts.slice(),iso:A3.iso,c:R&&R.c?{p:R.c.p.slice(),R:R.c.R}:null,outl:A3.outl,ends:A3.ends.slice(),br:(A3.br||[]).slice(),pvBr:!!A3.pvBr,neck:A3.neck.slice(),cal:A3.cal.map(function(c){return [c[0].slice(),c[1].slice()]}),ovr:JSON.parse(JSON.stringify(A3.ovr)),sel:A3.sel,port:A3.port,dev:A3.dev?JSON.parse(JSON.stringify(A3.dev)):null}}
 function a3Hist(){if(!A3.v)return;A3.hist=A3.hist||[];A3.hist.push(a3Snap());if(A3.hist.length>40)A3.hist.shift();a3UndoMark()}
 function a3UndoMark(){var b=a3$("a3Undo");if(b)b.disabled=!(A3.hist&&A3.hist.length)}
 function a3Undo(){if(A3.busy||!A3.hist||!A3.hist.length)return;var s=A3.hist.pop(),v=A3.v,reseg=s.T!==A3.T,recut=s.cuts.length!==A3.cuts.length||s.cuts.some(function(g,i){return g!==A3.cuts[i]});
-  A3.T=s.T;A3.cuts=s.cuts;A3.outl=s.outl;A3.ends=s.ends;A3.neck=s.neck;A3.cal=s.cal;A3.ovr=s.ovr;A3.sel=s.sel;A3.port=s.port;
+  A3.T=s.T;A3.cuts=s.cuts;A3.outl=s.outl;A3.ends=s.ends;A3.br=s.br||[];A3.pvBr=!!s.pvBr;A3.neck=s.neck;A3.cal=s.cal;A3.ovr=s.ovr;A3.sel=s.sel;A3.port=s.port;
   if(s.iso!==A3.iso){A3.iso=s.iso;var ib=a3$("a3Iso");ib.classList.toggle("on",A3.iso);ib.setAttribute("aria-pressed",A3.iso?"true":"false");ib.textContent=A3.iso?"Show all vessels":"Remove small vessels";if(!A3.iso){a3Drop("iso");A3.isoC=null}}
   a3$("a3T").value=A3.T;a3$("a3Tv").textContent=Math.round(A3.T);A3.busy=true;
   a3Steps([["Undoing …",function(){if(reseg){A3.S=a3Seg(v,A3.T);a3CutSet()}else if(recut)a3CutSet();if(reseg||recut){a3Obj("tree",a3TreeMesh(v,A3.S),[0.74,0.33,0.30,1])}
