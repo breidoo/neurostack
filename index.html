@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="736db69a76f9">
+<meta name="ns-version" content="9520f8a6fc95">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -6338,8 +6338,9 @@ function a3Run(fresh){var v=A3.v,prev=!fresh&&A3.res&&A3.res.c?A3.res.c.p:null;A
     ["Measuring …",function(){var c=null;if(prev)c=a3Pick(v,A3.S,prev);else if(A3.cands.length)c=a3Pick(v,A3.S,A3.cands[0].p)||A3.cands[0];if(c){if(!prev)a3Reset();a3Use(c,!prev)}else{A3.res=null;a3Clear();a3MeasRender();a3TxRender()}}]],
     function(){var n=A3.S?A3.S.n*v.sx*v.sy*v.sz/1000:0;a3Say(A3.name+": "+v.nx+" × "+v.ny+" × "+v.nz+" voxels of "+a3Fmt(v.sx,2)+" mm. Vessels "+a3Fmt(n,1)+" cm³."+(A3.res&&A3.res.ok?"":" Tap the aneurysm on the 3D model to select it."));a3ToolRender();a3Draw();if(fresh&&A3.pend)a3PlanTry()})}
 // New aneurysm: forget the hand-set parent vessel, neck and corrected values.
-function a3Reset(){A3.clEd=[];A3.ends=[];A3.br=[];A3.pvBr=false;A3.pvSeq=[];A3.neck=[];A3.ovr={};A3.port=0;A3.outl=null}
-function a3Use(c,focus){A3.ext=null;A3.extHalf=0;A3.dev=null;A3.webKey=null;A3.res=a3Analyze(A3.v,A3.S,c,{sel:A3.outl,port:A3.port,ends:A3.ends.length>=2?A3.ends:null,br:A3.ends.length>=2&&A3.br&&A3.br.length?A3.br:null,neck:A3.neck.length>=3?A3.neck:null});a3Clear();a3ClApply();
+function a3Reset(){A3.clEd=[];A3.ends=[];A3.br=[];A3.pvBr=false;A3.pvSeq=[];A3.neck=[];A3.ovr={};A3.port=0;A3.outl=null;A3.dev=null;A3.webKey=null;A3.devBr=0}
+// Re-measuring the same aneurysm (windowing, cuts, parent vessel points, undo) keeps every treatment setting; a new aneurysm (a3Reset) starts afresh.
+function a3Use(c,focus){A3.ext=null;A3.extHalf=0;A3.res=a3Analyze(A3.v,A3.S,c,{sel:A3.outl,port:A3.port,ends:A3.ends.length>=2?A3.ends:null,br:A3.ends.length>=2&&A3.br&&A3.br.length?A3.br:null,neck:A3.neck.length>=3?A3.neck:null});a3Clear();a3ClApply();
   if(A3.res.order&&A3.ends.length>=2){var used={};A3.ends=A3.res.order.map(function(o){var b=-1,bd=1e9;A3.ends.forEach(function(p,i){if(used[i])return;var d=Math.pow(p[0]-o[0],2)+Math.pow(p[1]-o[1],2)+Math.pow(p[2]-o[2],2);if(d<bd){bd=d;b=i}});if(b<0)return o;used[b]=1;return A3.ends[b]})}
   if(A3.res.ok){var SM=a3MaskMesh(A3.v,A3.res.crop,A3.res.sac);for(var i=0;i<SM.p.length;i++)SM.p[i]+=SM.n[i]*0.25;a3Obj("sac",SM,[0.98,0.66,0.30,1]);a3Pivot(A3.res.geo.sc);if(focus){A3.cam.off=[0,0];A3.cam.t=A3.res.geo.sc.slice();A3.cam.dist=Math.max(35,A3.res.m.maxD*6)}}
   a3CandRender();a3MeasRender();a3TxRender();a3Pins();a3ToolRender();if(A3.iso)a3IsoBuild();a3Draw()}
@@ -6741,6 +6742,8 @@ function a3DevUI(box,fd,m){var E=A3.ext,k=fd?"fd":"st",Z=A3SIZES[k],land=A3.land
     rEnd=function(a,b){var s=0,c=0;for(var i=a;i<b;i++){s+=E.r[i];c++}return c?s/c:0},ten=Math.max(3,Math.round(n*0.12));
   // distal = the narrower end; the device is laid from its distal end backwards, as it is deployed
   if(!A3.dev||A3.dev.k!==k){var dir=rEnd(n-ten,n)<rEnd(0,ten)?-1:1,sD=dir<0?Math.min(E.L,E.s1+land):Math.max(0,E.s0-land);A3.dev={k:k,brand:fd?(A3.fdBrand||"gen"):(A3.stBrand||"gen"),sD:sD,dir:dir};a3DevDefault(fd)}
+  // the vessel line was traced again (new windowing, points or line shape): keep the device where it was relative to the neck
+  if(!E.id)E.id=A3.extSeq=(A3.extSeq||0)+1;if(A3.dev.eid!==E.id){var dv0=A3.dev,mN=(E.s0+E.s1)/2;if(dv0.m!=null){var dr=rEnd(n-ten,n)<rEnd(0,ten)?-1:1,rel=(dv0.sD-dv0.m)*dv0.dir;dv0.dir=dr;dv0.sD=Math.max(0,Math.min(E.L,mN+rel*dr))}dv0.eid=E.id;dv0.m=mN}
   var dv=A3.dev,row=el("div","a3dev"),mk=function(lab,id,list,val,fmt,on){var l=el("label","a3in a3sel");l.appendChild(el("span",null,lab));var s=el("select","fin");s.id=id;list.forEach(function(x){var o=el("option",null,fmt(x));o.value=x;if(String(x)===String(val)||(typeof x==="number"&&Math.abs(x-val)<1e-6))o.selected=true;s.appendChild(o)});s.onchange=function(){on(s.value);a3TxRender()};l.appendChild(s);return l};
   var bl=el("label","a3in a3sel");bl.appendChild(el("span",null,"Device"));var bs=el("select","fin");bs.id="a3DevB";var o0=el("option",null,fd?"Generic braid (illustration)":"Generic laser-cut stent (illustration)");o0.value="gen";bs.appendChild(o0);
   (fd?FDB:A3STB).forEach(function(b){var o=el("option",null,b.name);o.value=b.k;if(b.k===dv.brand)o.selected=true;bs.appendChild(o)});bs.onchange=function(){dv.brand=bs.value;if(fd)A3.fdBrand=bs.value;else A3.stBrand=bs.value;a3DevDefault(fd);a3TxRender()};bl.appendChild(bs);box.appendChild(bl);
@@ -6807,7 +6810,7 @@ function a3DevDraw(fd){a3Pins();var E=A3.ext,dv=A3.dev,t=a3DevLay(fd),idx=t.idx,
   // The whole device must lie in the vessel: if the traced vessel ends before the device does (few hand-set points, a long device),
   // trace the vessel further automatically (larger box, up to 64 mm from the aneurysm) and lay the device again.
   if(!t.full&&(A3.extHalf||32)<64&&!A3.extGrow){A3.extGrow=true;var off=dv.sD-E.s0,h0=A3.extHalf||32;setTimeout(function(){A3.extGrow=false;if(A3.ext!==E||!A3.res||!A3.res.ok)return;
-    for(var h=h0+16;h<=64;h+=16){var e2=null;try{e2=a3Extend(A3.v,A3.S,A3.res,h,!!(A3.devBr&&A3.res.orderB))}catch(er){e2=null}if(e2&&e2.L>E.L+2){A3.extHalf=h;A3.ext=e2;dv.sD=Math.max(0,Math.min(e2.L,e2.s0+off));
+    for(var h=h0+16;h<=64;h+=16){var e2=null;try{e2=a3Extend(A3.v,A3.S,A3.res,h,!!(A3.devBr&&A3.res.orderB))}catch(er){e2=null}if(e2&&e2.L>E.L+2){if(e2.cl)e2.cl=a3ClWarp(e2.cl);A3.extHalf=h;A3.ext=e2;dv.sD=Math.max(0,Math.min(e2.L,e2.s0+off));e2.id=A3.extSeq=(A3.extSeq||0)+1;dv.eid=e2.id;dv.m=(e2.s0+e2.s1)/2;
       var t2=a3DevLay(fd);if(t2.full||h>=64){a3TxRender();return}E=e2}}A3.extHalf=64;a3TxRender()},20)}a3Drop("dev");a3Drop("devg");["devA0","devA1","devA2"].forEach(a3Drop);if(n<2){a3Draw();return}
   var inNeck=function(s){return s>=E.s0&&s<=E.s1},P=idx.map(function(i){return E.cl[i]}),ndD=a3NeckD(E),Rr=idx.map(function(i){var dn=inNeck(E.s[i])?ndD(E.s[i]):null;return (dn!=null?Math.min(cap,dn)/2:Math.min(E.r[i],cap/2))*0.97}),S0=idx.map(function(i){return E.s[i]}),fr=[],prevN=null,i,w,list=[],j;
   for(i=0;i<n;i++){var p0=P[Math.max(0,i-1)],p1=P[Math.min(n-1,i+1)],tt=[p1[0]-p0[0],p1[1]-p0[1],p1[2]-p0[2]],l=Math.sqrt(tt[0]*tt[0]+tt[1]*tt[1]+tt[2]*tt[2])||1;tt=[tt[0]/l,tt[1]/l,tt[2]/l];
