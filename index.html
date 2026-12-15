@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="26291d6f5509">
+<meta name="ns-version" content="1e99f59aceb0">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -6954,7 +6954,7 @@ function a3ClNear(x,y,tol){var R=A3.res;if(!R||!R.ok||!R.geo||!R.geo.cl||R.geo.c
 // ---- Home screen (phones): tiles for every tool, plus "Continue" for unfinished work ----
 function hmPhone(){try{return window.matchMedia("(max-width:860px)").matches}catch(e){return false}}
 var HMT=[["Devices","Check that catheters, wires and devices fit together","homeBtn",function(){pageClose()}],
-  ["Sizing","Aneurysm 3D, carotid, WEB and coil sizing","sizBtn","#carotid"],
+  ["Sizing","Aneurysm 3D, carotid, WEB and coil sizing","sizBtn","#aneurysm"],
   ["Meds","Heparin and ACT, antiplatelets, GP IIb/IIIa and glue","medBtn","#meds"],
   ["Predict","Aneurysm, AVM, dAVF and stroke scores","predBtn","#predict"],
   ["Anatomy","Anastomoses, territories, venous drainage and variants","anatBtn","#anatomy"],
@@ -7842,7 +7842,7 @@ function mdBind(){
   var ask=function(on){$("mdAsk").hidden=!on;if(on)$("mdAskNo").focus();else $("mdClear").focus()};
   $("mdClear").onclick=function(){ask(true)};$("mdAskNo").onclick=function(){ask(false)};$("mdAskYes").onclick=function(){ask(false);mdClearAll()};
   $("mdAsk").addEventListener("click",function(e){if(e.target===$("mdAsk"))ask(false)});$("mdAsk").addEventListener("keydown",function(e){if(e.key==="Escape"){e.stopPropagation();ask(false)}});
-  $("medBtn").onclick=function(){pageOpen("#meds")};$("carBtn").onclick=function(){pageOpen("#carotid")};$("sizBtn").onclick=function(){var h2="#carotid";pageOpen(h2)};$("litBtn").onclick=function(){pageOpen("#literature")};$("anatBtn").onclick=function(){pageOpen("#anatomy")}}
+  $("medBtn").onclick=function(){pageOpen("#meds")};$("carBtn").onclick=function(){pageOpen("#carotid")};$("sizBtn").onclick=function(){var h2="#aneurysm";pageOpen(h2)};$("litBtn").onclick=function(){pageOpen("#literature")};$("anatBtn").onclick=function(){pageOpen("#anatomy")}}
 // Phones: a slim bar at the top repeats the timer while the case card is scrolled out of view.
 // The floating timer bar at the top is no longer used: on phones the countdown sits in the Meds tab of the bottom bar instead.
 function mdPinSync(){var pin=$("mdPin");if(pin)pin.hidden=true;var hd=document.querySelector(".head");if(hd)hd.style.marginBottom=""}
