@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="bf60807155fe">
+<meta name="ns-version" content="30c4d650f27d">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -6128,7 +6128,10 @@ function a3Extend(v,S,res,half,useB){half=half||32;var ORD=useB&&res.orderB&&res
   // beyond A: a port whose path from B runs through A (the widest such port); the same for B
   function beyond(from,thru){var dj=dij(from),pick=null;ports.forEach(function(p){if(dj.pv[p.k]<0&&p.k!==from)return;var pt=path(dj.pv,p.k),tx=thru%X,ty=((thru/X)|0)%Y,tz=(thru/XY)|0,ok=false;
       for(var i=0;i<pt.length;i++){var u=pt[i],dx=(u%X-tx)*sx,dy=(((u/X)|0)%Y-ty)*sy,dz=(((u/XY)|0)-tz)*sz;if(dx*dx+dy*dy+dz*dz<=2.25*2.25){ok=true;break}}
-      if(ok&&(!pick||p.r>pick.r))pick=p});return pick?pick.k:thru}
+      if(ok&&(!pick||p.r>pick.r))pick=p});if(pick)return pick.k;
+    // no vessel end is reached THROUGH the point (a hand-set point at a bend or branch): carry on from the point itself to the widest
+    // vessel end that lies on its side (nearer to it than to the other end along the vessel), so the vessel is still traced further
+    var dt=dij(thru);ports.forEach(function(p){if(p.k===thru||dt.pv[p.k]<0||!(dt.d[p.k]<dj.d[p.k]))return;if(!pick||p.r>pick.r)pick=p});return pick?pick.k:thru}
   var PA=beyond(B,A),PB=beyond(A,B),pth;
   // parent vessel set by hand: the line runs through every point the user set, in order, then on beyond the first and last points
   var way=(ORD&&ORD.length>=2?ORD.map(function(p){return [p[0]*sx,p[1]*sy,p[2]*sz]}).map(snap):[]).filter(function(k){return k>=0});
@@ -6325,7 +6328,7 @@ function a3Run(fresh){var v=A3.v,prev=!fresh&&A3.res&&A3.res.c?A3.res.c.p:null;A
     function(){var n=A3.S?A3.S.n*v.sx*v.sy*v.sz/1000:0;a3Say(A3.name+": "+v.nx+" × "+v.ny+" × "+v.nz+" voxels of "+a3Fmt(v.sx,2)+" mm. Vessels "+a3Fmt(n,1)+" cm³."+(A3.res&&A3.res.ok?"":" Tap the aneurysm on the 3D model to select it."));a3ToolRender();a3Draw();if(fresh&&A3.pend)a3PlanTry()})}
 // New aneurysm: forget the hand-set parent vessel, neck and corrected values.
 function a3Reset(){A3.ends=[];A3.br=[];A3.pvBr=false;A3.pvSeq=[];A3.neck=[];A3.ovr={};A3.port=0;A3.outl=null}
-function a3Use(c,focus){A3.ext=null;A3.dev=null;A3.webKey=null;A3.res=a3Analyze(A3.v,A3.S,c,{sel:A3.outl,port:A3.port,ends:A3.ends.length>=2?A3.ends:null,br:A3.ends.length>=2&&A3.br&&A3.br.length?A3.br:null,neck:A3.neck.length>=3?A3.neck:null});a3Clear();
+function a3Use(c,focus){A3.ext=null;A3.extHalf=0;A3.dev=null;A3.webKey=null;A3.res=a3Analyze(A3.v,A3.S,c,{sel:A3.outl,port:A3.port,ends:A3.ends.length>=2?A3.ends:null,br:A3.ends.length>=2&&A3.br&&A3.br.length?A3.br:null,neck:A3.neck.length>=3?A3.neck:null});a3Clear();
   if(A3.res.order&&A3.ends.length>=2){var used={};A3.ends=A3.res.order.map(function(o){var b=-1,bd=1e9;A3.ends.forEach(function(p,i){if(used[i])return;var d=Math.pow(p[0]-o[0],2)+Math.pow(p[1]-o[1],2)+Math.pow(p[2]-o[2],2);if(d<bd){bd=d;b=i}});if(b<0)return o;used[b]=1;return A3.ends[b]})}
   if(A3.res.ok){var SM=a3MaskMesh(A3.v,A3.res.crop,A3.res.sac);for(var i=0;i<SM.p.length;i++)SM.p[i]+=SM.n[i]*0.25;a3Obj("sac",SM,[0.98,0.66,0.30,1]);A3.cam.t=A3.res.geo.sc.slice();if(focus){A3.cam.off=[0,0];A3.cam.t=A3.res.geo.sc.slice();A3.cam.dist=Math.max(35,A3.res.m.maxD*6)}}
   a3CandRender();a3MeasRender();a3TxRender();a3Pins();a3ToolRender();if(A3.iso)a3IsoBuild();a3Draw()}
@@ -6452,7 +6455,7 @@ function a3OutlineApply(L){a3Hist();var v=A3.v,pr=a3Proj(),poly=L.slice(),sel=fu
 // Apply every cut to the current mask (after windowing or undo)
 function a3CutSet(){var S=A3.S;if(!S)return;if(!A3.cutBits)A3.cutBits=a3Bits(A3.v.d.length);A3.cutBits.fill(0);A3.cuts.forEach(function(g){for(var i=0;i<g.length;i++)a3Set(A3.cutBits,g[i])});
   var n=0;for(var i=0;i<S.idx.length;i++){var p=S.idx[i];if(a3Has(A3.cutBits,p))S.bits[p>>>5]&=~(1<<(p&31));else{S.bits[p>>>5]|=1<<(p&31);n++}}S.n=n}
-function a3Remesh(){var M=a3TreeMesh(A3.v,A3.S);a3Obj("tree",M,[0.74,0.33,0.30,1]);A3.ext=null;if(A3.res&&A3.res.c){var c=a3Pick(A3.v,A3.S,A3.res.c.p);if(c)a3Use(c,false);else{A3.res=null;a3Clear();a3MeasRender();a3TxRender();a3Draw()}}else a3Draw()}
+function a3Remesh(){var M=a3TreeMesh(A3.v,A3.S);a3Obj("tree",M,[0.74,0.33,0.30,1]);A3.ext=null;A3.extHalf=0;if(A3.res&&A3.res.c){var c=a3Pick(A3.v,A3.S,A3.res.c.p);if(c)a3Use(c,false);else{A3.res=null;a3Clear();a3MeasRender();a3TxRender();a3Draw()}}else a3Draw()}
 // Remove small vessels around the selected aneurysm (toggle): vessels thinner than about 60% of the parent vessel are hidden.
 function a3IsoBuild(){var R=A3.res;a3Drop("iso");A3.isoC=null;if(!A3.iso||!R||!R.ok){a3Draw();return}var rp=Math.min(R.m.dA,R.m.dB)/2,I=a3Isolate(A3.v,A3.S,R,Math.max(0.45,0.6*rp));
   A3.isoC=I;a3Obj("iso",a3MaskMesh(A3.v,I.crop,I.mask),[0.74,0.33,0.30,1]);a3Draw()}
@@ -6694,11 +6697,11 @@ function a3TxRender(){var box=a3$("a3Tx"),R=A3.res;box.innerHTML="";a3Drop("dev"
     box.appendChild(el("p","dnote","Green when the device is 0.5 to 1.5 mm wider than the average width and 0.5 to 1.5 mm lower than the height (the about +1 / −1 mm rule of the IFU). Deployed size: the height it gains is taken as the width it loses, as on the WEB page. Schematic."))}
   else if((A3.tx==="sac"||A3.tx==="fd")&&R.noParent){box.appendChild(el("h3","wbsec",A3.tx==="fd"?"Flow diverter":"Stent-assisted coiling"));box.appendChild(el("p","fitmsg","Set the parent vessel by hand first (Parent vessel tool: tap the vessel before and after the aneurysm)."));if(A3.tx==="sac"){box.appendChild(el("h3","wbsec","Coils"));coilsUI()}}
   else if(A3.tx==="sac"||A3.tx==="fd"){var fd=A3.tx==="fd";box.appendChild(el("h3","wbsec",fd?"Flow diverter":"Stent-assisted coiling"));
-    if(!A3.ext){box.appendChild(el("p","dnote","Following the parent vessel …"));setTimeout(function(){if(A3.ext||!A3.res||!A3.res.ok)return;try{A3.ext=a3Extend(A3.v,A3.S,A3.res,0,!!(A3.devBr&&A3.res.orderB))||null}catch(e){A3.ext=null}
+    if(!A3.ext){box.appendChild(el("p","dnote","Following the parent vessel …"));setTimeout(function(){if(A3.ext||!A3.res||!A3.res.ok)return;try{A3.ext=a3Extend(A3.v,A3.S,A3.res,A3.extHalf||0,!!(A3.devBr&&A3.res.orderB))||null}catch(e){A3.ext=null;A3.extHalf=0}
       if(!A3.ext){var g0=A3.res.geo,m0=A3.res.m;A3.ext=A3.res.manualParent&&g0.cl&&g0.cl.length>2&&!(A3.devBr&&A3.res.orderB)?{cl:g0.cl,s:g0.s,r:g0.r,s0:m0.s0,s1:m0.s1,L:m0.L,box:true}:{none:true}}if(A3.tx==="sac"||A3.tx==="fd")a3TxRender()},30);a3Draw();return}
     // two outflow branches set by hand: choose which one the distal end of the device goes into
     if(R.orderB){var ob=el("div","a3ob");ob.appendChild(el("span","a3obl","Distal end in"));[["Outflow 1",0,"a3o1"],["Outflow 2",1,"a3o2"]].forEach(function(x){var b=el("button","v3b "+x[2]+((A3.devBr?1:0)===x[1]?" on":""));b.type="button";b.setAttribute("aria-pressed",(A3.devBr?1:0)===x[1]?"true":"false");b.innerHTML='<i class="a3dot"></i>'+x[0];
-      b.onclick=function(){if((A3.devBr?1:0)===x[1])return;a3Hist();A3.devBr=x[1];A3.ext=null;A3.dev=null;a3TxRender()};ob.appendChild(b)});box.appendChild(ob)}
+      b.onclick=function(){if((A3.devBr?1:0)===x[1])return;a3Hist();A3.devBr=x[1];A3.ext=null;A3.extHalf=0;A3.dev=null;a3TxRender()};ob.appendChild(b)});box.appendChild(ob)}
     if(A3.ext.none){box.appendChild(el("p","fitmsg","The parent vessel could not be followed beyond the aneurysm. Set the parent vessel by hand (inflow and outflow further away), then try again."))}
     else a3DevUI(box,fd,m);
     if(!fd){box.appendChild(el("h3","wbsec","Coils"));coilsUI()}}
@@ -6772,7 +6775,12 @@ function a3DevInfo(fd){var box=a3$("a3DevInfo");if(!box)return;box.innerHTML="";
   if(AL[2]>0.5)box.appendChild(el("p","fitmsg","Poor wall apposition over about "+a3Fmt(AL[2])+" mm (red): the vessel is wider than this device can open."));
   if(!t.full)box.appendChild(el("p","dnote","The vessel followed here ends before the device does; part of the device lies beyond the analysed vessel."))}
 // Device along the extended centre line: struts on the vessel wall (device radius = the smaller of vessel and device); red rings where the vessel is wider.
-function a3DevDraw(fd){a3Pins();var E=A3.ext,dv=A3.dev,t=a3DevLay(fd),idx=t.idx,n=idx.length,cap=t.cap;a3Drop("dev");a3Drop("devg");["devA0","devA1","devA2"].forEach(a3Drop);if(n<2){a3Draw();return}
+function a3DevDraw(fd){a3Pins();var E=A3.ext,dv=A3.dev,t=a3DevLay(fd),idx=t.idx,n=idx.length,cap=t.cap;
+  // The whole device must lie in the vessel: if the traced vessel ends before the device does (few hand-set points, a long device),
+  // trace the vessel further automatically (larger box, up to 64 mm from the aneurysm) and lay the device again.
+  if(!t.full&&(A3.extHalf||32)<64&&!A3.extGrow){A3.extGrow=true;var off=dv.sD-E.s0,h0=A3.extHalf||32;setTimeout(function(){A3.extGrow=false;if(A3.ext!==E||!A3.res||!A3.res.ok)return;
+    for(var h=h0+16;h<=64;h+=16){var e2=null;try{e2=a3Extend(A3.v,A3.S,A3.res,h,!!(A3.devBr&&A3.res.orderB))}catch(er){e2=null}if(e2&&e2.L>E.L+2){A3.extHalf=h;A3.ext=e2;dv.sD=Math.max(0,Math.min(e2.L,e2.s0+off));
+      var t2=a3DevLay(fd);if(t2.full||h>=64){a3TxRender();return}E=e2}}A3.extHalf=64;a3TxRender()},20)}a3Drop("dev");a3Drop("devg");["devA0","devA1","devA2"].forEach(a3Drop);if(n<2){a3Draw();return}
   var inNeck=function(s){return s>=E.s0&&s<=E.s1},P=idx.map(function(i){return E.cl[i]}),ndD=a3NeckD(E),Rr=idx.map(function(i){var dn=inNeck(E.s[i])?ndD(E.s[i]):null;return (dn!=null?Math.min(cap,dn)/2:Math.min(E.r[i],cap/2))*0.97}),S0=idx.map(function(i){return E.s[i]}),fr=[],prevN=null,i,w,list=[],j;
   for(i=0;i<n;i++){var p0=P[Math.max(0,i-1)],p1=P[Math.min(n-1,i+1)],tt=[p1[0]-p0[0],p1[1]-p0[1],p1[2]-p0[2]],l=Math.sqrt(tt[0]*tt[0]+tt[1]*tt[1]+tt[2]*tt[2])||1;tt=[tt[0]/l,tt[1]/l,tt[2]/l];
     var nn=prevN||(Math.abs(tt[0])<0.9?[1,0,0]:[0,1,0]),dt=nn[0]*tt[0]+nn[1]*tt[1]+nn[2]*tt[2];nn=[nn[0]-dt*tt[0],nn[1]-dt*tt[1],nn[2]-dt*tt[2]];var ln=Math.sqrt(nn[0]*nn[0]+nn[1]*nn[1]+nn[2]*nn[2])||1;nn=[nn[0]/ln,nn[1]/ln,nn[2]/ln];prevN=nn;
@@ -6850,7 +6858,7 @@ function a3PlanTry(){var o=A3.pend;if(!o||!A3.v)return;if(a3Fp(A3.v)!==o.fp){a3$
     A3.step=A3.res.ok?(o.step||1):1;A3.seen=o.seen||{1:true,2:true,3:true};A3.mode=a3StepMode();A3.tx=o.tx||"none";A3.dev=o.dev||null;A3.webKey=o.webKey||null;a3TxRender();a3Pins();a3ToolRender()}]],
     function(){a3$("a3SaveMsg").textContent="Saved plan set again"+(o.outl?" (the outline was not kept: the aneurysm was found from its saved centre)":"")+".";a3Draw()})}
 function a3ClearAll(){if(A3.busy)return;a3Clear();a3Drop("tree");a3Drop("iso");A3.v=null;A3.S=null;A3.res=null;A3.cands=[];A3.cuts=[];A3.cutBits=null;A3.iso=false;A3.isoC=null;A3.coarse=null;A3.hist=[];A3.pend=null;a3UndoMark();
-  a3Reset();A3.cal=[];A3.calTmp=[];A3.step=1;A3.tx="none";A3.mode="an";A3.dev=null;A3.ext=null;A3.webKey=null;a3IsoLab();
+  a3Reset();A3.cal=[];A3.calTmp=[];A3.step=1;A3.tx="none";A3.mode="an";A3.dev=null;A3.ext=null;A3.extHalf=0;A3.webKey=null;a3IsoLab();
   [].forEach.call(document.querySelectorAll("#a3Page .a3need"),function(x){x.hidden=true});a3$("a3Empty").hidden=false;a3$("a3Meas").innerHTML="";a3$("a3Tx").innerHTML="";var lb=a3$("a3Lab");if(lb)lb.innerHTML="";a3Say("");a3$("a3SaveMsg").textContent="";a3Draw()}
 // The 3D view as a picture for the PDF, with the value labels written on it
 function a3Shot(){var cv=a3$("a3Cv");if(!A3.gl||!cv.width)return null;a3Draw();var w=cv.width,h=cv.height,k=Math.min(1,1100/Math.max(w,h)),c2=document.createElement("canvas");c2.width=Math.round(w*k);c2.height=Math.round(h*k);var g=c2.getContext("2d");if(!g)return null;
