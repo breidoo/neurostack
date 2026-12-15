@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="e93cc9756f3b">
+<meta name="ns-version" content="b5a93093d4b5">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -6668,7 +6668,7 @@ function a3CoilMeshes(coils){var R=A3.res,g=R.geo,rnd=a3Rand(11),sc=g.sc,out=[],
       var lp=best.loop,st=pts.length?pts[pts.length-1]:lp[0],first=lp[0];if(pts.length){for(var k=1;k<4;k++){var f=k/4;pts.push([st[0]+(first[0]-st[0])*f,st[1]+(first[1]-st[1])*f,st[2]+(first[2]-st[2])*f])}}
       for(j=0;j<lp.length;j++){if(j)used+=Math.sqrt(Math.pow(lp[j][0]-lp[j-1][0],2)+Math.pow(lp[j][1]-lp[j-1][1],2)+Math.pow(lp[j][2]-lp[j-1][2],2));pts.push(lp[j]);if(used>=L)break}
       pos=lp[(lp.length*0.5)|0]}
-    if(pts.length>1)out.push({M:a3Tube(a3SmoothPts(pts,2),wire,7),c:ci})});
+    if(pts.length>1){var sp=a3SmoothPts(pts,2);out.push({M:a3Tube(sp,wire,7),c:ci,path:sp,wire:wire})}});
   return out}
 function a3SmoothPts(P,it){for(var t=0;t<it;t++){var Q=[P[0]];for(var i=1;i<P.length-1;i++)Q.push([(P[i-1][0]+2*P[i][0]+P[i+1][0])/4,(P[i-1][1]+2*P[i][1]+P[i+1][1])/4,(P[i-1][2]+2*P[i][2]+P[i+1][2])/4]);Q.push(P[P.length-1]);P=Q}return P}
 // Dotted line between two points (mm): short rods with gaps.
@@ -6725,7 +6725,7 @@ function a3Land(){var R=A3.res,m=R.m,g=R.geo,a=m.s0-A3.land,b=m.s1+A3.land,L=g.s
 // treatments that put a device in the parent vessel; flow diverter alone or with coils in the sac
 function a3TxDev(){return A3.tx==="sac"||A3.tx==="fd"||A3.tx==="fdc"}
 function a3TxFd(){return A3.tx==="fd"||A3.tx==="fdc"}
-function a3TxRender(){var box=a3$("a3Tx"),R=A3.res;box.innerHTML="";a3Drop("dev");a3Drop("devs");a3Drop("devg");["devA0","devA1","devA2"].forEach(a3Drop);Object.keys(A3.objs).forEach(function(k){if(/^coil/.test(k))a3Drop(k)});
+function a3TxRender(){var box=a3$("a3Tx"),R=A3.res;box.innerHTML="";a3Drop("dev");a3Drop("devs");a3Drop("devg");["devA0","devA1","devA2"].forEach(a3Drop);Object.keys(A3.objs).forEach(function(k){if(/^coil/.test(k))a3Drop(k)});A3.coilPaths=null;
   [].forEach.call(document.querySelectorAll("#a3TxTabs .v3b"),function(b){var on=b.getAttribute("data-tx")===A3.tx;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false")});
   a3$("a3TxTabs").hidden=!(R&&R.ok);if(!R||!R.ok){a3Draw();return}var m=a3M();
   var inp=function(lab,id,val,unit,on){var r=el("label","a3in");r.appendChild(el("span",null,lab));var i=el("input","fin");i.id=id;i.type="text";i.inputMode="decimal";i.value=val;i.setAttribute("autocomplete","off");i.onchange=function(){var x=parseFloat(String(i.value).replace(",","."));if(isFinite(x)&&x>0){on(x);a3TxRender()}else i.value=val};r.appendChild(i);if(unit)r.appendChild(el("span","dnote",unit));return r};
@@ -6736,7 +6736,7 @@ function a3TxRender(){var box=a3$("a3Tx"),R=A3.res;box.innerHTML="";a3Drop("dev"
       var tb=el("table","a3tab"),hd=el("tr");["","Coil","Loop","Length","Wire"].forEach(function(h){hd.appendChild(el("th",null,h))});tb.appendChild(hd);
       pl.list.forEach(function(c,i){var tr=el("tr"),sw=el("td");var dot=el("i","a3dot");dot.style.background=CPCOL[i%CPCOL.length];sw.appendChild(dot);tr.appendChild(sw);[c.role,a3Fmt(c.d)+" mm",c.l+" cm",c.p.toFixed(c.p===0.0135?4:3)+"″"].forEach(function(x){tr.appendChild(el("td",null,x))});tb.appendChild(tr)});
       box.appendChild(tb);box.appendChild(a3Row("Packing density",a3Fmt(pl.dens)+"%","a3big"));
-      var meshes=a3CoilMeshes(pl.list),G=[];meshes.forEach(function(x){(G[x.c%CPCOL.length]=G[x.c%CPCOL.length]||[]).push(x.M)});
+      var meshes=a3CoilMeshes(pl.list),G=[];A3.coilPaths=meshes.map(function(x){return {p:x.path,w:x.wire}});meshes.forEach(function(x){(G[x.c%CPCOL.length]=G[x.c%CPCOL.length]||[]).push(x.M)});
       G.forEach(function(list,ci){if(!list)return;var rgb=cpRgb(ci).map(function(x){return x/255});a3Obj("coil"+ci,a3Join(list),rgb.concat([1]))});
       box.appendChild(el("p","dnote","Generic coils, sequence as on the Coils page but with the sac volume from the 3D model. The coil mass in the model is schematic."))};
   if(A3.tx==="coil"){box.appendChild(el("h3","wbsec","Coiling"));coilsUI()}
@@ -7036,7 +7036,7 @@ function a3DsaProj(D,fast){var cv=a3$("a3Cv"),W=cv.clientWidth||600,H=cv.clientH
   var splat=function(M,x,y,v){var x0=Math.floor(x),y0=Math.floor(y),ax=x-x0,ay=y-y0,j=x0+w*y0;M[j]+=v*(1-ax)*(1-ay);M[j+1]+=v*ax*(1-ay);M[j+w]+=v*(1-ax)*ay;M[j+w+1]+=v*ax*ay};
   // metal of the devices (coils, stent, flow diverter, WEB): surface area of their 3D models per pixel, a stand-in for how much
   // wire lies along each ray; drawn dense in the native view and only as a thin subtraction margin in the subtracted view
-  var Dc=new Float32Array(w*h),Ds=new Float32Array(w*h),nc=0,ns=0;if(D.treatedOn!==false)Object.keys(A3.objs).forEach(function(key){if(!/^(coil|dev$|devA)/.test(key))return;var ob=A3.objs[key];if(!ob||!ob.P)return;var Pp=ob.P,I=ob.I,st=fast&&I.length>600000?2:1,isC=/^coil/.test(key),Dm=isC?Dc:Ds;
+  var Dc=new Float32Array(w*h),Ds=new Float32Array(w*h),nc=0,ns=0;if(D.treatedOn!==false)Object.keys(A3.objs).forEach(function(key){if(!/^(dev$|devA)/.test(key))return;var ob=A3.objs[key];if(!ob||!ob.P)return;var Pp=ob.P,I=ob.I,st=fast&&I.length>600000?2:1,isC=/^coil/.test(key),Dm=isC?Dc:Ds;
     for(var f=0;f<I.length;f+=3*st){var a1=I[f]*3,b1=I[f+1]*3,c1=I[f+2]*3,ux=Pp[b1]-Pp[a1],uy=Pp[b1+1]-Pp[a1+1],uz=Pp[b1+2]-Pp[a1+2],vx=Pp[c1]-Pp[a1],vy=Pp[c1+1]-Pp[a1+1],vz=Pp[c1+2]-Pp[a1+2],
       ar=0.5*Math.sqrt(Math.pow(uy*vz-uz*vy,2)+Math.pow(uz*vx-ux*vz,2)+Math.pow(ux*vy-uy*vx,2));if(pj((Pp[a1]+Pp[b1]+Pp[c1])/3,(Pp[a1+1]+Pp[b1+1]+Pp[c1+1])/3,(Pp[a1+2]+Pp[b1+2]+Pp[c1+2])/3,xy)){splat(Dm,xy[0],xy[1],ar*st);if(isC)nc++;else ns++}}});
   // coils: the dense mass is nearly black in the native view; stent / flow diverter / WEB wires: clearly grey
@@ -7066,6 +7066,7 @@ function a3DsaRender(fast){var D=A3.dsa,cvs=a3$("a3DsaCv");if(!D||!cvs)return;D.
     g+=D.noise[i];var b=Math.max(0,Math.min(255,Math.round(g*255)));px[i*4]=px[i*4+1]=px[i*4+2]=b;px[i*4+3]=255}
   ctx.putImageData(im,0,0);var dpr=Math.min(window.devicePixelRatio||1,2),W=Math.round(cvs.clientWidth*dpr),H=Math.round(cvs.clientHeight*dpr);if(cvs.width!==W||cvs.height!==H){cvs.width=W;cvs.height=H}
   var c2=cvs.getContext("2d");c2.imageSmoothingEnabled=true;c2.imageSmoothingQuality="high";c2.drawImage(D.tmp,0,0,W,H);
+  if(D.treated&&A3.coilPaths&&A3.coilPaths.length)a3DsaCoils(c2,W,H,nat);
   var lab=a3$("a3DsaT");if(lab)lab.textContent=D.t.toFixed(1)+" s";var sl=a3$("a3DsaSl");if(sl&&!D.drag){sl.max=D.dur.toFixed(1);sl.value=D.t.toFixed(1)}}
 // length of the run: until the contrast left in the vessels and the sac falls below 3 % of its peak (then a short pause)
 function a3DsaDur(){var D=A3.dsa;if(!D)return 6;var tmax=D.T+A3DSA_INJ+12,bv=0,bs=0,end=0,vals=[];for(var t=0;t<=tmax;t+=0.25){var c=a3DsaConc(D,t,D.treated),sv=0,ss=0;for(var i=0;i<D.n;i++){var q=D.occ[i]*c[i];if(D.sac[i]>0.5)ss+=q;else sv+=q}vals.push([t,sv,ss]);if(sv>bv)bv=sv;if(ss>bs)bs=ss}
@@ -7093,6 +7094,18 @@ function a3DsaUI(){var D=A3.dsa,tb=a3$("a3DsaTx"),bar=a3$("a3DsaBar");if(!D||!tb
   var sp=document.createElement("div");sp.className="a3dsasp";sp.setAttribute("role","group");sp.setAttribute("aria-label","Playback speed");
   [2,1,0.5,0.25].forEach(function(s){var b=document.createElement("button");b.type="button";b.className=D.speed===s?"on":"";b.textContent=s+"×";b.setAttribute("aria-pressed",D.speed===s?"true":"false");b.setAttribute("aria-label","Speed "+s+" times");b.onclick=function(){D.speed=s;a3DsaUI()};sp.appendChild(b)});
   bar.appendChild(pl);bar.appendChild(sl);bar.appendChild(tl);bar.appendChild(sp)}
+
+// coils in the virtual DSA: each coil is drawn as its own wire along the 3D path of the coil model, at screen resolution, with the
+// wire's real thickness. Native: dark, semi-opaque strokes that add up where loops cross (a dense tangle of metal). Subtracted: the
+// metal is in the mask, so only a faint edge where it does not subtract perfectly.
+function a3DsaCoils(c2,W,H,nat){var B=a3Basis(),t=Math.tan(A3FOV/2),asp=W/H,ppm=(H/2)/(t*Math.max(A3.cam.dist,1));
+  var pj=function(p){var dx=p[0]-B.e[0],dy=p[1]-B.e[1],dz=p[2]-B.e[2],d=dx*B.f[0]+dy*B.f[1]+dz*B.f[2];if(d<=0.5)return null;return [((dx*B.r[0]+dy*B.r[1]+dz*B.r[2])/(d*t*asp)+1)/2*W,(1-(dx*B.u[0]+dy*B.u[1]+dz*B.u[2])/(d*t))/2*H]};
+  c2.save();c2.lineCap="round";c2.lineJoin="round";
+  var pass=function(dx,dy,col,wmul){A3.coilPaths.forEach(function(cp){var P=cp.p,lw=Math.max(nat?1.1:0.8,2*cp.w*ppm*wmul);c2.lineWidth=lw;c2.strokeStyle=col;c2.beginPath();var on=false;
+      for(var i=0;i<P.length;i++){var q=pj(P[i]);if(!q){on=false;continue}if(!on){c2.moveTo(q[0]+dx,q[1]+dy);on=true}else c2.lineTo(q[0]+dx,q[1]+dy)}c2.stroke()})};
+  if(nat){pass(0,0,"rgba(12,12,14,0.3)",1);pass(0,0,"rgba(0,0,0,0.18)",0.45)}
+  else{var o=Math.max(0.7,ppm*0.08);pass(-o,-o,"rgba(0,0,0,0.07)",0.8);pass(o,o,"rgba(255,255,255,0.08)",0.8)}
+  c2.restore()}
 // ---- A3 end ----
 // ---- Home screen (phones): tiles for every tool, plus "Continue" for unfinished work ----
 function hmPhone(){try{return window.matchMedia("(max-width:860px)").matches}catch(e){return false}}
