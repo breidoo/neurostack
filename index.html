@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="a611076d5171">
+<meta name="ns-version" content="e93cc9756f3b">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -705,6 +705,9 @@ button.varit.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--acc
 .a3dsasp button.on{background:#7fb2ea;color:#0d1117}
 @media (max-width:700px){.a3dsabar{width:calc(100% - 20px);flex-wrap:wrap;bottom:62px;gap:8px}.a3dsabar input{flex:1 1 120px}.a3dsasp{flex:1 1 100%}.a3dsasp button{flex:1}}
 @media (max-width:700px){.a3dsatx{right:60px}.a3vbtn{padding:0 10px;font-size:12.5px}}
+.a3dsanat{position:absolute;left:10px;bottom:56px;z-index:3;min-height:36px}
+.a3dsanat[hidden]{display:none}
+@media (max-width:700px){.a3dsanat{bottom:auto;top:58px}}
 /*A3CSS_END*/
 </style>
 </head>
@@ -913,7 +916,7 @@ button.varit.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--acc
           <button class="a3rb" data-m="meas" type="button" aria-pressed="false"><svg class="a3ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16.5L16.5 3 21 7.5 7.5 21z"/><path d="M7 12.5l1.8 1.8M10 9.5l1.8 1.8M13 6.5l1.8 1.8"/></g></svg><span>Measure</span></button><button id="a3Iso" class="a3rb" type="button" aria-pressed="false"><svg class="a3ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c3-4 5-9 8-16M12 4c1 5 4 11 8 16"/><path d="M7 13l-3-1M17 13l3-1" stroke-dasharray="1.5 2"/></g></svg><span>Remove small vessels</span></button><button class="a3rb" data-m="cut" type="button" aria-pressed="false"><svg class="a3ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5L20 18M8.5 16.5L20 6"/></g></svg><span>Cut by hand</span></button>
         </div>
         <div id="a3Empty" class="a3empty"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M4 19h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Drop a scan or a DICOM folder here, or use Open files</span></div><div id="a3Lab" class="a3labs" aria-hidden="true"></div><button id="a3Undo" type="button" class="a3undo" aria-label="Undo the last step" disabled><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Undo</span></button><div class="attop"><button id="a3MeasB" type="button" class="a3measb" aria-pressed="true" hidden>Hide measurements</button></div>
-        <canvas id="a3Cv" tabindex="0" aria-label="3D model of the vessels; drag to rotate, tap to use the chosen tool"></canvas><canvas id="a3Lasso" class="a3lasso" aria-hidden="true"></canvas><canvas id="a3DsaCv" class="a3dsacv" role="img" aria-label="Virtual DSA run" hidden></canvas><div id="a3DsaTx" class="a3dsatx" role="group" aria-label="Run shown" hidden></div><div id="a3DsaBar" class="a3dsabar" role="group" aria-label="Playback" hidden></div>
+        <canvas id="a3Cv" tabindex="0" aria-label="3D model of the vessels; drag to rotate, tap to use the chosen tool"></canvas><canvas id="a3Lasso" class="a3lasso" aria-hidden="true"></canvas><canvas id="a3DsaCv" class="a3dsacv" role="img" aria-label="Virtual DSA run" hidden></canvas><div id="a3DsaTx" class="a3dsatx" role="group" aria-label="Run shown" hidden></div><div id="a3DsaBar" class="a3dsabar" role="group" aria-label="Playback" hidden></div><button id="a3DsaNat" type="button" class="a3vbtn a3dsanat" aria-pressed="false" aria-label="Native (unsubtracted) view" hidden>Native</button>
         <div class="atvb"><div id="a3Views" class="atvbar" role="group" aria-label="View"><button type="button" data-v="lat" aria-label="Lateral view" aria-pressed="false">LL</button><button type="button" data-v="ap" class="on" aria-label="AP view" aria-pressed="true">AP</button><button type="button" data-v="top" aria-label="Axial view (from above)" aria-pressed="false">AX</button></div></div>
         <div class="atzm"><button id="a3Zin" type="button" aria-label="Zoom in">+</button><button id="a3Zout" type="button" aria-label="Zoom out">−</button><button id="a3Pan" type="button" class="atmode" aria-pressed="false" aria-label="Switch to move mode"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><g class="mpan" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></g><g class="mrot" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v4.5h-4.5"/></g></svg><span class="sr">Move</span></button></div>
       </div>
@@ -6392,7 +6395,7 @@ function a3GlInit(){if(A3.gl)return A3.gl;var cv=a3$("a3Cv"),gl=null;try{gl=cv.g
   a3Bind();return A3.gl}
 function a3Obj(key,M,col){var G=A3.gl;if(!G)return;a3Drop(key);var gl=G.gl;if(!M||!M.i.length)return;
   var idx=M.i;if(!G.big){if(M.p.length/3>65535){var keep=[];for(var i=0;i<idx.length;i+=3)if(idx[i]<65535&&idx[i+1]<65535&&idx[i+2]<65535)keep.push(idx[i],idx[i+1],idx[i+2]);idx=new Uint16Array(keep)}else idx=new Uint16Array(idx)}
-  var o={col:col,n:idx.length,t:idx instanceof Uint16Array?gl.UNSIGNED_SHORT:gl.UNSIGNED_INT,bp:gl.createBuffer(),bn:gl.createBuffer(),bi:gl.createBuffer()};
+  var o={P:/^(coil|dev)/.test(key)?M.p:null,I:/^(coil|dev)/.test(key)?M.i:null,col:col,n:idx.length,t:idx instanceof Uint16Array?gl.UNSIGNED_SHORT:gl.UNSIGNED_INT,bp:gl.createBuffer(),bn:gl.createBuffer(),bi:gl.createBuffer()};
   gl.bindBuffer(gl.ARRAY_BUFFER,o.bp);gl.bufferData(gl.ARRAY_BUFFER,M.p,gl.STATIC_DRAW);gl.bindBuffer(gl.ARRAY_BUFFER,o.bn);gl.bufferData(gl.ARRAY_BUFFER,M.n,gl.STATIC_DRAW);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,o.bi);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,idx,gl.STATIC_DRAW);A3.objs[key]=o;
   if(key==="tree"){var lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];for(var j=0;j<M.p.length;j+=3)for(var k=0;k<3;k++){if(M.p[j+k]<lo[k])lo[k]=M.p[j+k];if(M.p[j+k]>hi[k])hi[k]=M.p[j+k]}A3.box=[lo,hi]}}
@@ -6412,7 +6415,7 @@ function a3Basis(){var E=a3Eye(),f=[-E.d[0],-E.d[1],-E.d[2]],up=[0,0,1],r=[f[1]*
 function a3View(){var B=a3Basis(),e=B.e,o=new Float32Array(16);o[0]=B.r[0];o[4]=B.r[1];o[8]=B.r[2];o[1]=B.u[0];o[5]=B.u[1];o[9]=B.u[2];o[2]=-B.f[0];o[6]=-B.f[1];o[10]=-B.f[2];
   o[12]=-(B.r[0]*e[0]+B.r[1]*e[1]+B.r[2]*e[2]);o[13]=-(B.u[0]*e[0]+B.u[1]*e[1]+B.u[2]*e[2]);o[14]=B.f[0]*e[0]+B.f[1]*e[1]+B.f[2]*e[2];o[15]=1;return o}
 var A3FOV=0.6;
-function a3Draw(){var G=A3.gl;if(!G||a3$("a3Page").hidden)return;if(A3.step===4&&A3.dsa&&!A3.busy&&!(A3.dsaHold&&A3.dsaHold.on)){a3DsaRender()}var gl=G.gl,cv=a3$("a3Cv"),dpr=Math.min(window.devicePixelRatio||1,2),w=Math.max(1,Math.round(cv.clientWidth*dpr)),h=Math.max(1,Math.round(cv.clientHeight*dpr));
+function a3Draw(){var G=A3.gl;if(!G||a3$("a3Page").hidden)return;if(A3.step===4&&A3.dsa&&!A3.busy){if(A3.dsaHold&&A3.dsaHold.on){if(!A3.dsaQ){A3.dsaQ=requestAnimationFrame(function(){A3.dsaQ=0;a3DsaRender(true)})}}else a3DsaRender()}var gl=G.gl,cv=a3$("a3Cv"),dpr=Math.min(window.devicePixelRatio||1,2),w=Math.max(1,Math.round(cv.clientWidth*dpr)),h=Math.max(1,Math.round(cv.clientHeight*dpr));
   if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}gl.viewport(0,0,w,h);gl.clearColor(0.05,0.07,0.09,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
   var V=a3View(),P=a3Persp(A3FOV,w/h,Math.max(0.5,A3.cam.dist*0.01),A3.cam.dist*6),MVP=a3Mul(P,V);gl.uniformMatrix4fv(G.uM,false,MVP);gl.uniformMatrix4fv(G.uV,false,V);
   // devices are shown in step 3 (treatment) only
@@ -6478,10 +6481,9 @@ function a3Bind(){var cv=a3$("a3Cv"),pts={},start=null,moved=0,pinch=null,lasso=
     if(start&&moved<8&&Date.now()-start.t<500&&e.type==="pointerup")a3Tap(e);start=null};
   cv.addEventListener("pointermove",function(e){if(pts[e.pointerId]||A3.mode!=="pv"||e.pointerType==="touch")return;var h=a3PvNear(e.clientX,e.clientY,16),k=h?h.l+h.i:"";cv.style.cursor=h||(!A3.pvDirty&&a3ClNear(e.clientX,e.clientY,12))?"grab":"";if(k!==(A3.pvHov||"")){A3.pvHov=k;a3PvX()}});
   cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
-  // step 4: while the view is being turned or moved the shaded 3D model is shown (a projection alone gives no depth, so turning it
-  // looks reversed); on release the run is drawn again in the new projection
-  var dsaUp=function(){if(!A3.dsaHold)return;var on=A3.dsaHold.on;A3.dsaHold=null;if(on){a3$("a3DsaCv").style.visibility="";a3DsaRender()}};cv.addEventListener("pointerup",dsaUp);cv.addEventListener("pointercancel",dsaUp);
-  cv.addEventListener("pointermove",function(e){var h=A3.dsaHold;if(!h||h.on||!e.buttons)return;if(Math.abs(e.clientX-h.x)+Math.abs(e.clientY-h.y)>3){h.on=true;a3$("a3DsaCv").style.visibility="hidden"}});
+  // step 4: while the view is being turned or moved the run is drawn quickly at a lower resolution, and in full on release
+  var dsaUp=function(){if(!A3.dsaHold)return;var on=A3.dsaHold.on;A3.dsaHold=null;if(on)a3DsaRender()};cv.addEventListener("pointerup",dsaUp);cv.addEventListener("pointercancel",dsaUp);
+  cv.addEventListener("pointermove",function(e){var h=A3.dsaHold;if(!h||h.on||!e.buttons)return;if(Math.abs(e.clientX-h.x)+Math.abs(e.clientY-h.y)>3)h.on=true});
   cv.addEventListener("wheel",function(e){e.preventDefault();a3Zoom(Math.exp(e.deltaY*0.0012))},{passive:false})}
 function a3LassoDraw(L){var c=a3$("a3Lasso"),r=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1,g=null;c.width=Math.round(r.width*dpr);c.height=Math.round(r.height*dpr);try{g=c.getContext("2d")}catch(e){g=null}if(!g)return;g.clearRect(0,0,c.width,c.height);if(!L)return;
   g.scale(dpr,dpr);g.beginPath();L.forEach(function(p,i){var x=p[0]-r.left,y=p[1]-r.top;if(i)g.lineTo(x,y);else g.moveTo(x,y)});g.closePath();g.fillStyle=A3.cutIn?"rgba(255,123,123,.18)":"rgba(127,176,232,.15)";g.fill();if(g.setLineDash)g.setLineDash([6,5]);g.lineWidth=2;g.strokeStyle=A3.cutIn?"#ff7b7b":"#7fb0e8";g.stroke()}
@@ -6921,7 +6923,7 @@ function a3PlanTry(){var o=A3.pend;if(!o||!A3.v)return;if(a3Fp(A3.v)!==o.fp){a3$
     var c=a3Pick(v,A3.S,o.c);if(!c)throw new Error("The saved aneurysm could not be found on this scan.");a3Use(c,true);A3.iso=!!o.iso;a3IsoLab();a3$("a3Iso").classList.toggle("on",A3.iso);if(A3.iso)a3IsoBuild();
     A3.step=A3.res.ok?Math.min(3,o.step||1):1;A3.seen=o.seen||{1:true,2:true,3:true};A3.mode=a3StepMode();A3.tx=o.tx||"none";A3.dev=o.dev||null;A3.webKey=o.webKey||null;a3TxRender();a3Pins();a3ToolRender()}]],
     function(){a3$("a3SaveMsg").textContent="Saved plan set again"+(o.outl?" (the outline was not kept: the aneurysm was found from its saved centre)":"")+".";a3Draw()})}
-function a3ClearAll(){if(A3.busy)return;if(A3.dsa){a3DsaPlay(false);A3.dsa=null}if(A3.step===4)A3.step=1;var dc=a3$("a3DsaCv");if(dc)dc.hidden=true;a3$("a3View").classList.remove("a3dsa");a3$("a3Big").classList.remove("a3s4");a3$("a3DsaTx").hidden=true;a3$("a3DsaBar").hidden=true;a3Clear();a3Drop("tree");a3Drop("iso");A3.v=null;A3.S=null;A3.res=null;A3.cands=[];A3.cuts=[];A3.cutBits=null;A3.iso=false;A3.isoC=null;A3.coarse=null;A3.hist=[];A3.pend=null;a3UndoMark();
+function a3ClearAll(){if(A3.busy)return;if(A3.dsa){a3DsaPlay(false);A3.dsa=null}if(A3.step===4)A3.step=1;var dc=a3$("a3DsaCv");if(dc)dc.hidden=true;a3$("a3View").classList.remove("a3dsa");a3$("a3Big").classList.remove("a3s4");a3$("a3DsaTx").hidden=true;a3$("a3DsaBar").hidden=true;a3$("a3DsaNat").hidden=true;a3Clear();a3Drop("tree");a3Drop("iso");A3.v=null;A3.S=null;A3.res=null;A3.cands=[];A3.cuts=[];A3.cutBits=null;A3.iso=false;A3.isoC=null;A3.coarse=null;A3.hist=[];A3.pend=null;a3UndoMark();
   a3Reset();A3.cal=[];A3.calTmp=[];A3.step=1;A3.tx="none";A3.mode="an";A3.dev=null;A3.ext=null;A3.extHalf=0;A3.webKey=null;a3IsoLab();
   [].forEach.call(document.querySelectorAll("#a3Page .a3need"),function(x){x.hidden=true});a3$("a3Empty").hidden=false;a3$("a3Meas").innerHTML="";a3$("a3Tx").innerHTML="";var lb=a3$("a3Lab");if(lb)lb.innerHTML="";a3Say("");a3$("a3SaveMsg").textContent="";a3Draw()}
 // The 3D view as a picture for the PDF, with the value labels written on it
@@ -7022,48 +7024,69 @@ function a3DsaPrep(){var v=A3.v,S=A3.S,R=A3.res;if(!v||!S||!R||!R.ok)return null
     arr[i]=arr[i]>=1e29?-1:arr[i]/A3DSA_V;if(arr[i]>T)T=arr[i]}
   return {n:n,cen:cen,occ:occ,sac:sac,arr:arr,mm:mm,T:T,S:S,Sn:S.n,seed:seed,f:f}}
 // screen position of every cell for the current view, at a resolution where one cell is about one pixel (bilinear splat)
-function a3DsaProj(D){var cv=a3$("a3Cv"),W=cv.clientWidth||600,H=cv.clientHeight||400,B=a3Basis(),t=Math.tan(A3FOV/2),ppm=(H/2)/(t*Math.max(A3.cam.dist,1)),cpx=D.mm*ppm,sc=Math.min(1,3.0/cpx);sc=Math.max(sc,0.3);
-  // each cell is spread over 27 points a third of a cell apart when a cell covers more than a pixel, so the voxel grid does not show
-  var w=Math.max(16,Math.round(W*sc)),h=Math.max(16,Math.round(H*sc)),asp=W/H,n=D.n,sub=[[0,0,0]],m;if(cpx*sc>1.2){sub=[];for(var a=-1;a<=1;a++)for(var b2=-1;b2<=1;b2++)for(var c3=-1;c3<=1;c3++)sub.push([a,b2,c3])}m=sub.length;var 
+// screen position of every cell for the current view. fast (while the view is being turned): one point per cell at a lower
+// resolution; otherwise each cell is spread over 27 points a third of a cell apart so the voxel grid does not show.
+function a3DsaProj(D,fast){var cv=a3$("a3Cv"),W=cv.clientWidth||600,H=cv.clientHeight||400,B=a3Basis(),t=Math.tan(A3FOV/2),ppm=(H/2)/(t*Math.max(A3.cam.dist,1)),cpx=D.mm*ppm,sc=Math.min(1,(fast?1.6:3.0)/cpx);sc=Math.max(sc,fast?0.22:0.3);
+  var w=Math.max(16,Math.round(W*sc)),h=Math.max(16,Math.round(H*sc)),asp=W/H,n=D.n,sub=[[0,0,0]],m;if(!fast&&cpx*sc>1.2){sub=[];for(var a=-1;a<=1;a++)for(var b2=-1;b2<=1;b2++)for(var c3=-1;c3<=1;c3++)sub.push([a,b2,c3])}m=sub.length;var
     ix=new Int32Array(n*m),fx=new Float32Array(n*m),fy=new Float32Array(n*m),c=D.cen,o=D.mm/3,k,i;
-  for(i=0;i<n;i++)for(k=0;k<m;k++){var q=i*m+k,dx=c[i*3]+sub[k][0]*o-B.e[0],dy=c[i*3+1]+sub[k][1]*o-B.e[1],dz=c[i*3+2]+sub[k][2]*o-B.e[2],d=dx*B.f[0]+dy*B.f[1]+dz*B.f[2];if(d<=0.5){ix[q]=-1;continue}
-    var X=((dx*B.r[0]+dy*B.r[1]+dz*B.r[2])/(d*t*asp)+1)/2*w-0.5,Y=(1-(dx*B.u[0]+dy*B.u[1]+dz*B.u[2])/(d*t))/2*h-0.5,x0=Math.floor(X),y0=Math.floor(Y);
-    if(x0<0||y0<0||x0>=w-1||y0>=h-1){ix[q]=-1;continue}ix[q]=x0+w*y0;fx[q]=X-x0;fy[q]=Y-y0}
-  var P={w:w,h:h,m:m,ix:ix,fx:fx,fy:fy,key:a3DsaKey()},one=new Float32Array(n).fill(1),A=a3DsaAcc(D,P,one),vals=[];for(i=0;i<A.length;i++)if(A[i]>0)vals.push(A[i]);vals.sort(function(a,b){return a-b});
-  var p99=vals.length?vals[Math.floor(vals.length*0.99)]:1;P.k=2.3/Math.max(p99,1e-6);return P}
+  var pj=function(px,py,pz,out){var dx=px-B.e[0],dy=py-B.e[1],dz=pz-B.e[2],d=dx*B.f[0]+dy*B.f[1]+dz*B.f[2];if(d<=0.5)return false;out[0]=((dx*B.r[0]+dy*B.r[1]+dz*B.r[2])/(d*t*asp)+1)/2*w-0.5;out[1]=(1-(dx*B.u[0]+dy*B.u[1]+dz*B.u[2])/(d*t))/2*h-0.5;return out[0]>=0&&out[1]>=0&&out[0]<w-1&&out[1]<h-1},xy=[0,0];
+  for(i=0;i<n;i++)for(k=0;k<m;k++){var q=i*m+k;if(!pj(c[i*3]+sub[k][0]*o,c[i*3+1]+sub[k][1]*o,c[i*3+2]+sub[k][2]*o,xy)){ix[q]=-1;continue}var x0=Math.floor(xy[0]),y0=Math.floor(xy[1]);ix[q]=x0+w*y0;fx[q]=xy[0]-x0;fy[q]=xy[1]-y0}
+  var P={w:w,h:h,m:m,ix:ix,fx:fx,fy:fy,key:a3DsaKey(),fast:!!fast},one=new Float32Array(n).fill(1),A=a3DsaAcc(D,P,one),vals=[];for(i=0;i<A.length;i++)if(A[i]>0)vals.push(A[i]);vals.sort(function(a,b){return a-b});
+  var p99=vals.length?vals[Math.floor(vals.length*0.99)]:1;P.k=2.3/Math.max(p99,1e-6);
+  var splat=function(M,x,y,v){var x0=Math.floor(x),y0=Math.floor(y),ax=x-x0,ay=y-y0,j=x0+w*y0;M[j]+=v*(1-ax)*(1-ay);M[j+1]+=v*ax*(1-ay);M[j+w]+=v*(1-ax)*ay;M[j+w+1]+=v*ax*ay};
+  // metal of the devices (coils, stent, flow diverter, WEB): surface area of their 3D models per pixel, a stand-in for how much
+  // wire lies along each ray; drawn dense in the native view and only as a thin subtraction margin in the subtracted view
+  var Dc=new Float32Array(w*h),Ds=new Float32Array(w*h),nc=0,ns=0;if(D.treatedOn!==false)Object.keys(A3.objs).forEach(function(key){if(!/^(coil|dev$|devA)/.test(key))return;var ob=A3.objs[key];if(!ob||!ob.P)return;var Pp=ob.P,I=ob.I,st=fast&&I.length>600000?2:1,isC=/^coil/.test(key),Dm=isC?Dc:Ds;
+    for(var f=0;f<I.length;f+=3*st){var a1=I[f]*3,b1=I[f+1]*3,c1=I[f+2]*3,ux=Pp[b1]-Pp[a1],uy=Pp[b1+1]-Pp[a1+1],uz=Pp[b1+2]-Pp[a1+2],vx=Pp[c1]-Pp[a1],vy=Pp[c1+1]-Pp[a1+1],vz=Pp[c1+2]-Pp[a1+2],
+      ar=0.5*Math.sqrt(Math.pow(uy*vz-uz*vy,2)+Math.pow(uz*vx-ux*vz,2)+Math.pow(ux*vy-uy*vx,2));if(pj((Pp[a1]+Pp[b1]+Pp[c1])/3,(Pp[a1+1]+Pp[b1+1]+Pp[c1+1])/3,(Pp[a1+2]+Pp[b1+2]+Pp[c1+2])/3,xy)){splat(Dm,xy[0],xy[1],ar*st);if(isC)nc++;else ns++}}});
+  // coils: the dense mass is nearly black in the native view; stent / flow diverter / WEB wires: clearly grey
+  var pc=function(M){var vv=[];for(var q=0;q<M.length;q++)if(M[q]>0)vv.push(M[q]);vv.sort(function(a,b){return a-b});return vv.length?vv[Math.floor(vv.length*0.9)]:1};
+  P.dc=nc?a3Blur3(Dc,w,h):null;P.ds=ns?a3Blur3(Ds,w,h):null;P.kc=P.dc?3.4/Math.max(pc(P.dc),1e-6):0;P.ks=P.ds?1.3/Math.max(pc(P.ds),1e-6):0;
+  return P}
+function a3Blur3(A,w,h){var B2=new Float32Array(w*h),x,y;for(y=0;y<h;y++)for(x=0;x<w;x++){var s=0,nn=0;for(var yy=Math.max(0,y-1);yy<=Math.min(h-1,y+1);yy++)for(var xx=Math.max(0,x-1);xx<=Math.min(w-1,x+1);xx++){var wt=(xx===x?2:1)*(yy===y?2:1);s+=A[xx+w*yy]*wt;nn+=wt}B2[x+w*y]=s/nn}return B2}
 // contrast of every cell added into the image (bilinear), then a light blur
 function a3DsaAcc(D,P,cc){var w=P.w,h=P.h,m=P.m,A=new Float32Array(w*h),i,k;for(i=0;i<D.n;i++){var q0=D.occ[i]*cc[i]/m;if(q0<=0)continue;for(k=0;k<m;k++){var q=i*m+k,j=P.ix[q];if(j<0)continue;var fx=P.fx[q],fy=P.fy[q];A[j]+=q0*(1-fx)*(1-fy);A[j+1]+=q0*fx*(1-fy);A[j+w]+=q0*(1-fx)*fy;A[j+w+1]+=q0*fx*fy}}
-  var B2=new Float32Array(w*h),x,y;for(y=0;y<h;y++)for(x=0;x<w;x++){var s=0,nn=0;for(var yy=Math.max(0,y-1);yy<=Math.min(h-1,y+1);yy++)for(var xx=Math.max(0,x-1);xx<=Math.min(w-1,x+1);xx++){var wt=(xx===x?2:1)*(yy===y?2:1);s+=A[xx+w*yy]*wt;nn+=wt}B2[x+w*y]=s/nn}return B2}
-function a3DsaKey(){var c=A3.cam,cv=a3$("a3Cv");return [c.yaw,c.pitch,c.dist,c.t&&c.t.join(","),(c.off||[]).join(","),cv.clientWidth,cv.clientHeight].join("|")}
+  return a3Blur3(A,w,h)}
+function a3DsaKey(){var c=A3.cam,cv=a3$("a3Cv");return [c.yaw,c.pitch,c.dist,c.t&&c.t.join(","),(c.off||[]).join(","),cv.clientWidth,cv.clientHeight,A3.dsa&&A3.dsa.treated].join("|")}
 // contrast (0-1) of each cell at time t (s) for the treatment shown
 function a3DsaConc(D,t,treated){var n=D.n,c=new Float32Array(n),sp=a3DsaSac(treated?A3.tx:"none",A3.pack),I=A3DSA_INJ;
   for(var i=0;i<n;i++){var a=D.arr[i];if(a<0)continue;var tau=t-a,cv=a3Ramp(tau,0.35)*(1-a3Ramp(tau-I,0.9)),s=D.sac[i];
     if(s>0){var ts=tau-sp.dl,cs=sp.pk*a3Ramp(ts,sp.rise)*(1-a3Ramp(ts-I,sp.wash));c[i]=(1-s)*cv+s*cs}else c[i]=cv}
   return c}
-function a3DsaRender(){var D=A3.dsa,cvs=a3$("a3DsaCv");if(!D||!cvs)return;var key=a3DsaKey();if(!D.pr||D.pr.key!==key)D.pr=a3DsaProj(D);var P=D.pr,w=P.w,h=P.h;
-  var cc=a3DsaConc(D,D.t,D.treated),A=a3DsaAcc(D,P,cc),i;
+function a3DsaRender(fast){var D=A3.dsa,cvs=a3$("a3DsaCv");if(!D||!cvs)return;D.treatedOn=D.treated;var key=a3DsaKey();if(!D.pr||D.pr.key!==key||(D.pr.fast&&!fast))D.pr=a3DsaProj(D,fast);var P=D.pr,w=P.w,h=P.h;
+  var cc=a3DsaConc(D,D.t,D.treated),A=a3DsaAcc(D,P,cc),i,nat=!!D.naive,Dc=P.dc,Ds=P.ds;
   if(!D.tmp||D.tmp.width!==w||D.tmp.height!==h){D.tmp=document.createElement("canvas");D.tmp.width=w;D.tmp.height=h;D.noise=new Float32Array(w*h);for(i=0;i<w*h;i++)D.noise[i]=(Math.random()-0.5)*0.03}
-  var ctx=D.tmp.getContext("2d"),im=ctx.createImageData(w,h),px=im.data,bg=0.74;
-  for(i=0;i<w*h;i++){var g=bg*Math.exp(-P.k*A[i])+D.noise[i],b=Math.max(0,Math.min(255,Math.round(g*255)));px[i*4]=px[i*4+1]=px[i*4+2]=b;px[i*4+3]=255}
+  var ctx=D.tmp.getContext("2d"),im=ctx.createImageData(w,h),px=im.data;
+  for(i=0;i<w*h;i++){var g;
+    var mt=(Dc?P.kc*Dc[i]:0)+(Ds?P.ks*Ds[i]:0);
+    // native (unsubtracted): contrast and metal both absorb, on an even grey (the scan holds no bone to show);
+    // subtracted: the metal is removed with the mask, leaving only a faint misregistration edge
+    if(nat){g=0.6*Math.exp(-P.k*A[i]-mt)}
+    else{g=0.74*Math.exp(-P.k*A[i]);if(mt>0||i>w){var j=i>w?i-w-1:i,mj=(Dc?P.kc*Dc[j]:0)+(Ds?P.ks*Ds[j]:0);g+=0.05*Math.max(-1,Math.min(1,mt-mj))}}
+    g+=D.noise[i];var b=Math.max(0,Math.min(255,Math.round(g*255)));px[i*4]=px[i*4+1]=px[i*4+2]=b;px[i*4+3]=255}
   ctx.putImageData(im,0,0);var dpr=Math.min(window.devicePixelRatio||1,2),W=Math.round(cvs.clientWidth*dpr),H=Math.round(cvs.clientHeight*dpr);if(cvs.width!==W||cvs.height!==H){cvs.width=W;cvs.height=H}
   var c2=cvs.getContext("2d");c2.imageSmoothingEnabled=true;c2.imageSmoothingQuality="high";c2.drawImage(D.tmp,0,0,W,H);
   var lab=a3$("a3DsaT");if(lab)lab.textContent=D.t.toFixed(1)+" s";var sl=a3$("a3DsaSl");if(sl&&!D.drag){sl.max=D.dur.toFixed(1);sl.value=D.t.toFixed(1)}}
-function a3DsaDur(){var sp=a3DsaSac(A3.tx,A3.pack),D=A3.dsa;return (D?D.T:2)+A3DSA_INJ+Math.max(1.2,sp.dl+sp.wash)+0.8}
+// length of the run: until the contrast left in the vessels and the sac falls below 3 % of its peak (then a short pause)
+function a3DsaDur(){var D=A3.dsa;if(!D)return 6;var tmax=D.T+A3DSA_INJ+12,bv=0,bs=0,end=0,vals=[];for(var t=0;t<=tmax;t+=0.25){var c=a3DsaConc(D,t,D.treated),sv=0,ss=0;for(var i=0;i<D.n;i++){var q=D.occ[i]*c[i];if(D.sac[i]>0.5)ss+=q;else sv+=q}vals.push([t,sv,ss]);if(sv>bv)bv=sv;if(ss>bs)bs=ss}
+  // vessels until 3 % of their peak is left; the sac until 15 % of its own peak (so stagnation after a flow diverter is still shown)
+  vals.forEach(function(v){if(v[1]>0.03*bv||v[2]>0.15*bs)end=v[0]});return Math.max(2,end+0.5)}
 function a3DsaPlay(on){var D=A3.dsa;if(!D)return;D.play=on;var b=a3$("a3DsaPlay");if(b){b.innerHTML=on?A3DSA_IP:A3DSA_IY;b.setAttribute("aria-label",on?"Pause":"Play")}
   if(!on){cancelAnimationFrame(D.raf);return}if(D.t>=D.dur-0.05)D.t=0;var last=performance.now(),shown=last;
-  // run time advances at the chosen speed; a new frame is drawn about 12 times a second
-  var tick=function(now){if(!D.play||A3.step!==4||A3.dsa!==D)return;D.t=Math.min(D.dur,D.t+(now-last)/1000*D.speed);last=now;if(now-shown>=80||D.t>=D.dur){shown=now;if(!(A3.dsaHold&&A3.dsaHold.on))a3DsaRender();if(D.t>=D.dur){a3DsaPlay(false);return}}D.raf=requestAnimationFrame(tick)};D.raf=requestAnimationFrame(tick)}
+  // run time advances at the chosen speed and starts again at the end (loop); a new frame is drawn about 12 times a second
+  var tick=function(now){if(!D.play||A3.step!==4||A3.dsa!==D)return;D.t+=(now-last)/1000*D.speed;last=now;if(D.t>=D.dur)D.t=0;if(now-shown>=80){shown=now;a3DsaRender(!!(A3.dsaHold&&A3.dsaHold.on))}D.raf=requestAnimationFrame(tick)};D.raf=requestAnimationFrame(tick)}
 // enter step 4: build the cells once per vessel model, then show the run
-function a3DsaShow(){var ov=a3$("a3DsaCv");if(!ov)return;var s4=A3.step===4;ov.hidden=!s4;ov.style.visibility="";a3$("a3View").classList.toggle("a3dsa",s4);a3$("a3Big").classList.toggle("a3s4",s4);a3$("a3DsaTx").hidden=!s4||!A3.dsa;a3$("a3DsaBar").hidden=!s4||!A3.dsa;if(!s4){if(A3.dsa)a3DsaPlay(false);setTimeout(a3Draw,30);return}setTimeout(a3Draw,30);
+function a3DsaShow(){var ov=a3$("a3DsaCv");if(!ov)return;var s4=A3.step===4;ov.hidden=!s4;ov.style.visibility="";a3$("a3View").classList.toggle("a3dsa",s4);a3$("a3Big").classList.toggle("a3s4",s4);a3$("a3DsaTx").hidden=!s4||!A3.dsa;a3$("a3DsaBar").hidden=!s4||!A3.dsa;a3$("a3DsaNat").hidden=!s4||!A3.dsa;if(!s4){if(A3.dsa)a3DsaPlay(false);setTimeout(a3Draw,30);return}setTimeout(a3Draw,30);
   var D=A3.dsa;if(D&&D.S===A3.S&&D.Sn===A3.S.n&&D.res===A3.res){D.dur=a3DsaDur();a3DsaUI();a3DsaRender();return}
-  A3.busy=true;a3Steps([["Preparing the virtual DSA …",function(){var nd=a3DsaPrep();if(!nd)throw new Error("The virtual DSA could not be made for this model.");nd.res=A3.res;nd.t=0;nd.treated=A3.tx&&A3.tx!=="none";nd.speed=1;nd.play=false;A3.dsa=nd;nd.dur=a3DsaDur()}]],
+  A3.busy=true;a3Steps([["Preparing the virtual DSA …",function(){var nd=a3DsaPrep();if(!nd)throw new Error("The virtual DSA could not be made for this model.");nd.res=A3.res;nd.t=0;nd.treated=A3.tx&&A3.tx!=="none";nd.speed=1;nd.play=false;nd.naive=false;A3.dsa=nd;nd.dur=a3DsaDur()}]],
     function(){if(!A3.dsa)return;a3DsaUI();a3DsaRender();a3DsaPlay(true)})}
 var A3DSA_IY='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>',
   A3DSA_IP='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor"/></svg>';
 // viewer controls: Before / After treatment at the top left; play/pause, time and speed at the bottom centre
 function a3DsaUI(){var D=A3.dsa,tb=a3$("a3DsaTx"),bar=a3$("a3DsaBar");if(!D||!tb||!bar)return;var tx=A3.tx&&A3.tx!=="none";tb.hidden=bar.hidden=A3.step!==4;tb.innerHTML="";bar.innerHTML="";
   [["Before treatment",false],["After treatment",true]].forEach(function(o){var b=document.createElement("button");b.type="button";b.className="a3vbtn"+(D.treated===o[1]?" on":"");b.textContent=o[0];b.disabled=o[1]&&!tx;b.setAttribute("aria-pressed",D.treated===o[1]?"true":"false");
-    b.onclick=function(){D.treated=o[1];D.t=0;a3DsaUI();a3DsaRender();a3DsaPlay(true)};tb.appendChild(b)});
+    b.onclick=function(){D.treated=o[1];D.t=0;D.dur=a3DsaDur();a3DsaUI();a3DsaRender();a3DsaPlay(true)};tb.appendChild(b)});
+  var nb2=a3$("a3DsaNat");nb2.hidden=A3.step!==4;nb2.textContent="Native";nb2.className="a3vbtn a3dsanat"+(D.naive?" on":"");nb2.setAttribute("aria-pressed",D.naive?"true":"false");nb2.title="Unsubtracted view";nb2.onclick=function(){D.naive=!D.naive;a3DsaUI();a3DsaRender()};
   var pl=document.createElement("button");pl.type="button";pl.id="a3DsaPlay";pl.className="a3dsaplay";pl.innerHTML=D.play?A3DSA_IP:A3DSA_IY;pl.setAttribute("aria-label",D.play?"Pause":"Play");pl.onclick=function(){a3DsaPlay(!D.play)};
   var sl=document.createElement("input");sl.type="range";sl.id="a3DsaSl";sl.min="0";sl.step="0.1";sl.max=D.dur.toFixed(1);sl.value=D.t.toFixed(1);sl.setAttribute("aria-label","Time in the run");
   sl.oninput=function(){a3DsaPlay(false);D.t=+sl.value;D.drag=true;a3DsaRender();D.drag=false};var tl=document.createElement("b");tl.id="a3DsaT";tl.textContent=D.t.toFixed(1)+" s";
