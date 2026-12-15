@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="30c4d650f27d">
+<meta name="ns-version" content="ae00a1e48144">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -6330,7 +6330,7 @@ function a3Run(fresh){var v=A3.v,prev=!fresh&&A3.res&&A3.res.c?A3.res.c.p:null;A
 function a3Reset(){A3.ends=[];A3.br=[];A3.pvBr=false;A3.pvSeq=[];A3.neck=[];A3.ovr={};A3.port=0;A3.outl=null}
 function a3Use(c,focus){A3.ext=null;A3.extHalf=0;A3.dev=null;A3.webKey=null;A3.res=a3Analyze(A3.v,A3.S,c,{sel:A3.outl,port:A3.port,ends:A3.ends.length>=2?A3.ends:null,br:A3.ends.length>=2&&A3.br&&A3.br.length?A3.br:null,neck:A3.neck.length>=3?A3.neck:null});a3Clear();
   if(A3.res.order&&A3.ends.length>=2){var used={};A3.ends=A3.res.order.map(function(o){var b=-1,bd=1e9;A3.ends.forEach(function(p,i){if(used[i])return;var d=Math.pow(p[0]-o[0],2)+Math.pow(p[1]-o[1],2)+Math.pow(p[2]-o[2],2);if(d<bd){bd=d;b=i}});if(b<0)return o;used[b]=1;return A3.ends[b]})}
-  if(A3.res.ok){var SM=a3MaskMesh(A3.v,A3.res.crop,A3.res.sac);for(var i=0;i<SM.p.length;i++)SM.p[i]+=SM.n[i]*0.25;a3Obj("sac",SM,[0.98,0.66,0.30,1]);A3.cam.t=A3.res.geo.sc.slice();if(focus){A3.cam.off=[0,0];A3.cam.t=A3.res.geo.sc.slice();A3.cam.dist=Math.max(35,A3.res.m.maxD*6)}}
+  if(A3.res.ok){var SM=a3MaskMesh(A3.v,A3.res.crop,A3.res.sac);for(var i=0;i<SM.p.length;i++)SM.p[i]+=SM.n[i]*0.25;a3Obj("sac",SM,[0.98,0.66,0.30,1]);a3Pivot(A3.res.geo.sc);if(focus){A3.cam.off=[0,0];A3.cam.t=A3.res.geo.sc.slice();A3.cam.dist=Math.max(35,A3.res.m.maxD*6)}}
   a3CandRender();a3MeasRender();a3TxRender();a3Pins();a3ToolRender();if(A3.iso)a3IsoBuild();a3Draw()}
 function a3Clear(){Object.keys(A3.objs).forEach(function(k){if(k!=="tree"&&k!=="iso")a3Drop(k)})}
 // Live windowing: a reduced copy of the scan (block means) is meshed while the slider moves; the full model follows on release.
@@ -6357,6 +6357,11 @@ function a3Obj(key,M,col){var G=A3.gl;if(!G)return;a3Drop(key);var gl=G.gl;if(!M
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,o.bi);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,idx,gl.STATIC_DRAW);A3.objs[key]=o;
   if(key==="tree"){var lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];for(var j=0;j<M.p.length;j+=3)for(var k=0;k<3;k++){if(M.p[j+k]<lo[k])lo[k]=M.p[j+k];if(M.p[j+k]>hi[k])hi[k]=M.p[j+k]}A3.box=[lo,hi]}}
 function a3Drop(key){var o=A3.objs[key];if(o&&A3.gl){var gl=A3.gl.gl;gl.deleteBuffer(o.bp);gl.deleteBuffer(o.bn);gl.deleteBuffer(o.bi)}delete A3.objs[key]}
+// Make p the centre of rotation without moving the picture: the eye stays where it is (the change of centre is taken up by the
+// pan offset and the viewing distance), so selecting or outlining an aneurysm never makes the model jump.
+function a3Pivot(p){var c=A3.cam;if(!c.t){c.t=p.slice();return}var B=a3Basis(),d=[p[0]-c.t[0],p[1]-c.t[1],p[2]-c.t[2]],o=c.off||[0,0],
+    df=d[0]*B.f[0]+d[1]*B.f[1]+d[2]*B.f[2],dr=d[0]*B.r[0]+d[1]*B.r[1]+d[2]*B.r[2],du=d[0]*B.u[0]+d[1]*B.u[1]+d[2]*B.u[2];
+  if(c.dist+df<5)return;c.t=p.slice();c.dist=c.dist+df;c.off=[o[0]-dr,o[1]-du]}
 function a3Frame(){if(!A3.box)return;A3.cam.off=[0,0];var lo=A3.box[0],hi=A3.box[1];A3.cam.t=[(lo[0]+hi[0])/2,(lo[1]+hi[1])/2,(lo[2]+hi[2])/2];A3.cam.dist=Math.max(hi[0]-lo[0],hi[1]-lo[1],hi[2]-lo[2])*2.1}
 // matrices (column-major)
 function a3Mul(a,b){var o=new Float32Array(16),i,j,k;for(i=0;i<4;i++)for(j=0;j<4;j++){var s=0;for(k=0;k<4;k++)s+=a[k*4+j]*b[i*4+k];o[i*4+j]=s}return o}
@@ -6545,7 +6550,7 @@ function a3ToolRender(){var box=a3$("a3Tools");if(!box)return;[].forEach.call(bo
 // ---- Panels ----
 function a3CandRender(){return;var box=a3$("a3Cands");box.innerHTML="";if(!A3.cands.length){box.appendChild(el("p","dnote","No round outpouching was found. Tap the aneurysm on the model."));return}
   A3.cands.forEach(function(c,i){var b=el("button","v3b a3cand","Suggestion "+(i+1));b.type="button";var on=A3.sel===i;b.classList.toggle("on",!!on);b.setAttribute("aria-pressed",on?"true":"false");
-    b.onclick=function(){if(A3.busy)return;a3Reset();A3.sel=i;A3.busy=true;a3Steps([["Measuring …",function(){a3Use(a3Pick(A3.v,A3.S,c.p)||c,true)}]],function(){a3Say(A3.res.ok?"":A3.res.msg,!A3.res.ok)})};box.appendChild(b)})}
+    b.onclick=function(){if(A3.busy)return;a3Reset();A3.sel=i;A3.busy=true;a3Steps([["Measuring …",function(){a3Use(a3Pick(A3.v,A3.S,c.p)||c,false)}]],function(){a3Say(A3.res.ok?"":A3.res.msg,!A3.res.ok)})};box.appendChild(b)})}
 function a3Row(t,v,cls){var r=el("div","a3row"+(cls?" "+cls:""));r.appendChild(el("span",null,t));r.appendChild(el("b",null,v));return r}
 function a3MeasRender(){var box=a3$("a3Meas");box.innerHTML="";var R=A3.res;a3$("a3MeasB").hidden=!(R&&R.ok);if(!R){return}if(!R.ok){box.appendChild(el("p","fitmsg",R.msg));return}var m=R.m;
   if(Object.keys(A3.ovr).length){m={};for(var k0 in R.m)m[k0]=R.m[k0];for(k0 in A3.ovr)m[k0]=A3.ovr[k0];m.AR=m.neck?m.H/m.neck:null;m.DN=m.neck?m.w1/m.neck:null}
@@ -6817,7 +6822,7 @@ function a3Fs(on){var V=a3$("a3Big");if(!V||on===!!A3.fs)return;if(on){A3.fsPh=d
     // coming back from another tool (outline, measure, cut) shows the aneurysm already chosen; pressing again goes to the next one
     if(was!=="an"&&A3.res&&A3.res.ok){a3Pins();a3Draw();return}if(!A3.cands.length){a3Say("No aneurysm was found automatically. Outline it by hand.",true);return}
     a3Hist();var i=A3.res&&A3.res.ok&&A3.sel>=0&&!A3.outl?(A3.sel+1)%A3.cands.length:0,c=A3.cands[i];a3Reset();A3.sel=i;A3.busy=true;
-    a3Steps([["Measuring …",function(){a3Use(a3Pick(A3.v,A3.S,c.p)||c,true)}]],function(){a3Say(A3.res.ok?"Possible aneurysm "+(i+1)+" of "+A3.cands.length+(A3.cands.length>1?". Press again for the next one, or tap the aneurysm on the model.":"."):A3.res.msg,!A3.res.ok)})};
+    a3Steps([["Measuring …",function(){a3Use(a3Pick(A3.v,A3.S,c.p)||c,false)}]],function(){a3Say(A3.res.ok?"Possible aneurysm "+(i+1)+" of "+A3.cands.length+(A3.cands.length>1?". Press again for the next one, or tap the aneurysm on the model.":"."):A3.res.msg,!A3.res.ok)})};
   var vp=a3$("a3View");["dragover","dragenter"].forEach(function(t){vp.addEventListener(t,function(e){e.preventDefault()})});vp.addEventListener("drop",function(e){e.preventDefault();e.stopPropagation();vp.classList.remove("a3drag");a3Drop2(e.dataTransfer)});["dragenter","dragover"].forEach(function(t){vp.addEventListener(t,function(){vp.classList.add("a3drag")})});vp.addEventListener("dragleave",function(){vp.classList.remove("a3drag")});
   var page=a3$("a3Page");page.addEventListener("dragover",function(e){e.preventDefault()});page.addEventListener("drop",function(e){e.preventDefault();a3Drop2(e.dataTransfer)});
   var s=a3$("a3T"),pend=false;s.oninput=function(){a3$("a3Tv").textContent=Math.round(+s.value);if(!A3.v||A3.busy||pend)return;pend=true;requestAnimationFrame(function(){pend=false;a3Preview(+s.value)})};s.onchange=function(){if(!A3.v||A3.busy){if(A3.T)s.value=A3.T;return}a3Hist();A3.T=+s.value;a3Run(false)};
