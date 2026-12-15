@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="9520f8a6fc95">
+<meta name="ns-version" content="26291d6f5509">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -495,6 +495,7 @@ html.lgx .head::before{-webkit-backdrop-filter:url(#nsLiquid) blur(16px) saturat
 /* page headers and tool tabs: the same spacing on every page; on phones the tab rows fill the width evenly */
 .page>h1.wbtitle,section>h1.wbtitle{margin:0 0 14px}
 .siztabs,.mdtabs,.pdtabs,.attabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px!important}
+@media(max-width:700px){#sizTabs{display:grid;grid-template-columns:1.45fr 1fr 1fr 1fr;gap:6px}#sizTabs .v3b{padding:0 6px;min-width:0;white-space:normal;line-height:1.15}}
 @media(max-width:700px){.siztabs>.v3b,.mdtabs>.v3b,.pdtabs>.v3b,.attabs>.v3b{flex:1 1 auto;justify-content:center;text-align:center}}
 
 /* variant anatomy: filter chips, picture grid and detail card */
@@ -754,7 +755,7 @@ button.varit.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--acc
 <p class="dnote" id="actMsg" role="status" hidden></p>
 <p class="dnote" id="vSaveMsg" role="status" hidden></p>
 
-<div id="sizTabs" class="siztabs" role="group" aria-label="Sizing tool" hidden><button id="carBtn" class="v3b" type="button" aria-pressed="false">Carotid</button><button id="webBtn" class="v3b" type="button" aria-pressed="false">WEB</button><button id="coilBtn" class="v3b" type="button" aria-pressed="false">Coils</button><button id="a3Btn" class="v3b" type="button" aria-pressed="false" aria-label="Aneurysm 3D">3D</button></div>
+<div id="sizTabs" class="siztabs" role="group" aria-label="Sizing tool" hidden><button id="a3Btn" class="v3b" type="button" aria-pressed="false">Aneurysm 3D</button><button id="carBtn" class="v3b" type="button" aria-pressed="false">Carotid</button><button id="webBtn" class="v3b" type="button" aria-pressed="false">WEB</button><button id="coilBtn" class="v3b" type="button" aria-pressed="false">Coils</button></div>
 <section id="webPage" class="wbpage" aria-label="WEB sizing" hidden>
   <div class="wbhead"><h1 class="wbtitle">WEB sizing</h1></div>
   <div class="wbgrid">
@@ -6953,7 +6954,7 @@ function a3ClNear(x,y,tol){var R=A3.res;if(!R||!R.ok||!R.geo||!R.geo.cl||R.geo.c
 // ---- Home screen (phones): tiles for every tool, plus "Continue" for unfinished work ----
 function hmPhone(){try{return window.matchMedia("(max-width:860px)").matches}catch(e){return false}}
 var HMT=[["Devices","Check that catheters, wires and devices fit together","homeBtn",function(){pageClose()}],
-  ["Sizing","Carotid, WEB, coil and 3D aneurysm sizing","sizBtn","#carotid"],
+  ["Sizing","Aneurysm 3D, carotid, WEB and coil sizing","sizBtn","#carotid"],
   ["Meds","Heparin and ACT, antiplatelets, GP IIb/IIIa and glue","medBtn","#meds"],
   ["Predict","Aneurysm, AVM, dAVF and stroke scores","predBtn","#predict"],
   ["Anatomy","Anastomoses, territories, venous drainage and variants","anatBtn","#anatomy"],
@@ -7342,7 +7343,6 @@ function gsIndex(){var I=[],P=function(t,s,k,go){var g={Meds:"md",Predict:"pd",A
   P("Carotid stenosis","Sizing","carotid stent nascet ica cca measure",function(){pageOpen("#carotid")});
   P("WEB sizing","Sizing","woven endobridge aneurysm",function(){pageOpen("#web")});
   P("Coil planning","Sizing","coils packing density volume",function(){pageOpen("#coils")});
-  P("Aneurysm 3D","Sizing","3d-dsa rotational angiography scan aneurysm detection segmentation measure neck dome coil web stent-assisted coiling flow diverter simulation nifti mhd",function(){pageOpen("#aneurysm")});
   P("Aneurysm 3D","Sizing","3d-dsa rotational angiography scan aneurysm detection segmentation measure neck dome coil web stent-assisted coiling flow diverter and coils fd plus coiling simulation nifti mhd dicom full screen",function(){pageOpen("#aneurysm")});
   [["hep","Heparin and ACT","heparin act bolus protamine timer"],["ap","Antiplatelets","aspirin clopidogrel ticagrelor prasugrel"],["gp","GP IIb/IIIa","tirofiban eptifibatide abciximab"],["p2","P2Y12 plan","switch loading p2y12"],["gl","Glue mixing","nbca lipiodol glue"]].forEach(function(m){P(m[1],"Meds",m[2],function(){pageOpen("#meds");mdTab(m[0])})});
   [["ua","UIA rupture risk","unruptured aneurysm phases"],["dv","dAVF","dural arteriovenous fistula"],["av","AVM","arteriovenous malformation spetzler martin"],["sh","SIH","spontaneous intracranial hypotension"],["mr","Stroke","stroke score"]].forEach(function(m){P(m[1],"Predict",m[2],function(){pageOpen("#predict");pdTab(m[0])})});
