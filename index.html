@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="b5a93093d4b5">
+<meta name="ns-version" content="62d86777101d">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -6725,11 +6725,12 @@ function a3Land(){var R=A3.res,m=R.m,g=R.geo,a=m.s0-A3.land,b=m.s1+A3.land,L=g.s
 // treatments that put a device in the parent vessel; flow diverter alone or with coils in the sac
 function a3TxDev(){return A3.tx==="sac"||A3.tx==="fd"||A3.tx==="fdc"}
 function a3TxFd(){return A3.tx==="fd"||A3.tx==="fdc"}
-function a3TxRender(){var box=a3$("a3Tx"),R=A3.res;box.innerHTML="";a3Drop("dev");a3Drop("devs");a3Drop("devg");["devA0","devA1","devA2"].forEach(a3Drop);Object.keys(A3.objs).forEach(function(k){if(/^coil/.test(k))a3Drop(k)});A3.coilPaths=null;
+function a3TxRender(){var box=a3$("a3Tx"),R=A3.res,ae=document.activeElement,keep=ae&&ae.id&&box.contains(ae)&&ae.tagName==="INPUT"?{id:ae.id,v:ae.value,dirty:ae.hasAttribute("data-dirty"),a:ae.selectionStart,b:ae.selectionEnd}:null;
+  if(keep)setTimeout(function(){var n=a3$(keep.id);if(!n||n===ae)return;if(keep.dirty){n.value=keep.v;n.setAttribute("data-dirty","1")}n.setAttribute("data-keep","1");n.focus();try{n.setSelectionRange(keep.a,keep.b)}catch(e){}},0);box.innerHTML="";a3Drop("dev");a3Drop("devs");a3Drop("devg");["devA0","devA1","devA2"].forEach(a3Drop);Object.keys(A3.objs).forEach(function(k){if(/^coil/.test(k))a3Drop(k)});A3.coilPaths=null;
   [].forEach.call(document.querySelectorAll("#a3TxTabs .v3b"),function(b){var on=b.getAttribute("data-tx")===A3.tx;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false")});
   a3$("a3TxTabs").hidden=!(R&&R.ok);if(!R||!R.ok){a3Draw();return}var m=a3M();
-  var inp=function(lab,id,val,unit,on){var r=el("label","a3in");r.appendChild(el("span",null,lab));var i=el("input","fin");i.id=id;i.type="text";i.inputMode="decimal";i.value=val;i.setAttribute("autocomplete","off");i.onchange=function(){var x=parseFloat(String(i.value).replace(",","."));if(isFinite(x)&&x>0){on(x);a3TxRender()}else i.value=val};r.appendChild(i);if(unit)r.appendChild(el("span","dnote",unit));return r};
-  var coilsUI=function(){var row=el("div","a3ins");row.appendChild(inp("Packing","a3Pack",A3.pack,"%",function(x){A3.pack=Math.min(60,x)}));
+  var inp=function(lab,id,val,unit,on){var r=el("label","a3in");r.appendChild(el("span",null,lab));var i=el("input","fin");i.id=id;i.type="text";i.inputMode="decimal";i.value=val;i.setAttribute("autocomplete","off");i.onchange=function(){i.removeAttribute("data-dirty");var x=parseFloat(String(i.value).replace(",","."));if(isFinite(x)&&x>0){on(x);a3TxRender()}else i.value=val};i.oninput=function(){i.setAttribute("data-dirty","1")};i.onfocus=function(){if(i.hasAttribute("data-keep")){i.removeAttribute("data-keep");return}setTimeout(function(){try{i.select()}catch(e){}},0)};i.onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();i.blur()}};r.appendChild(i);if(unit)r.appendChild(el("span","dnote",unit));return r};
+  var coilsUI=function(){var row=el("div","a3ins");row.appendChild(inp("Packing","a3Pack",A3.pack,"%",function(x){A3.pack=Math.max(5,Math.min(60,x))}));
       var wl=el("label","a3in");wl.appendChild(el("span",null,"Coil wire"));var sel=el("select","fin");sel.id="a3Wire";[["0.010","0.010″ (0.25 mm)"],["0.011","0.011″ (0.28 mm)"],["0.012","0.012″ (0.30 mm)"],["0.0135","0.0135″ (0.34 mm)"],["0.014","0.014″ (0.36 mm)"],["0.015","0.015″ (0.38 mm)"]].forEach(function(o){var op=el("option",null,o[1]);op.value=o[0];if(+o[0]===A3.wire)op.selected=true;sel.appendChild(op)});
       sel.onchange=function(){A3.wire=+sel.value;a3TxRender()};wl.appendChild(sel);row.appendChild(wl);box.appendChild(row);
       var pl=a3CoilPlan();box.appendChild(a3Row("Sac volume (3D model)",Math.round(m.V)+" mm³"));box.appendChild(a3Row("Ellipsoid estimate from width and height",Math.round(pl.ell)+" mm³"));
@@ -6861,7 +6862,7 @@ function a3DevDraw(fd){a3Pins();var E=A3.ext,dv=A3.dev,t=a3DevLay(fd),idx=t.idx,
 var A3APPY=0.5,A3APPC=[[0.35,1,0.45,1],[1,0.88,0.2,1],[1,0.3,0.28,1]];
 // length of the device in each apposition class, for the panel
 function a3AppoLen(t){var E=A3.ext,cap=t.cap,L=[0,0,0];for(var q=0;q<t.idx.length-1;q++){var k=t.idx[q],k2=t.idx[q+1];if(E.s[k]>=E.s0&&E.s[k]<=E.s1)continue;var g=2*E.r[k]-cap,c=g<=0?0:g<=A3APPY?1:2;L[c]+=Math.abs(E.s[k2]-E.s[k])}return L}
-function a3Inp(lab,id,val,unit,on){var r=el("label","a3in");r.appendChild(el("span",null,lab));var i=el("input","fin");i.id=id;i.type="text";i.inputMode="decimal";i.value=val;i.setAttribute("autocomplete","off");i.onchange=function(){var x=parseFloat(String(i.value).replace(",","."));if(isFinite(x)&&x>0){on(x);a3TxRender()}else i.value=val};r.appendChild(i);if(unit)r.appendChild(el("span","dnote",unit));return r}
+function a3Inp(lab,id,val,unit,on){var r=el("label","a3in");r.appendChild(el("span",null,lab));var i=el("input","fin");i.id=id;i.type="text";i.inputMode="decimal";i.value=val;i.setAttribute("autocomplete","off");i.onchange=function(){i.removeAttribute("data-dirty");var x=parseFloat(String(i.value).replace(",","."));if(isFinite(x)&&x>0){on(x);a3TxRender()}else i.value=val};i.oninput=function(){i.setAttribute("data-dirty","1")};i.onfocus=function(){if(i.hasAttribute("data-keep")){i.removeAttribute("data-keep");return}setTimeout(function(){try{i.select()}catch(e){}},0)};i.onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();i.blur()}};r.appendChild(i);if(unit)r.appendChild(el("span","dnote",unit));return r}
 // ---- Page ----
 function a3Open(){a3GlInit();a3Draw()}
 // Full screen as in the anatomy viewer: the viewer is moved to the end of the page and fills the window.
