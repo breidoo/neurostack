@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="f695955e522e">
+<meta name="ns-version" content="9c16c34b3f05">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -734,6 +734,11 @@ button.varit.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--acc
 @media (max-width:700px){.a3thrv{width:calc(100% - 82px)}.a3dsabar{height:auto;width:calc(100% - 20px);flex-wrap:wrap;padding:6px 10px}.a3view.a3dsa #a3DsaWin{width:calc(100% - 20px)}}
 @media (min-width:701px){.a3view:not(.a3dsa) .a3thrv{transform:translateX(calc(-50% + 22px))}}
 .a3dsawin label{color:inherit;font:inherit;margin:0}
+/* Virtual DSA: windowing bar and play bar side by side at the bottom of the viewer (desktop) */
+@media (min-width:701px){
+.a3view.a3dsa #a3DsaWin,.a3view.a3dsa .a3dsabar{bottom:10px;width:min(380px,calc((100% - 300px) / 2))}
+.a3view.a3dsa #a3DsaWin{left:calc(50% - 4px);transform:translateX(-100%)}
+.a3view.a3dsa .a3dsabar{left:calc(50% + 4px);transform:none}}
 /*A3CSS_END*/
 </style>
 </head>
