@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="a06010a3c0dc">
+<meta name="ns-version" content="b57ede555480">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -7305,7 +7305,7 @@ function a3CarmSvg(cA,cB,okA,okB,hit){var E=a3Nrm([0.75,0.5,-0.7]),f=[-E[0],-E[1
   items.sort(function(a,b){return b.z-a.z});items.forEach(function(it){s+=it.s});
   return '<svg viewBox="-50 -48 100 88" width="92" height="81" aria-hidden="true">'+s+'</svg>'}
 function a3CarmMark(){var box=a3$("a3Bpi"),sk=a3$("a3BpiS"),ab=a3$("a3AutoP");if(!box||!sk||!A3.carm)return;var cA=A3.carm.A,cB=A3.carm.B,okA=a3CarmOk("A",cA),okB=a3CarmOk("B",cB),h=a3CarmHit(cA,cB),bad=h.hit||!okA||!okB;
-  var warn=!okA?"A out of reach":!okB?"B out of reach":"";
+  var warn="";/* no warning text: the sketch turns red for a collision or an angle out of reach */
   box.className="a3bpi"+(bad?" a3bad":"");
   sk.setAttribute("aria-label","C-arm positions: A "+a3CarmTxt(cA)+", B "+a3CarmTxt(cB)+(warn?", "+warn:""));
   sk.title="Seen from the patient's right, towards the feet. Approximate geometry (detector housings about 48 x 40 and 36 x 36 cm, 40 cm from the isocentre; tubes 80 cm), not a manufacturer collision model; reach: Philips Azurion biplane (frontal 120° LAO to 185° RAO, 90° cranial/caudal; lateral 27° RAO to 115° LAO, 45° cranial/caudal).";
