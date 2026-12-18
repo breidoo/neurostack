@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="c708cf134786">
+<meta name="ns-version" content="a06010a3c0dc">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -766,13 +766,14 @@ button.varit.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--acc
 .a3bpla{background:#58a6ff}.a3bplb{background:#e3b341;right:58px}
 /* the C-arm sketch with the Automatic projection button, top left of the right pane (the panes split the width, 3 px gap);
    the Before/After treatment buttons top left of the left pane */
-.a3bpi{position:absolute;top:10px;left:calc(50% + 10px);display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 6px 6px;border-radius:10px;background:rgba(13,17,23,.88);border:1px solid #2b3440;color:#e6edf3;font-size:10.5px;line-height:1.25;z-index:3;white-space:nowrap}
+.a3bpi{position:absolute;top:4px;left:calc(50% + 4px);display:flex;flex-direction:column;align-items:center;gap:2px;padding:0;background:transparent;border:0;color:#e6edf3;font-size:10.5px;font-weight:700;line-height:1.25;z-index:3;white-space:nowrap;text-shadow:1px 0 0 #0d1117,-1px 0 0 #0d1117,0 1px 0 #0d1117,0 -1px 0 #0d1117,1px 1px 0 #0d1117,-1px -1px 0 #0d1117,1px -1px 0 #0d1117,-1px 1px 0 #0d1117}
+.a3bpi svg{filter:drop-shadow(0 0 1.5px rgba(0,0,0,.8))}
 .a3bpis{display:flex;flex-direction:column;align-items:center;gap:1px;pointer-events:none}
 .a3autop{font:inherit;font-size:11px;font-weight:700;color:#e6edf3;background:#21262d;border:1px solid #3a4552;border-radius:7px;padding:4px 8px;min-height:28px;cursor:pointer}
 .a3autop:hover{border-color:#58a6ff}
 .a3autop.on{background:#1f6feb;border-color:#58a6ff;color:#fff}
 .a3view.a3dsa .a3dsatx{left:10px;right:calc(50% + 10px)}
-.a3bpi.a3bad{border-color:#ff524d}
+
 .a3bpi .a3bpw{color:#ff7b77;font-weight:700}
 .a3bpi .a3bpa{color:#58a6ff}.a3bpi .a3bpb{color:#e3b341}
 .a3view.a3dsa .atvb{display:none!important}
@@ -780,7 +781,7 @@ button.varit.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--acc
 .a3auto{background:#1f3a2a;border-color:#2f6b45}
 .a3view.a3dsa #a3DsaNat{top:auto;height:auto}
 /* phone: the two planes stay side by side; the plane boxes sit under the top buttons and wrap within their pane; Native moves top right */
-@media (max-width:700px){.a3bpl{top:150px;right:6px;left:auto;font-size:11px;padding:2px 6px}.a3bplb{right:6px}.a3view.a3dsa .a3dsatx{left:10px;right:60px}.a3bpi{top:178px;left:calc(50% + 6px);font-size:9.5px;padding:2px 4px}.a3autop{font-size:10px;padding:3px 6px;min-height:26px}.a3bpi svg{width:64px;height:auto}.a3view.a3dsa #a3DsaNat{top:56px;bottom:auto;left:auto;right:10px}}
+@media (max-width:700px){.a3bpl{top:150px;right:6px;left:auto;font-size:11px;padding:2px 6px}.a3bplb{right:6px}.a3view.a3dsa .a3dsatx{left:10px;right:60px}.a3bpi{top:178px;left:calc(50% + 4px);font-size:9.5px}.a3autop{font-size:10px;padding:3px 6px;min-height:26px}.a3bpi svg{width:64px;height:auto}.a3view.a3dsa #a3DsaNat{top:56px;bottom:auto;left:auto;right:10px}}
 /*A3CSS_END*/
 </style>
 </head>
