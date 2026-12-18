@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="fcd21e5a6226">
+<meta name="ns-version" content="8a43564f6a24">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -749,7 +749,7 @@ button.varit.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--acc
 .a3dsawin label{color:inherit;font:inherit;margin:0}
 /* Virtual DSA: windowing bar and play bar side by side at the bottom of the viewer (desktop) */
 @media (min-width:701px){
-.a3view.a3dsa #a3DsaWin,.a3view.a3dsa .a3dsabar{bottom:10px;width:min(380px,calc((100% - 300px) / 2))}
+.a3view.a3dsa #a3DsaWin,.a3view.a3dsa .a3dsabar{bottom:10px;width:max(318px,min(380px,calc((100% - 360px) / 2)))}
 .a3view.a3dsa #a3DsaWin{left:calc(50% - 4px);transform:translateX(-100%)}
 .a3view.a3dsa .a3dsabar{left:calc(50% + 4px);transform:none}}
 .a3devh{display:flex;align-items:center;gap:8px}
@@ -787,6 +787,11 @@ button.varit.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--acc
 .a3view.a3dsa #a3DsaNat{top:auto;height:auto}
 /* phone: the two planes stay side by side; the plane boxes sit under the top buttons and wrap within their pane; Native moves top right */
 @media (max-width:700px){.a3bpl{top:150px;right:6px;left:auto;font-size:11px;padding:2px 6px}.a3bplb{right:6px}.a3view.a3dsa .a3dsatx{left:10px;right:60px}.a3bpi{top:178px;left:calc(50% + 4px);font-size:9.5px}.a3autop{font-size:10px;padding:3px 6px;min-height:26px}.a3bpi svg{width:64px;height:auto}.a3view.a3dsa #a3DsaNat{top:56px;bottom:auto;left:auto;right:10px}}
+/* Virtual DSA: windowing bar and play bar always the same length, never shorter than the play bar's contents (318 px); in a narrow
+   viewer they move up above the picture buttons and the zoom buttons so nothing overlaps */
+.a3view{container-type:inline-size}
+@media (min-width:701px){@container (max-width:1010px){.a3view.a3dsa #a3DsaWin,.a3view.a3dsa .a3dsabar{bottom:56px}}}
+@media (min-width:701px){@container (max-width:770px){.a3view.a3dsa #a3DsaWin,.a3view.a3dsa .a3dsabar{bottom:104px}.a3bpla{top:58px}}}
 /*A3CSS_END*/
 </style>
 </head>
@@ -979,7 +984,7 @@ button.varit.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--acc
   <p id="a3Msg" class="dnote a3msg" role="status" hidden></p>
   <div id="a3Big" class="a3card">
     <div class="a3top a3need" hidden>
-      <div id="a3Steps" class="a3steps" role="group" aria-label="Planning steps"><button type="button" data-step="1" class="on" aria-pressed="true"><b>1</b><span><i class="a3long">Aneurysm </i>selection</span></button><span class="a3arr" aria-hidden="true">→</span><button type="button" data-step="2" aria-pressed="false"><b>2</b><span><i class="a3long">Parent </i>vessel selection</span></button><span class="a3arr" aria-hidden="true">→</span><button type="button" data-step="3" aria-pressed="false"><b>3</b><span>Treatment</span></button><span class="a3arr" aria-hidden="true">→</span><button type="button" data-step="4" aria-pressed="false"><b>4</b><span>Virtual DSA</span></button></div>
+      <div id="a3Steps" class="a3steps" role="group" aria-label="Planning steps"><button type="button" data-step="1" class="on" aria-pressed="true"><b>1</b><span><i class="a3long">Aneurysm </i>selection</span></button><span class="a3arr" aria-hidden="true">→</span><button type="button" data-step="2" aria-pressed="false"><b>2</b><span><i class="a3long">Parent </i>vessel selection</span></button><span class="a3arr" aria-hidden="true">→</span><button type="button" data-step="3" aria-pressed="false"><b>3</b><span>Treatment selection</span></button><span class="a3arr" aria-hidden="true">→</span><button type="button" data-step="4" aria-pressed="false"><b>4</b><span>Virtual DSA</span></button></div>
       <div class="a3nav"><button id="a3Back" type="button" class="a3navb">Back</button><button id="a3Next" type="button" class="a3navb a3nextb">Next</button></div>
     </div>
     <div class="a3mid">
@@ -6657,7 +6662,7 @@ function a3Pins(){["pinI","pinO","pinB","pinL","pinL2","pinN","pinC"].forEach(a3
 // The move / rotate button in the viewer takes over from the tool chosen below: dragging then only moves or turns the model, and taps do nothing.
 // ---- Planning steps: 1 aneurysm, 2 parent vessel, 3 treatment. Each step has its own default tool; Measure, Remove small vessels and
 // Cut by hand work in every step. Devices are drawn in step 3 only.
-var A3STEPT=["","Aneurysm selection","Parent vessel selection","Treatment","Virtual DSA"];
+var A3STEPT=["","Aneurysm selection","Parent vessel selection","Treatment selection","Virtual DSA"];
 function a3StepMode(){return A3.step===1?(A3.outl?"view":"an"):A3.step===2?"pv":"view"}
 function a3StepMark(){var ok=!!(A3.res&&A3.res.ok);[].forEach.call(document.querySelectorAll("#a3Steps button"),function(b){var n=+b.getAttribute("data-step"),on=n===A3.step;b.classList.toggle("on",on);var sn=A3.seen||{};b.classList.toggle("done",n<A3.step&&!!sn[n]);b.classList.toggle("missed",n<A3.step&&!sn[n]);b.title=n<A3.step&&!sn[n]?"Skipped":"";b.setAttribute("aria-pressed",on?"true":"false");b.disabled=n>1&&!ok});
   var bk=a3$("a3Back"),nx=a3$("a3Next");if(bk)bk.disabled=A3.step===1;if(nx){nx.hidden=A3.step===4;nx.disabled=!ok;nx.textContent=A3.step<4?"Next: "+A3STEPT[A3.step+1]:"Next"}
