@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="1649a689daec">
+<meta name="ns-version" content="857bbb2d8770">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -707,6 +707,14 @@ button.varit.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--acc
 @media (max-width:700px){.a3dsatx{right:60px}.a3vbtn{padding:0 10px;font-size:12.5px}}
 .a3dsanat{position:absolute;left:10px;bottom:56px;z-index:3;min-height:36px}
 .a3dsanat[hidden]{display:none}
+/* Virt. DSA | Native | 3D: one segmented group, the active picture blue */
+.a3dsavg{display:flex;gap:0;padding:2px;border-radius:12px;background:rgba(13,17,23,.88);border:1px solid #2b3440;min-height:0}
+.a3dsavg button{font:inherit;font-size:12px;font-weight:700;color:#e6edf3;background:transparent;border:0;border-radius:9px;padding:0 7px;min-height:34px;cursor:pointer;white-space:nowrap}
+.a3dsavg button:hover{background:#21262d}
+.a3dsavg button.on{background:#1f6feb;color:#fff}
+/* 3D picture: no playback or windowing */
+.a3view.a3dsa.a3d3v #a3DsaBar,.a3view.a3dsa.a3d3v #a3DsaWin{display:none!important}
+.a3d3 .a3bp{background:#0d1117}
 @media (max-width:700px){.a3dsanat{bottom:auto;top:58px}}
 
 /* cursor shows the tool in use: rotate (view), pointing finger (automatic aneurysm pick, with a preview ring), lasso (outline),
@@ -981,7 +989,7 @@ button.varit.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--acc
           <button class="a3rb" data-m="meas" type="button" aria-pressed="false"><svg class="a3ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16.5L16.5 3 21 7.5 7.5 21z"/><path d="M7 12.5l1.8 1.8M10 9.5l1.8 1.8M13 6.5l1.8 1.8"/></g></svg><span>Measure</span></button><button id="a3Iso" class="a3rb" type="button" aria-pressed="false"><svg class="a3ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c3-4 5-9 8-16M12 4c1 5 4 11 8 16"/><path d="M7 13l-3-1M17 13l3-1" stroke-dasharray="1.5 2"/></g></svg><span>Remove small vessels</span></button><button class="a3rb" data-m="cut" type="button" aria-pressed="false"><svg class="a3ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5L20 18M8.5 16.5L20 6"/></g></svg><span>Cut by hand</span></button>
         </div>
         <div id="a3Empty" class="a3empty"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M4 19h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Drop a scan or a DICOM folder here, or use Open files</span></div><div id="a3Lab" class="a3labs" aria-hidden="true"></div><button id="a3Undo" type="button" class="a3undo" aria-label="Undo the last step" disabled><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Undo</span></button><div class="attop"><button id="a3MeasB" type="button" class="a3measb" aria-pressed="true" hidden>Hide measurements</button></div>
-        <canvas id="a3Cv" tabindex="0" aria-label="3D model of the vessels; drag to rotate, tap to use the chosen tool"></canvas><canvas id="a3Lasso" class="a3lasso" aria-hidden="true"></canvas><canvas id="a3Hov" class="a3hov" aria-hidden="true"></canvas><div id="a3DsaCv" class="a3dsacv a3bi" hidden><div class="a3bp" data-pl="A"><canvas id="a3DsaA" role="img" aria-label="Virtual DSA, plane A (frontal, AP); drag to turn this C-arm"></canvas><span class="a3bpl a3bpla">A · AP</span></div><div class="a3bp" data-pl="B"><canvas id="a3DsaB" role="img" aria-label="Virtual DSA, plane B (lateral, LL); drag to turn this C-arm"></canvas><span class="a3bpl a3bplb">B · LL</span></div><div id="a3Bpi" class="a3bpi" role="group" aria-label="C-arm positions"><div id="a3BpiS" class="a3bpis" role="img"></div><button type="button" id="a3AutoP" class="a3autop" aria-pressed="false">Automatic projection</button></div></div><div id="a3DsaTx" class="a3dsatx" role="group" aria-label="Run shown" hidden></div><div id="a3DsaBar" class="a3dsabar" role="group" aria-label="Playback" hidden></div><div id="a3DsaWin" class="a3thrv a3dsawin" hidden><label for="a3DsaWs">Windowing</label><input id="a3DsaWs" type="range" min="0" max="100" step="1" value="50" aria-label="Virtual DSA windowing: lighter to darker vessels"><b id="a3DsaWv">50</b></div><button id="a3DsaNat" type="button" class="a3vbtn a3dsanat" aria-pressed="false" aria-label="Native (unsubtracted) view" hidden>Native</button>
+        <canvas id="a3Cv" tabindex="0" aria-label="3D model of the vessels; drag to rotate, tap to use the chosen tool"></canvas><canvas id="a3Lasso" class="a3lasso" aria-hidden="true"></canvas><canvas id="a3Hov" class="a3hov" aria-hidden="true"></canvas><div id="a3DsaCv" class="a3dsacv a3bi" hidden><div class="a3bp" data-pl="A"><canvas id="a3DsaA" role="img" aria-label="Virtual DSA, plane A (frontal, AP); drag to turn this C-arm"></canvas><span class="a3bpl a3bpla">A · AP</span></div><div class="a3bp" data-pl="B"><canvas id="a3DsaB" role="img" aria-label="Virtual DSA, plane B (lateral, LL); drag to turn this C-arm"></canvas><span class="a3bpl a3bplb">B · LL</span></div><div id="a3Bpi" class="a3bpi" role="group" aria-label="C-arm positions"><div id="a3BpiS" class="a3bpis" role="img"></div><button type="button" id="a3AutoP" class="a3autop" aria-pressed="false">Automatic projection</button></div></div><div id="a3DsaTx" class="a3dsatx" role="group" aria-label="Run shown" hidden></div><div id="a3DsaBar" class="a3dsabar" role="group" aria-label="Playback" hidden></div><div id="a3DsaWin" class="a3thrv a3dsawin" hidden><label for="a3DsaWs">Windowing</label><input id="a3DsaWs" type="range" min="0" max="100" step="1" value="50" aria-label="Virtual DSA windowing: lighter to darker vessels"><b id="a3DsaWv">50</b></div><div id="a3DsaNat" class="a3dsanat a3dsavg" role="group" aria-label="Picture shown" hidden><button type="button" data-dv="dsa" aria-pressed="true" title="Virtual DSA (subtracted)">Virt. DSA</button><button type="button" data-dv="nat" aria-pressed="false" title="Native (unsubtracted) view">Native</button><button type="button" data-dv="3d" aria-pressed="false" title="The 3D model with the treatment, seen from each C-arm">3D</button></div>
         <div class="atvb"><div id="a3Views" class="atvbar" role="group" aria-label="View"><button type="button" data-v="lat" aria-label="Lateral view" aria-pressed="false">LL</button><button type="button" data-v="ap" class="on" aria-label="AP view" aria-pressed="true">AP</button><button type="button" data-v="top" aria-label="Axial view (from above)" aria-pressed="false">AX</button></div></div>
         <div class="atzm"><button id="a3Zin" type="button" aria-label="Zoom in">+</button><button id="a3Zout" type="button" aria-label="Zoom out">−</button><button id="a3Pan" type="button" class="atmode" aria-pressed="false" aria-label="Switch to move mode"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><g class="mpan" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></g><g class="mrot" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v4.5h-4.5"/></g></svg><span class="sr">Move</span></button></div>
       </div>
@@ -6482,11 +6490,11 @@ function a3Basis(){var E=a3Eye(),f=[-E.d[0],-E.d[1],-E.d[2]],up=[0,0,1],r=[f[1]*
 function a3View(){var B=a3Basis(),e=B.e,o=new Float32Array(16);o[0]=B.r[0];o[4]=B.r[1];o[8]=B.r[2];o[1]=B.u[0];o[5]=B.u[1];o[9]=B.u[2];o[2]=-B.f[0];o[6]=-B.f[1];o[10]=-B.f[2];
   o[12]=-(B.r[0]*e[0]+B.r[1]*e[1]+B.r[2]*e[2]);o[13]=-(B.u[0]*e[0]+B.u[1]*e[1]+B.u[2]*e[2]);o[14]=B.f[0]*e[0]+B.f[1]*e[1]+B.f[2]*e[2];o[15]=1;return o}
 var A3FOV=0.6;
-function a3Draw(){var G=A3.gl;if(!G||a3$("a3Page").hidden)return;a3CurMark();if(A3.step===4&&A3.dsa&&!A3.busy)a3DsaRender(!!A3.bpDrag);var gl=G.gl,cv=a3$("a3Cv"),dpr=Math.min(window.devicePixelRatio||1,2),w=Math.max(1,Math.round(cv.clientWidth*dpr)),h=Math.max(1,Math.round(cv.clientHeight*dpr));
+function a3Draw(){var G=A3.gl;if(!G||a3$("a3Page").hidden)return;a3CurMark();if(A3.step===4&&A3.dsa&&!A3.busy&&!A3.in3d)a3DsaRender(!!A3.bpDrag);var gl=G.gl,cv=a3$("a3Cv"),dpr=Math.min(window.devicePixelRatio||1,2),w=Math.max(1,Math.round(cv.clientWidth*dpr)),h=Math.max(1,Math.round(cv.clientHeight*dpr));
   if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}gl.viewport(0,0,w,h);gl.clearColor(0.05,0.07,0.09,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
   var V=a3View(),P=a3Persp(A3FOV,w/h,Math.max(0.5,A3.cam.dist*0.01),A3.cam.dist*6),MVP=a3Mul(P,V);gl.uniformMatrix4fv(G.uM,false,MVP);gl.uniformMatrix4fv(G.uV,false,V);
   // devices are shown in step 3 (treatment) only
-  var noDev=A3.step!==3,isDev=function(k){return /^(dev|coil)/.test(k)},dev=!noDev&&!!(A3.objs.dev||A3.objs.devs||A3.objs.coil0||A3.objs.devA0||A3.objs.devA1||A3.objs.devA2||A3.objs.dev2||A3.objs.dev2A0||A3.objs.dev2A1||A3.objs.dev2A2),draw=function(k,a){var o=A3.objs[k];if(!o||noDev&&isDev(k))return;gl.bindBuffer(gl.ARRAY_BUFFER,o.bp);gl.enableVertexAttribArray(G.aP);gl.vertexAttribPointer(G.aP,3,gl.FLOAT,false,0,0);
+  var noDev=A3.in3d?!(A3.dsa&&A3.dsa.treated):A3.step!==3,isDev=function(k){return /^(dev|coil)/.test(k)},dev=!noDev&&!!(A3.objs.dev||A3.objs.devs||A3.objs.coil0||A3.objs.devA0||A3.objs.devA1||A3.objs.devA2||A3.objs.dev2||A3.objs.dev2A0||A3.objs.dev2A1||A3.objs.dev2A2),draw=function(k,a){var o=A3.objs[k];if(!o||noDev&&isDev(k))return;gl.bindBuffer(gl.ARRAY_BUFFER,o.bp);gl.enableVertexAttribArray(G.aP);gl.vertexAttribPointer(G.aP,3,gl.FLOAT,false,0,0);
       gl.bindBuffer(gl.ARRAY_BUFFER,o.bn);gl.enableVertexAttribArray(G.aN);gl.vertexAttribPointer(G.aN,3,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,o.bi);
       gl.uniform4f(G.uC,o.col[0],o.col[1],o.col[2],a==null?o.col[3]:a);gl.drawElements(gl.TRIANGLES,o.n,o.t,0)};
   if(A3.mode==="outl"&&!A3.outl){draw(A3.iso&&A3.objs.iso?"iso":"tree");var lb0=a3$("a3Lab");if(lb0)lb0.innerHTML="";return}
@@ -7159,7 +7167,7 @@ function a3DsaConc(D,t,treated){var n=D.n,c=new Float32Array(n),sp=a3DsaSac(trea
   return c}
 function a3DsaRender(fast){var D=A3.dsa;if(!D||!A3.carm)return;D.treatedOn=D.treated;["A","B"].forEach(function(pl){a3DsaPane(D,pl,fast)});a3CarmMark();
   var lab=a3$("a3DsaT");if(lab)lab.textContent=D.t.toFixed(1)+" s";var sl=a3$("a3DsaSl");if(sl&&!D.drag){sl.max=D.dur.toFixed(1);sl.value=D.t.toFixed(1)}}
-function a3DsaPane(D,pl,fast){var cvs=a3$("a3Dsa"+pl);if(!cvs||!cvs.clientWidth)return;var V=a3CarmV(pl),pk="pr"+pl,tk="tmp"+pl;if(!D[pk]||D[pk].key!==V.key||(D[pk].fast&&!fast))D[pk]=a3DsaProj(D,fast,V);var P=D[pk],w=P.w,h=P.h;
+function a3DsaPane(D,pl,fast){var cvs=a3$("a3Dsa"+pl);if(!cvs||!cvs.clientWidth)return;if(D.view==="3d"){a3Bp3D(pl);return}var V=a3CarmV(pl),pk="pr"+pl,tk="tmp"+pl;if(!D[pk]||D[pk].key!==V.key||(D[pk].fast&&!fast))D[pk]=a3DsaProj(D,fast,V);var P=D[pk],w=P.w,h=P.h;
   // windowing: 0-100, 50 = default; each 25 steps doubles or halves how dark the contrast makes the vessels
   var cc=D.ccT===D.t&&D.ccTr===D.treated?D.cc:(D.cc=a3DsaConc(D,D.t,D.treated)),A=a3DsaAcc(D,P,cc),i,nat=!!D.naive,Dc=P.dc,Ds=P.ds,kw=P.k*Math.pow(2,((D.win==null?50:D.win)-50)/25);D.ccT=D.t;D.ccTr=D.treated;
   if(!D[tk]||D[tk].width!==w||D[tk].height!==h){D[tk]=document.createElement("canvas");D[tk].width=w;D[tk].height=h;D[tk].noise=new Float32Array(w*h);for(i=0;i<w*h;i++)D[tk].noise[i]=(Math.random()-0.5)*0.012;D[tk].noise=a3Blur3(D[tk].noise,w,h)}
@@ -7198,7 +7206,10 @@ function a3DsaUI(){var D=A3.dsa,tb=a3$("a3DsaTx"),bar=a3$("a3DsaBar");if(!D||!tb
   var wn=a3$("a3DsaWin"),ws=a3$("a3DsaWs");wn.hidden=A3.step!==4;ws.value=D.win==null?50:D.win;a3$("a3DsaWv").textContent=ws.value;
   // applied while the slider moves (only the frame is redrawn, the projection is kept)
   ws.oninput=function(){D.win=+ws.value;a3$("a3DsaWv").textContent=ws.value;if(!D.play)a3DsaRender()};
-  var nb2=a3$("a3DsaNat");nb2.hidden=A3.step!==4;nb2.textContent="Native";nb2.className="a3vbtn a3dsanat"+(D.naive?" on":"");nb2.setAttribute("aria-pressed",D.naive?"true":"false");nb2.title="Unsubtracted view";nb2.onclick=function(){D.naive=!D.naive;a3DsaUI();a3DsaRender()};
+  // picture shown in both planes: Virt. DSA (default), Native (unsubtracted) or 3D (the treatment model seen from each C-arm); the active one is blue
+  var nb2=a3$("a3DsaNat");nb2.hidden=A3.step!==4;D.view=D.view||"dsa";D.naive=D.view==="nat";a3$("a3DsaCv").classList.toggle("a3d3",D.view==="3d");a3$("a3View").classList.toggle("a3d3v",D.view==="3d");
+  [].forEach.call(nb2.querySelectorAll("button"),function(b){var on=b.getAttribute("data-dv")===D.view;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");
+    b.onclick=function(){var v=b.getAttribute("data-dv");if(v===D.view)return;D.view=v;if(v==="3d")a3DsaPlay(false);a3DsaUI();a3DsaRender()}});
   var pl=document.createElement("button");pl.type="button";pl.id="a3DsaPlay";pl.className="a3dsaplay";pl.innerHTML=D.play?A3DSA_IP:A3DSA_IY;pl.setAttribute("aria-label",D.play?"Pause":"Play");pl.onclick=function(){a3DsaPlay(!D.play)};
   var sl=document.createElement("input");sl.type="range";sl.id="a3DsaSl";sl.min="0";sl.step="0.1";sl.max=D.dur.toFixed(1);sl.value=D.t.toFixed(1);sl.setAttribute("aria-label","Time in the run");
   sl.oninput=function(){a3DsaPlay(false);D.t=+sl.value;D.drag=true;a3DsaRender();D.drag=false};var tl=document.createElement("b");tl.id="a3DsaT";tl.textContent=D.t.toFixed(1)+" s";
@@ -7287,13 +7298,21 @@ function a3CarmSvg(cA,cB,okA,okB,hit){var E=a3Nrm([0.75,0.5,-0.7]),f=[-E[0],-E[1
   items.sort(function(a,b){return b.z-a.z});items.forEach(function(it){s+=it.s});
   return '<svg viewBox="-50 -48 100 88" width="92" height="81" aria-hidden="true">'+s+'</svg>'}
 function a3CarmMark(){var box=a3$("a3Bpi"),sk=a3$("a3BpiS"),ab=a3$("a3AutoP");if(!box||!sk||!A3.carm)return;var cA=A3.carm.A,cB=A3.carm.B,okA=a3CarmOk("A",cA),okB=a3CarmOk("B",cB),h=a3CarmHit(cA,cB),bad=h.hit||!okA||!okB;
-  var warn=h.hit?"Detectors would collide":!okA?"A out of reach":!okB?"B out of reach":"";
+  var warn=!okA?"A out of reach":!okB?"B out of reach":"";
   box.className="a3bpi"+(bad?" a3bad":"");
   sk.setAttribute("aria-label","C-arm positions: A "+a3CarmTxt(cA)+", B "+a3CarmTxt(cB)+(warn?", "+warn:""));
   sk.title="Seen from the patient's right, towards the feet. Approximate geometry (detector housings about 48 x 40 and 36 x 36 cm, 40 cm from the isocentre; tubes 80 cm), not a manufacturer collision model; reach: Philips Azurion biplane (frontal 120° LAO to 185° RAO, 90° cranial/caudal; lateral 27° RAO to 115° LAO, 45° cranial/caudal).";
   // the Automatic projection button stays blue while both planes are still at the angles it chose
   var au=A3.carmAuto,on=!!(au&&au.A.a===cA.a&&au.A.b===cA.b&&au.B.a===cB.a&&au.B.b===cB.b);if(ab){ab.classList.toggle("on",on);ab.setAttribute("aria-pressed",on?"true":"false")}
   sk.innerHTML=a3CarmSvg(cA,cB,okA,okB,h.hit)+'<span class="a3bpa">A '+a3CarmTxt(cA)+'</span><span class="a3bpb">B '+a3CarmTxt(cB)+'</span>'+(warn?'<span class="a3bpw">'+warn+'</span>':"")}
+// 3D picture of one plane: the 3D view is drawn once with the camera of that C-arm (same angles, zoom and move as the DSA) and the
+// middle of it, at the pane's shape, is copied into the pane; the treatment is shown with "After treatment"
+function a3Bp3D(pl){var G=A3.gl,cv=a3$("a3Cv"),pc=a3$("a3Dsa"+pl);if(!G||!cv||!pc||!A3.carm||A3.in3d)return;var c=A3.carm[pl],R=A3.res,cam=A3.cam,
+    sv={t:cam.t.slice(),yaw:cam.yaw,pitch:cam.pitch,off:(cam.off||[0,0]).slice()};
+  cam.t=(R&&R.geo?R.geo.sc:cam.t).slice();cam.yaw=-c.a*Math.PI/180;cam.pitch=c.b*Math.PI/180;cam.off=((A3.carmOff&&A3.carmOff[pl])||[0,0]).slice();
+  A3.in3d=true;try{a3Draw();var dpr=Math.min(window.devicePixelRatio||1,2),W=Math.round(pc.clientWidth*dpr),H=Math.round(pc.clientHeight*dpr);if(pc.width!==W||pc.height!==H){pc.width=W;pc.height=H}
+    var cw=cv.width,ch=cv.height,sw=Math.min(cw,ch*W/Math.max(1,H)),x2=pc.getContext("2d");x2.fillStyle="#0d1117";x2.fillRect(0,0,W,H);x2.drawImage(cv,(cw-sw)/2,0,sw,ch,0,0,W,H)}
+  finally{A3.in3d=false;cam.t=sv.t;cam.yaw=sv.yaw;cam.pitch=sv.pitch;cam.off=sv.off}}
 // drag in a pane turns that C-arm (sideways: rotation, up/down: angulation), drawn quickly while moving; the wheel zooms both
 function a3BpBind(){if(A3.bpBound)return;A3.bpBound=true;["A","B"].forEach(function(pl){var cv=a3$("a3Dsa"+pl);if(!cv)return;var st=null;
   // move mode (the move button, or the right mouse button) shifts this plane's picture instead of turning the C-arm
