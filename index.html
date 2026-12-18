@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f161d">
 <!-- Version stamp: changes with every published update; open copies compare it to show the "New version available" bar (checked on return to the app or tab and every 30 min). -->
-<meta name="ns-version" content="857bbb2d8770">
+<meta name="ns-version" content="c708cf134786">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>NeuroStack</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -7190,10 +7190,16 @@ function a3DsaPlay(on){var D=A3.dsa;if(!D)return;D.play=on;var b=a3$("a3DsaPlay"
   if(!on){cancelAnimationFrame(D.raf);return}if(D.t>=D.dur-0.05)D.t=0;var last=performance.now(),shown=last;
   // run time advances at the chosen speed and starts again at the end (loop); a new frame is drawn about 12 times a second
   var tick=function(now){if(!D.play||A3.step!==4||A3.dsa!==D)return;D.t+=(now-last)/1000*D.speed;last=now;if(D.t>=D.dur)D.t=0;if(now-shown>=80){shown=now;a3DsaRender(!!A3.bpDrag)}D.raf=requestAnimationFrame(tick)};D.raf=requestAnimationFrame(tick)}
+// what the treatment is made of (type, packing, coils, devices and their meshes), to see when it has changed since the DSA was shown
+function a3TxSig(){var o=A3.objs||{},k=Object.keys(o).filter(function(x){return /^(dev|coil)/.test(x)}).sort();return [A3.tx||"none",A3.pack,A3.coilPaths?A3.coilPaths.length:0].concat(k.map(function(x){return x+":"+(o[x].n||0)+":"+(o[x].col||[]).join(",")})).join("|")}
 // enter step 4: build the cells once per vessel model, then show the run
 function a3DsaShow(){var ov=a3$("a3DsaCv");if(!ov)return;var s4=A3.step===4;if(s4){a3CarmInit();a3BpBind()}ov.hidden=!s4;ov.style.visibility="";a3$("a3View").classList.toggle("a3dsa",s4);a3$("a3Big").classList.toggle("a3s4",s4);a3$("a3DsaTx").hidden=!s4||!A3.dsa;a3$("a3DsaBar").hidden=!s4||!A3.dsa;a3$("a3DsaNat").hidden=!s4||!A3.dsa;a3$("a3DsaWin").hidden=!s4||!A3.dsa;if(!s4){if(A3.dsa)a3DsaPlay(false);setTimeout(a3Draw,30);return}setTimeout(a3Draw,30);
-  var D=A3.dsa;if(D&&D.S===A3.S&&D.Sn===A3.S.n&&D.res===A3.res){D.dur=a3DsaDur();a3DsaUI();a3DsaRender();return}
-  A3.busy=true;a3Steps([["Preparing the virtual DSA …",function(){var nd=a3DsaPrep();if(!nd)throw new Error("The virtual DSA could not be made for this model.");nd.res=A3.res;nd.t=0;nd.treated=A3.tx&&A3.tx!=="none";nd.speed=1;nd.play=false;nd.naive=false;A3.dsa=nd;nd.dur=a3DsaDur()}]],
+  var D=A3.dsa;if(D&&D.S===A3.S&&D.Sn===A3.S.n&&D.res===A3.res){
+    // same vessel model: keep the cells, but drop everything that depends on the treatment (device and coil maps in the plane
+    // projections, the cached contrast) so a treatment changed in step 3 shows here; a changed treatment opens on "After treatment"
+    var sig=a3TxSig();D.prA=D.prB=null;D.cc=null;D.ccT=D.ccTr=null;if(D.txSig!==sig){D.txSig=sig;D.treated=!!(A3.tx&&A3.tx!=="none");D.t=0}
+    D.dur=a3DsaDur();a3DsaUI();a3DsaRender();return}
+  A3.busy=true;a3Steps([["Preparing the virtual DSA …",function(){var nd=a3DsaPrep();if(!nd)throw new Error("The virtual DSA could not be made for this model.");nd.res=A3.res;nd.txSig=a3TxSig();nd.t=0;nd.treated=A3.tx&&A3.tx!=="none";nd.speed=1;nd.play=false;nd.naive=false;A3.dsa=nd;nd.dur=a3DsaDur()}]],
     function(){if(!A3.dsa)return;a3DsaUI();a3DsaRender();a3DsaPlay(true)})}
 var A3DSA_IY='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>',
   A3DSA_IP='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor"/></svg>';
